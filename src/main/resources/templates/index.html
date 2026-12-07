@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="container container-wide">
+        <!-- 로그아웃하면 Spring Security 가 /?logout 으로 보낸다 (SecurityConfig) -->
+        <p class="alert-success" th:if="${param.logout}">로그아웃되었습니다.</p>
+        <!-- 회원 탈퇴하면 UserController 가 /?withdrawn 으로 보낸다 -->
+        <p class="alert-success" th:if="${param.withdrawn}">회원 탈퇴가 완료되었습니다. 그동안 이용해 주셔서 감사합니다.</p>
+
+        <!-- HomeController에서 넘겨준 message 값이 표시된다 -->
+        <h1 th:text="${message}">Server message</h1>
+        <p>편입수학 문제풀이 및 출석관리 서비스</p>
+
+        <!--
+            sec: 으로 시작하는 속성은 Spring Security 의 로그인 정보를 사용한다 (thymeleaf-extras-springsecurity6)
+            sec:authorize="isAuthenticated()" : 로그인한 경우에만 보임
+            sec:authentication="principal.name" : 로그인한 회원(LoginUser)의 이름
+        -->
+        <nav class="menu">
+            <th:block sec:authorize="isAuthenticated()">
+                <p><strong sec:authentication="principal.name">홍길동</strong>님, 환영합니다.</p>
+                <!-- 학생이 쓰는 학습 메뉴. 관리자에게는 필요 없으므로 보이지 않는다 -->
+                <th:block sec:authorize="!hasRole('ADMIN')">
+                    <a th:href="@{/problems}" class="btn">문제 풀기</a>
+                    <a th:href="@{/explanations}" class="btn">해설 모음</a>
+                    <a th:href="@{/mock-tests}" class="btn">모의고사</a>
+                    <a th:href="@{/wrong-answers}" class="btn">오답노트</a>
+                    <a th:href="@{/attendance}" class="btn">출석체크</a>
+                    <a th:href="@{/weekly-report}" class="btn">주간 리포트</a>
+                </th:block>
+                <a th:href="@{/mypage}" class="btn">내 정보</a>
+                <!-- 관리자(ROLE_ADMIN)에게만 보이는 메뉴. 문제/모의고사/회원 관리는 관리자 페이지 안에 있다
+                     관리자 메인 화면에는 내 정보, 관리자 페이지, 로그아웃만 보인다 -->
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin}" class="btn">관리자 페이지</a>
+                <!-- th:action 폼에는 CSRF 토큰이 자동으로 들어간다 (로그아웃은 POST 로만 가능) -->
+                <form th:action="@{/logout}" method="post" class="logout-form">
+                    <button type="submit" class="btn btn-secondary">로그아웃</button>
+                </form>
+            </th:block>
+            <th:block sec:authorize="isAnonymous()">
+                <a th:href="@{/login}" class="btn">로그인</a>
+                <a th:href="@{/signup}" class="btn btn-secondary">회원가입</a>
+            </th:block>
+        </nav>
+    </main>
+</body>
+</html>

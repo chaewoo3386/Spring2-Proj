@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--
+    관리자 페이지 공통 상단 메뉴
+    사용법: <body> 바로 아래에 <th:block th:replace="~{fragments/admin-nav :: adminNav('users')}"></th:block>
+    active: 지금 화면의 메뉴 (dashboard, users, attendance, problems, mockTests, reports) → 해당 메뉴가 강조된다
+-->
+<nav th:fragment="adminNav(active)" class="admin-nav">
+    <span class="admin-nav-title">관리자 페이지</span>
+    <a th:href="@{/admin}" th:classappend="${active == 'dashboard'} ? 'active'">대시보드</a>
+    <a th:href="@{/admin/users}" th:classappend="${active == 'users'} ? 'active'">회원 관리</a>
+    <a th:href="@{/admin/attendance}" th:classappend="${active == 'attendance'} ? 'active'">출석 현황</a>
+    <a th:href="@{/admin/problems}" th:classappend="${active == 'problems'} ? 'active'">문제 관리</a>
+    <a th:href="@{/admin/mock-tests}" th:classappend="${active == 'mockTests'} ? 'active'">모의고사 관리</a>
+    <a th:href="@{/admin/reports}" th:classappend="${active == 'reports'} ? 'active'">오류 신고</a>
+    <a th:href="@{/}" class="admin-nav-home">메인으로</a>
+</nav>
+</html>

@@ -1,0 +1,12 @@
+# 예시 회원 (로컬 개발/테스트용 계정)
+# 형식: 권한 | 아이디 | 비밀번호 | 이름 | 이메일
+#  - 회원가입 화면으로 가입하므로 처음에는 모두 학생 권한이다.
+#  - 권한이 ADMIN 인 계정은 가입한 뒤 SQL 로 관리자 권한을 줘야 한다. (README.md 참고)
+#  - 실제 서비스에 배포할 때는 이 계정들을 쓰지 말 것.
+
+ADMIN | admin | tmAdmin#2026 | 관리자 | admin@example.com
+STUDENT | student01 | tmStudy01#26 | 김민준 | student01@example.com
+STUDENT | student02 | tmStudy02#26 | 이서연 | student02@example.com
+STUDENT | student03 | tmStudy03#26 | 박지호 | student03@example.com
+STUDENT | student04 | tmStudy04#26 | 최수아 | student04@example.com
+STUDENT | student05 | tmStudy05#26 | 정예준 | student05@example.com

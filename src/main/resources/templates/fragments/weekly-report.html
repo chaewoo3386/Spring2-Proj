@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--
+    주간 리포트 (학생 주간 리포트 화면과 관리자 회원 상세 화면에서 같이 사용)
+    사용법: <div th:replace="~{fragments/weekly-report :: weeklyReport(${report}, '/weekly-report')}"></div>
+      report  : WeeklyReport (WeeklyReportService.getReport 가 계산)
+      baseUrl : [이전 주] [다음 주] 링크의 주소. 뒤에 ?week=그 주 월요일 이 붙는다
+-->
+<div th:fragment="weeklyReport(report, baseUrl)" id="weekly-report" class="weekly-report"
+     th:with="thisWeek=${report.current}, lastWeek=${report.previous}">
+
+    <!-- 주 이동: ?week=2026-11-16 형식. 이번 주 이후로는 이동하지 않는다 (빈 span 은 기간을 가운데에 두기 위한 자리) -->
+    <div class="calendar-header">
+        <a th:href="@{${baseUrl + '#weekly-report'}(week=${report.previousWeek})}">◀ 이전 주</a>
+        <strong class="week-period" th:text="${report.period}">11/16(월) ~ 11/22(일)</strong>
+        <a th:if="${report.nextWeek}" th:href="@{${baseUrl + '#weekly-report'}(week=${report.nextWeek})}">다음 주 ▶</a>
+        <span th:unless="${report.nextWeek}"></span>
+    </div>
+
+    <!-- 요약: 그 주의 값과 지난주 값, 증감 (▲ 늘어남 / ▼ 줄어듦 / - 같음). 풀이·제출이 없으면 정답률·평균은 '-' -->
+    <div class="stats">
+        <div class="stat">
+            <span class="stat-value" th:text="${thisWeek.solveCount} + '회'">0회</span>
+            <span class="stat-label">문제 풀이</span>
+            <span class="stat-change">
+                지난주 <span th:text="${lastWeek.solveCount} + '회'">0회</span>
+                <span th:class="${report.solveChange.cssClass}" th:text="${report.solveChange.text}">-</span>
+            </span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" th:text="${thisWeek.accuracy != null} ? ${thisWeek.accuracy} + '%' : '-'">-</span>
+            <span class="stat-label">정답률</span>
+            <span class="stat-change">
+                지난주 <span th:text="${lastWeek.accuracy != null} ? ${lastWeek.accuracy} + '%' : '-'">-</span>
+                <span th:class="${report.accuracyChange.cssClass}" th:text="${report.accuracyChange.text}"></span>
+            </span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" th:text="${thisWeek.attendanceDays} + '일'">0일</span>
+            <span class="stat-label">출석 (7일 중)</span>
+            <span class="stat-change">
+                지난주 <span th:text="${lastWeek.attendanceDays} + '일'">0일</span>
+                <span th:class="${report.attendanceChange.cssClass}" th:text="${report.attendanceChange.text}">-</span>
+            </span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" th:text="${thisWeek.mockTestCount} + '회'">0회</span>
+            <span class="stat-label">모의고사 제출</span>
+            <span class="stat-change">
+                지난주 <span th:text="${lastWeek.mockTestCount} + '회'">0회</span>
+                <span th:class="${report.mockTestChange.cssClass}" th:text="${report.mockTestChange.text}">-</span>
+            </span>
+        </div>
+        <div class="stat">
+            <span class="stat-value" th:text="${thisWeek.mockTestAverage != null} ? ${thisWeek.mockTestAverage} + '점' : '-'">-</span>
+            <span class="stat-label">모의고사 평균</span>
+            <span class="stat-change">
+                지난주 <span th:text="${lastWeek.mockTestAverage != null} ? ${lastWeek.mockTestAverage} + '점' : '-'">-</span>
+                <span th:class="${report.mockTestAverageChange.cssClass}" th:text="${report.mockTestAverageChange.text}"></span>
+            </span>
+        </div>
+    </div>
+
+    <!-- 과목별: 4과목 모두 (그 주에 풀지 않은 과목은 0회, 정답률 '-') -->
+    <table class="list-table">
+        <thead>
+            <tr>
+                <th>과목</th>
+                <th>풀이 수</th>
+                <th>정답률</th>
+                <th>지난주 정답률</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="row : ${report.subjects}">
+                <td th:text="${row.subject.label}">미적분</td>
+                <td>
+                    <span th:text="${row.current.solveCount} + '회'">0회</span>
+                    <span th:class="${row.solveChange.cssClass}" th:text="${row.solveChange.text}">-</span>
+                </td>
+                <td>
+                    <span th:text="${row.current.accuracy != null} ? ${row.current.accuracy} + '%' : '-'">-</span>
+                    <span th:class="${row.accuracyChange.cssClass}" th:text="${row.accuracyChange.text}"></span>
+                </td>
+                <td th:text="${row.previous.accuracy != null} ? ${row.previous.accuracy} + '%' : '-'">-</td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="hint">모의고사 평균은 시험마다 총점이 달라도 100점 만점으로 바꿔서 계산합니다.</p>
+</div>
+</html>

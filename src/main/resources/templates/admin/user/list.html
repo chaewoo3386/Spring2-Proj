@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>회원 관리 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('users')}"></th:block>
+
+    <main class="page-container">
+        <h1>회원 관리</h1>
+
+        <!-- 검색 조건 (cond : UserSearchCondition). GET 방식이라 조건이 주소에 남는다 (/admin/users?q=kim&role=STUDENT)
+             고른 값이 바뀌면 바로 검색되도록 select 에 onchange 를 달았다 (검색어는 검색 버튼 또는 Enter) -->
+        <form th:action="@{/admin/users}" th:object="${cond}" method="get" class="filter-form">
+            <input type="text" th:field="*{q}" placeholder="아이디, 이름 또는 이메일" aria-label="검색어">
+            <select th:field="*{role}" aria-label="권한" onchange="this.form.submit()">
+                <option value="">권한 전체</option>
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}">학생</option>
+            </select>
+            <select th:field="*{activity}" aria-label="접속 상태" onchange="this.form.submit()">
+                <option value="">접속 상태 전체</option>
+                <option th:each="a : ${activities}" th:value="${a}" th:text="${a.label}">최근 7일 안에 접속</option>
+            </select>
+            <select th:field="*{sort}" aria-label="정렬" onchange="this.form.submit()">
+                <option th:each="s : ${sortOrders}" th:value="${s}" th:text="${s.label}">최근 가입 순</option>
+            </select>
+            <select name="size" aria-label="한 페이지 개수" onchange="this.form.submit()">
+                <option th:each="n : ${pageSizes}" th:value="${n}" th:text="${n} + '개씩'"
+                        th:selected="${n == cond.pageSize}">10개씩</option>
+            </select>
+            <button type="submit" class="btn">검색</button>
+            <a th:if="${cond.filtered}" th:href="@{/admin/users}" class="btn btn-secondary">조건 지우기</a>
+        </form>
+
+        <div class="summary-row">
+            <p class="list-summary">
+                <span th:text="${cond.filtered} ? '검색 결과' : '전체'">전체</span>
+                <strong th:text="${userPage.totalElements}">0</strong>명
+            </p>
+            <!-- 지금 검색 조건에 맞는 회원 전체 (페이지와 상관없이) -->
+            <a th:unless="${userPage.empty}" th:href="@{${cond.exportLink()}}" class="btn btn-secondary btn-small">CSV 내려받기</a>
+        </div>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>아이디</th>
+                    <th>이름</th>
+                    <!-- hide-on-mobile: 휴대폰 화면에서는 칸이 좁아서 숨긴다 (회원 상세 화면에서 볼 수 있다) -->
+                    <th class="hide-on-mobile">이메일</th>
+                    <th>권한</th>
+                    <th class="hide-on-mobile">가입일</th>
+                    <th>마지막 접속</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${userPage.empty}">
+                    <td colspan="7" class="empty" th:text="${cond.filtered} ? '검색 결과가 없습니다.' : '가입한 회원이 없습니다.'">가입한 회원이 없습니다.</td>
+                </tr>
+                <tr th:each="user : ${userPage.content}">
+                    <td th:text="${user.id}">1</td>
+                    <td class="title">
+                        <a th:href="@{/admin/users/{id}(id=${user.id})}" th:text="${user.loginId}">student01</a>
+                    </td>
+                    <td class="long-text" th:text="${user.name}">홍길동</td>
+                    <td class="long-text hide-on-mobile" th:text="${user.email}">student01@example.com</td>
+                    <td th:text="${user.role.label}">학생</td>
+                    <td class="date hide-on-mobile" th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                    <!-- 한 번도 로그인하지 않은 회원은 '-' -->
+                    <td class="date" th:text="${user.lastLoginAt} ? ${#temporals.format(user.lastLoginAt, 'yyyy-MM-dd')} : '-'">2026-01-01</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 페이지 번호 (화면에는 1부터, 주소의 page 값은 0부터). 검색 조건을 유지한다 (cond.link)
+             10개씩 묶어서 보여준다. 계산 방법은 problem/list.html 과 같다 -->
+        <nav class="pagination" th:if="${userPage.totalPages > 1}"
+             th:with="current=${userPage.number < userPage.totalPages ? userPage.number : userPage.totalPages - 1},
+                      blockStart=${current / 10 * 10},
+                      blockEnd=${blockStart + 9 < userPage.totalPages - 1 ? blockStart + 9 : userPage.totalPages - 1}">
+            <a th:if="${blockStart > 0}" th:href="@{${cond.link(blockStart - 1)}}">이전</a>
+            <a th:each="i : ${#numbers.sequence(blockStart, blockEnd)}"
+               th:href="@{${cond.link(i)}}"
+               th:text="${i + 1}"
+               th:classappend="${i == userPage.number} ? 'active'">1</a>
+            <a th:if="${blockEnd < userPage.totalPages - 1}" th:href="@{${cond.link(blockEnd + 1)}}">다음</a>
+        </nav>
+
+        <p class="hint">
+            마지막 접속은 로그인한 날짜입니다. '30일 넘게 접속 안 함'에는 가입 후 한 번도 로그인하지 않은 회원도 들어갑니다.
+        </p>
+    </main>
+</body>
+</html>

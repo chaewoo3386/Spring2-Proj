@@ -1,0 +1,2548 @@
+# 다변수 미적분 (MULTIVARIABLE_CALCULUS) 150문항 (객관식 140, 주관식 10) : 하 43, 중 60, 상 47
+#   MV-01 ~ MV-25   : 처음 등록한 객관식 25문항 (하 7, 중 10, 상 8)
+#   MV-26 ~ MV-100  : 추가한 객관식 75문항 (하 21, 중 30, 상 24)
+#   MV-101 ~ MV-140 : 추가한 객관식 40문항 (하 12, 중 16, 상 12)
+#   MV-141 ~ MV-150 : 주관식(단답형) 10문항 (하 3, 중 4, 상 3). 블록에 "유형: SHORT_ANSWER" 줄이 있다
+# 형식은 seed/README.md 참고
+
+=== MV-01
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 편도함수의 값
+문제:
+함수 $f(x, y) = x^2 y + 3xy^3$ 에 대하여 $f_x(1,\,2)$ 의 값은?
+보기1: $26$
+보기2: $28$
+보기3: $32$
+보기4: $37$
+보기5: $40$
+정답: 2
+해설:
+$y$ 를 상수로 보고 $x$ 에 대하여 미분하면 $f_x = 2xy + 3y^3$ 이므로
+$f_x(1, 2) = 4 + 24 = 28$
+(참고: $f_y(1, 2) = 37$, $f(1, 2) = 26$)
+
+=== MV-02
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 기울기 벡터
+문제:
+함수 $f(x, y, z) = x^2 y + y z^2$ 의 점 $(1,\,-1,\,2)$ 에서의 기울기 벡터 $\nabla f$ 는?
+보기1: $(2,\,5,\,4)$
+보기2: $(-2,\,5,\,4)$
+보기3: $(-2,\,1,\,-4)$
+보기4: $(-2,\,-5,\,-4)$
+보기5: $(-2,\,5,\,-4)$
+정답: 5
+해설:
+$\nabla f = (f_x,\ f_y,\ f_z) = (2xy,\ x^2 + z^2,\ 2yz)$ 이므로 점 $(1, -1, 2)$ 에서
+$$\nabla f = \big(2 \cdot 1 \cdot (-1),\ 1 + 4,\ 2 \cdot (-1) \cdot 2\big) = (-2,\,5,\,-4)$$
+
+=== MV-03
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 직사각형 영역의 이중적분
+문제:
+$R = [0,\,1] \times [0,\,2]$ 일 때 다음 이중적분의 값은?
+$$\iint_R 6xy^2\,dA$$
+보기1: $4$
+보기2: $6$
+보기3: $8$
+보기4: $12$
+보기5: $16$
+정답: 3
+해설:
+$$\int_0^1 \int_0^2 6xy^2\,dy\,dx = \int_0^1 6x \cdot \frac{8}{3}\,dx = \int_0^1 16x\,dx = 8$$
+
+=== MV-04
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 벡터의 외적
+문제:
+두 벡터 $\mathbf{a} = (1,\,2,\,0)$, $\mathbf{b} = (0,\,1,\,3)$ 에 대하여 $\mathbf{a} \times \mathbf{b}$ 는?
+보기1: $(6,\,-3,\,1)$
+보기2: $(6,\,3,\,1)$
+보기3: $(-6,\,3,\,-1)$
+보기4: $(6,\,-3,\,-1)$
+보기5: $(0,\,2,\,0)$
+정답: 1
+해설:
+$$\mathbf{a} \times \mathbf{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 1 & 2 & 0 \\ 0 & 1 & 3 \end{vmatrix} = (2 \cdot 3 - 0 \cdot 1)\,\mathbf{i} - (1 \cdot 3 - 0 \cdot 0)\,\mathbf{j} + (1 \cdot 1 - 2 \cdot 0)\,\mathbf{k} = (6,\,-3,\,1)$$
+(③ $(-6,\,3,\,-1)$ 은 $\mathbf{b} \times \mathbf{a}$ 이다.)
+
+=== MV-05
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 연쇄법칙
+문제:
+$z = x^2 y$, $x = t^2$, $y = t^3$ 일 때 $t = 1$ 에서 $\frac{dz}{dt}$ 의 값은?
+보기1: $3$
+보기2: $5$
+보기3: $6$
+보기4: $7$
+보기5: $12$
+정답: 4
+해설:
+$$\frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt} = 2xy \cdot 2t + x^2 \cdot 3t^2$$
+$t = 1$ 이면 $x = y = 1$ 이므로 $2 \cdot 2 + 1 \cdot 3 = 7$
+(직접 대입해도 $z = t^7$ 이므로 $\frac{dz}{dt} = 7t^6 = 7$)
+
+=== MV-06
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 접평면의 방정식
+문제:
+곡면 $z = x^2 y + y^2$ 위의 점 $(1,\,2,\,6)$ 에서의 접평면의 방정식은?
+보기1: $z = 4x + 5y$
+보기2: $z = 5x + 4y - 7$
+보기3: $z = 4x + 5y + 6$
+보기4: $z = 4x + 5y - 8$
+보기5: $z = 2x + 5y - 6$
+정답: 4
+해설:
+점 $(1, 2)$ 에서 $z_x = 2xy = 4$, $z_y = x^2 + 2y = 5$ 이므로
+$$z - 6 = 4(x - 1) + 5(y - 2) \ \Rightarrow\ z = 4x + 5y - 8$$
+
+=== MV-07
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 방향도함수
+문제:
+함수 $f(x, y) = x^2 y - y^3$ 의 점 $(2,\,1)$ 에서 벡터 $\mathbf{v} = (3,\,4)$ 방향으로의 방향도함수의 값은?
+보기1: $3$
+보기2: $\frac{16}{5}$
+보기3: $\frac{18}{5}$
+보기4: $4$
+보기5: $16$
+정답: 2
+해설:
+$\nabla f = (2xy,\ x^2 - 3y^2)$ 이므로 점 $(2, 1)$ 에서 $\nabla f = (4,\,1)$
+$\mathbf{v}$ 방향의 단위벡터는 $\mathbf{u} = \left(\frac{3}{5},\,\frac{4}{5}\right)$ 이므로
+$$D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u} = 4 \cdot \frac{3}{5} + 1 \cdot \frac{4}{5} = \frac{16}{5}$$
+($\mathbf{v}$ 를 단위벡터로 바꾸지 않으면 $16$ 이 되어 틀린다.)
+
+=== MV-08
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 이변수 함수의 극댓값
+문제:
+함수 $f(x, y) = -x^3 + 3x - y^2 + 1$ 의 극댓값은?
+보기1: $-1$
+보기2: $0$
+보기3: $1$
+보기4: $2$
+보기5: $3$
+정답: 5
+해설:
+$f_x = -3x^2 + 3 = 0$, $f_y = -2y = 0$ 에서 임계점은 $(1, 0)$, $(-1, 0)$ 이다.
+$f_{xx} = -6x$, $f_{yy} = -2$, $f_{xy} = 0$ 이므로 $D = f_{xx} f_{yy} - f_{xy}^2 = 12x$
+- $(1, 0)$ : $D = 12 > 0$, $f_{xx} = -6 < 0$ → 극대, $f(1, 0) = 3$
+- $(-1, 0)$ : $D = -12 < 0$ → 안장점
+따라서 극댓값은 $3$
+
+=== MV-09
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 라그랑주 승수법
+문제:
+$x^2 + y^2 = 5$ 를 만족시키는 실수 $x$, $y$ 에 대하여 $x + 2y$ 의 최댓값은?
+보기1: $\sqrt{5}$
+보기2: $2\sqrt{5}$
+보기3: $5$
+보기4: $5\sqrt{2}$
+보기5: $10$
+정답: 3
+해설:
+$\nabla(x + 2y) = \lambda \nabla(x^2 + y^2)$ 에서 $1 = 2\lambda x$, $2 = 2\lambda y$ 이므로 $y = 2x$
+$x^2 + 4x^2 = 5$ 에서 $x = \pm 1$ 이고, $(1,\,2)$ 일 때 최댓값 $1 + 4 = 5$
+(코시-슈바르츠 부등식으로도 $(x + 2y)^2 \le (1^2 + 2^2)(x^2 + y^2) = 25$)
+
+=== MV-10
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 적분 순서의 변경
+문제:
+다음 반복적분의 값은?
+$$\int_0^1 \int_x^1 e^{y^2}\,dy\,dx$$
+보기1: $\frac{e - 1}{2}$
+보기2: $1$
+보기3: $\frac{e}{2}$
+보기4: $e - 1$
+보기5: $\frac{e + 1}{2}$
+정답: 1
+해설:
+$e^{y^2}$ 의 부정적분은 초등함수로 나타낼 수 없으므로 적분 순서를 바꾼다.
+영역 $\{0 \le x \le 1,\ x \le y \le 1\}$ 은 $\{0 \le y \le 1,\ 0 \le x \le y\}$ 와 같으므로
+$$\int_0^1 \int_0^y e^{y^2}\,dx\,dy = \int_0^1 y e^{y^2}\,dy = \left[\frac{1}{2}e^{y^2}\right]_0^1 = \frac{e - 1}{2}$$
+
+=== MV-11
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 사면체 위의 삼중적분
+문제:
+영역 $E = \{(x, y, z) \mid x \ge 0,\ y \ge 0,\ z \ge 0,\ x + y + z \le 1\}$ 에 대하여 다음 삼중적분의 값은?
+$$\iiint_E z\,dV$$
+보기1: $\frac{1}{24}$
+보기2: $\frac{1}{12}$
+보기3: $\frac{1}{8}$
+보기4: $\frac{1}{6}$
+보기5: $\frac{1}{4}$
+정답: 1
+해설:
+높이 $z$ 에서의 단면은 $x + y \le 1 - z$ 인 직각이등변삼각형이고 넓이는 $\frac{(1 - z)^2}{2}$ 이다.
+$$\iiint_E z\,dV = \int_0^1 z \cdot \frac{(1 - z)^2}{2}\,dz = \frac{1}{2}\left(\frac{1}{2} - \frac{2}{3} + \frac{1}{4}\right) = \frac{1}{24}$$
+(참고: $E$ 의 부피는 $\frac{1}{6}$)
+
+=== MV-12
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 극좌표를 이용한 이중적분
+문제:
+$D = \{(x, y) \mid x^2 + y^2 \le 4\}$ 일 때 다음 이중적분의 값은?
+$$\iint_D e^{-(x^2 + y^2)}\,dA$$
+보기1: $\frac{\pi}{2}(1 - e^{-4})$
+보기2: $\pi(1 - e^{-2})$
+보기3: $\pi(1 - e^{-4})$
+보기4: $2\pi(1 - e^{-2})$
+보기5: $2\pi(1 - e^{-4})$
+정답: 3
+해설:
+극좌표로 바꾸면 $dA = r\,dr\,d\theta$ 이므로
+$$\int_0^{2\pi} \int_0^2 e^{-r^2}\,r\,dr\,d\theta = 2\pi\left[-\frac{1}{2}e^{-r^2}\right]_0^2 = \pi(1 - e^{-4})$$
+
+=== MV-13
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 보존적 벡터장의 선적분
+문제:
+벡터장 $\mathbf{F}(x, y) = (2xy + 1,\ x^2 + 3y^2)$ 에 대하여, 점 $(0, 0)$ 에서 점 $(1, 2)$ 까지 곡선 $y = 2x^3$ 을 따라가는 경로를 $C$ 라 할 때 다음 선적분의 값은?
+$$\int_C \mathbf{F} \cdot d\mathbf{r}$$
+보기1: $9$
+보기2: $11$
+보기3: $12$
+보기4: $15$
+보기5: 경로에 따라 값이 다르다
+정답: 2
+해설:
+$\frac{\partial}{\partial y}(2xy + 1) = 2x = \frac{\partial}{\partial x}(x^2 + 3y^2)$ 이므로 $\mathbf{F}$ 는 보존적 벡터장이다.
+퍼텐셜 함수 $f(x, y) = x^2 y + x + y^3$ ($\nabla f = \mathbf{F}$) 을 이용하면 경로와 관계없이
+$$\int_C \mathbf{F} \cdot d\mathbf{r} = f(1, 2) - f(0, 0) = 2 + 1 + 8 = 11$$
+
+=== MV-14
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 그린 정리
+문제:
+$C$ 가 원 $x^2 + y^2 = 4$ 를 시계 반대 방향으로 한 바퀴 도는 곡선일 때 다음 선적분의 값은?
+$$\oint_C (x^2 - y)\,dx + (x + y^3)\,dy$$
+보기1: $0$
+보기2: $2\pi$
+보기3: $4\pi$
+보기4: $8\pi$
+보기5: $16\pi$
+정답: 4
+해설:
+$P = x^2 - y$, $Q = x + y^3$ 이라 하면 $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 1 - (-1) = 2$ 이므로 그린 정리에 의해
+$$\oint_C P\,dx + Q\,dy = \iint_D 2\,dA = 2 \times (\text{원의 넓이 } 4\pi) = 8\pi$$
+
+=== MV-15
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 벡터장의 회전
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (xy,\ yz,\ zx)$ 의 점 $(1,\,2,\,3)$ 에서의 회전 $\nabla \times \mathbf{F}$ 는?
+보기1: $(2,\,3,\,1)$
+보기2: $(-1,\,-2,\,-3)$
+보기3: $(-3,\,-1,\,-2)$
+보기4: $(1,\,2,\,3)$
+보기5: $(-2,\,-3,\,-1)$
+정답: 5
+해설:
+$$\nabla \times \mathbf{F} = \left(\frac{\partial (zx)}{\partial y} - \frac{\partial (yz)}{\partial z},\ \frac{\partial (xy)}{\partial z} - \frac{\partial (zx)}{\partial x},\ \frac{\partial (yz)}{\partial x} - \frac{\partial (xy)}{\partial y}\right) = (-y,\ -z,\ -x)$$
+따라서 점 $(1, 2, 3)$ 에서 $(-2,\,-3,\,-1)$
+
+=== MV-16
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 변수변환과 야코비안
+문제:
+타원 영역 $D = \left\{(x, y) \,\middle|\, \frac{x^2}{4} + \frac{y^2}{9} \le 1\right\}$ 에 대하여 다음 이중적분의 값은?
+$$\iint_D \left(\frac{x^2}{4} + \frac{y^2}{9}\right)dA$$
+보기1: $\frac{\pi}{2}$
+보기2: $\pi$
+보기3: $\frac{3\pi}{2}$
+보기4: $2\pi$
+보기5: $3\pi$
+정답: 5
+해설:
+$x = 2u$, $y = 3v$ 로 치환하면 야코비안은 $\left|\frac{\partial(x, y)}{\partial(u, v)}\right| = 6$ 이고, 영역은 단위원 $u^2 + v^2 \le 1$ 이 된다.
+$$\iint_{u^2 + v^2 \le 1} (u^2 + v^2) \cdot 6\,du\,dv = 6\int_0^{2\pi} \int_0^1 r^2 \cdot r\,dr\,d\theta = 6 \cdot \frac{\pi}{2} = 3\pi$$
+(야코비안을 곱하지 않으면 $\frac{\pi}{2}$ 가 되어 틀린다.)
+
+=== MV-17
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 선형근사
+문제:
+함수 $f(x, y) = \sqrt{x^2 + y^2}$ 의 점 $(3,\,4)$ 에서의 선형근사를 이용하여 구한 $f(2.97,\,4.04)$ 의 근삿값은?
+보기1: $4.950$
+보기2: $4.986$
+보기3: $5.000$
+보기4: $5.014$
+보기5: $5.050$
+정답: 4
+해설:
+점 $(3, 4)$ 에서 $f_x = \frac{x}{\sqrt{x^2 + y^2}} = \frac{3}{5}$, $f_y = \frac{y}{\sqrt{x^2 + y^2}} = \frac{4}{5}$ 이므로
+$$f(2.97,\,4.04) \approx 5 + \frac{3}{5}(-0.03) + \frac{4}{5}(0.04) = 5 - 0.018 + 0.032 = 5.014$$
+
+=== MV-18
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 이변수 함수의 극한
+문제:
+다음 중 $(x, y) \to (0, 0)$ 일 때 극한값이 존재하는 것은?
+보기1: $\frac{x^3}{x^2 + y^2}$
+보기2: $\frac{xy}{x^2 + y^2}$
+보기3: $\frac{x^2 - y^2}{x^2 + y^2}$
+보기4: $\frac{x^2 y}{x^4 + y^2}$
+보기5: $\frac{xy^2}{x^2 + y^4}$
+정답: 1
+해설:
+① $\left|\frac{x^3}{x^2 + y^2}\right| = |x| \cdot \frac{x^2}{x^2 + y^2} \le |x| \to 0$ 이므로 극한값은 $0$ 이다.
+② $y = mx$ 를 따라가면 $\frac{m}{1 + m^2}$ 으로 $m$ 에 따라 다르다.
+③ $x$축을 따라가면 $1$, $y$축을 따라가면 $-1$ 이다.
+④ $y = mx^2$ 을 따라가면 $\frac{m}{1 + m^2}$ 이다.
+⑤ $x = my^2$ 을 따라가면 $\frac{m}{m^2 + 1}$ 이다.
+따라서 ② ~ ⑤ 는 극한이 존재하지 않는다.
+
+=== MV-19
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 포물면의 곡면적
+문제:
+포물면 $z = x^2 + y^2$ 중에서 평면 $z = 2$ 아래에 있는 부분의 곡면적은?
+보기1: $2\pi$
+보기2: $\frac{13\pi}{6}$
+보기3: $\frac{13\pi}{3}$
+보기4: $5\pi$
+보기5: $\frac{26\pi}{3}$
+정답: 3
+해설:
+$z_x = 2x$, $z_y = 2y$ 이고 영역은 $x^2 + y^2 \le 2$ 이므로
+$$S = \iint_D \sqrt{1 + 4x^2 + 4y^2}\,dA = \int_0^{2\pi} \int_0^{\sqrt{2}} \sqrt{1 + 4r^2}\,r\,dr\,d\theta = 2\pi\left[\frac{(1 + 4r^2)^{3/2}}{12}\right]_0^{\sqrt{2}} = 2\pi \cdot \frac{27 - 1}{12} = \frac{13\pi}{3}$$
+
+=== MV-20
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 발산 정리
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (x + y^2,\ y + z^2,\ z + x^2)$ 와 바깥쪽을 향하는 구면 $S : x^2 + y^2 + z^2 = 4$ 에 대하여 다음 면적분의 값은?
+$$\iint_S \mathbf{F} \cdot d\mathbf{S}$$
+보기1: $\frac{32\pi}{3}$
+보기2: $32\pi$
+보기3: $48\pi$
+보기4: $64\pi$
+보기5: $96\pi$
+정답: 2
+해설:
+$\nabla \cdot \mathbf{F} = 1 + 1 + 1 = 3$ 이므로 발산 정리에 의해
+$$\iint_S \mathbf{F} \cdot d\mathbf{S} = \iiint_E 3\,dV = 3 \cdot \frac{4}{3}\pi \cdot 2^3 = 32\pi$$
+(①은 구의 부피이다.)
+
+=== MV-21
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 제약 조건이 있는 최댓값
+문제:
+양수 $x$, $y$, $z$ 가 $x + 2y + 3z = 18$ 을 만족시킬 때 $xyz$ 의 최댓값은?
+보기1: $24$
+보기2: $27$
+보기3: $36$
+보기4: $48$
+보기5: $72$
+정답: 3
+해설:
+라그랑주 승수법: $yz = \lambda$, $xz = 2\lambda$, $xy = 3\lambda$ 에서 $x = 2y = 3z$
+$x + x + x = 18$ 이므로 $x = 6,\ y = 3,\ z = 2$ 이고 $xyz = 36$
+(산술-기하 평균으로도 $x \cdot 2y \cdot 3z \le \left(\frac{x + 2y + 3z}{3}\right)^3 = 216$ 이므로 $xyz \le 36$)
+($x = y = z = 3$ 일 때의 값 $27$ 은 최댓값이 아니다.)
+
+=== MV-22
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 구면좌표를 이용한 삼중적분
+문제:
+$E$ 가 단위구 $x^2 + y^2 + z^2 \le 1$ 일 때 다음 삼중적분의 값은?
+$$\iiint_E e^{(x^2 + y^2 + z^2)^{3/2}}\,dV$$
+보기1: $\frac{4\pi(e - 1)}{3}$
+보기2: $2\pi(e - 1)$
+보기3: $\frac{4\pi e}{3}$
+보기4: $4\pi(e - 1)$
+보기5: $4\pi e$
+정답: 1
+해설:
+구면좌표에서 $x^2 + y^2 + z^2 = \rho^2$, $dV = \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta$ 이므로
+$$\int_0^{2\pi} \int_0^{\pi} \int_0^1 e^{\rho^3} \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \left[\frac{e^{\rho^3}}{3}\right]_0^1 = \frac{4\pi(e - 1)}{3}$$
+
+=== MV-23
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 경로에 따라 달라지는 선적분
+문제:
+벡터장 $\mathbf{F}(x, y) = (y^2,\ x)$ 에 대하여, 점 $(0, 0)$ 에서 점 $(1, 1)$ 까지 포물선 $y = x^2$ 을 따라가는 곡선을 $C$ 라 할 때 다음 선적분의 값은?
+$$\int_C \mathbf{F} \cdot d\mathbf{r}$$
+보기1: $\frac{2}{3}$
+보기2: $\frac{3}{4}$
+보기3: $\frac{5}{6}$
+보기4: $\frac{13}{15}$
+보기5: $1$
+정답: 4
+해설:
+$\frac{\partial}{\partial y}(y^2) = 2y \ne 1 = \frac{\partial}{\partial x}(x)$ 이므로 보존적 벡터장이 아니다. 곡선을 직접 매개화한다.
+$x = t$, $y = t^2$ $(0 \le t \le 1)$ 이면 $dx = dt$, $dy = 2t\,dt$ 이므로
+$$\int_0^1 \left(t^4 + t \cdot 2t\right)dt = \frac{1}{5} + \frac{2}{3} = \frac{13}{15}$$
+(직선 $y = x$ 를 따라가면 $\frac{5}{6}$ 으로, 경로에 따라 값이 다르다.)
+
+=== MV-24
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 임계점의 분류
+문제:
+함수 $f(x, y) = x^4 + y^4 - 4xy$ 의 임계점 중 극소점의 개수를 $a$, 안장점의 개수를 $b$ 라 할 때 $(a,\,b)$ 는?
+보기1: $(1,\,1)$
+보기2: $(2,\,1)$
+보기3: $(1,\,2)$
+보기4: $(2,\,0)$
+보기5: $(3,\,0)$
+정답: 2
+해설:
+$f_x = 4x^3 - 4y = 0$, $f_y = 4y^3 - 4x = 0$ 에서 $y = x^3$, $x = y^3 = x^9$ 이므로 $x = 0,\ \pm 1$
+임계점은 $(0, 0)$, $(1, 1)$, $(-1, -1)$ 이고 $D = f_{xx} f_{yy} - f_{xy}^2 = 144x^2y^2 - 16$
+- $(0, 0)$ : $D = -16 < 0$ → 안장점
+- $(1, 1)$, $(-1, -1)$ : $D = 128 > 0$, $f_{xx} = 12 > 0$ → 극소 (극솟값 $-2$)
+따라서 $(a, b) = (2,\,1)$
+
+=== MV-25
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 가우스 적분
+문제:
+극좌표를 이용한 이중적분으로 다음 이상적분의 값을 구하면?
+$$\int_0^{\infty} e^{-x^2}\,dx$$
+보기1: $\frac{\sqrt{\pi}}{4}$
+보기2: $\frac{1}{2}$
+보기3: $\frac{\sqrt{2}}{2}$
+보기4: $\frac{\pi}{4}$
+보기5: $\frac{\sqrt{\pi}}{2}$
+정답: 5
+해설:
+$I = \int_0^{\infty} e^{-x^2}\,dx$ 라 하면
+$$I^2 = \int_0^{\infty} \int_0^{\infty} e^{-(x^2 + y^2)}\,dx\,dy = \int_0^{\pi/2} \int_0^{\infty} e^{-r^2}\,r\,dr\,d\theta = \frac{\pi}{2} \cdot \frac{1}{2} = \frac{\pi}{4}$$
+$I > 0$ 이므로 $I = \frac{\sqrt{\pi}}{2}$ ($I^2$ 의 값 $\frac{\pi}{4}$ 와 헷갈리지 않도록 주의)
+
+=== MV-26
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 두 벡터가 이루는 각
+문제:
+두 벡터 $\mathbf{u} = (1,\,1,\,0)$, $\mathbf{v} = (0,\,1,\,1)$ 이 이루는 각의 크기 $\theta$ $(0 \le \theta \le \pi)$ 는?
+보기1: $\frac{\pi}{3}$
+보기2: $\frac{\pi}{2}$
+보기3: $\frac{2\pi}{3}$
+보기4: $\frac{3\pi}{4}$
+보기5: $\pi$
+정답: 1
+해설:
+$$\cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}|\,|\mathbf{v}|} = \frac{0 + 1 + 0}{\sqrt{2}\,\sqrt{2}} = \frac{1}{2}$$
+이므로 $\theta = \frac{\pi}{3}$
+
+=== MV-27
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 점과 평면 사이의 거리
+문제:
+점 $(1,\,2,\,3)$ 과 평면 $2x - y + 2z = 1$ 사이의 거리는?
+보기1: $1$
+보기2: $\frac{4}{3}$
+보기3: $\frac{5}{3}$
+보기4: $2$
+보기5: $5$
+정답: 3
+해설:
+점 $(x_0, y_0, z_0)$ 과 평면 $ax + by + cz = d$ 사이의 거리는 $\frac{|ax_0 + by_0 + cz_0 - d|}{\sqrt{a^2 + b^2 + c^2}}$ 이므로
+$$\frac{|2 - 2 + 6 - 1|}{\sqrt{4 + 1 + 4}} = \frac{5}{3}$$
+(분모의 $\sqrt{a^2 + b^2 + c^2} = 3$ 으로 나누지 않으면 ⑤가 되어 틀린다.)
+
+=== MV-28
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 혼합 편도함수
+문제:
+함수 $f(x, y) = x^3 y^2$ 에 대하여 $f_{xy}(1,\,2)$ 의 값은?
+보기1: $2$
+보기2: $12$
+보기3: $24$
+보기4: $36$
+보기5: $48$
+정답: 2
+해설:
+$f_x = 3x^2 y^2$ 이고, 이것을 $y$ 에 대하여 미분하면 $f_{xy} = 6x^2 y$ 이다.
+따라서 $f_{xy}(1, 2) = 6 \cdot 1 \cdot 2 = 12$
+(참고: $f_{xx}(1, 2) = 6xy^2 = 24$, $f_{yy}(1, 2) = 2x^3 = 2$)
+
+=== MV-29
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 공간에서 삼각형의 넓이
+문제:
+세 점 $A(1,\,0,\,0)$, $B(0,\,2,\,0)$, $C(0,\,0,\,3)$ 을 꼭짓점으로 하는 삼각형의 넓이는?
+보기1: $\frac{3}{2}$
+보기2: $3$
+보기3: $\sqrt{11}$
+보기4: $\frac{7}{2}$
+보기5: $7$
+정답: 4
+해설:
+$\overrightarrow{AB} = (-1,\,2,\,0)$, $\overrightarrow{AC} = (-1,\,0,\,3)$ 이므로
+$$\overrightarrow{AB} \times \overrightarrow{AC} = (2 \cdot 3 - 0 \cdot 0,\ 0 \cdot (-1) - (-1) \cdot 3,\ (-1) \cdot 0 - 2 \cdot (-1)) = (6,\,3,\,2)$$
+삼각형의 넓이는 외적의 크기의 절반이므로 $\frac{1}{2}\sqrt{36 + 9 + 4} = \frac{7}{2}$
+(⑤의 $7$ 은 두 벡터가 만드는 평행사변형의 넓이이다.)
+
+=== MV-30
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 벡터장의 발산
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (x^2 y,\ yz,\ xz^2)$ 의 점 $(1,\,1,\,1)$ 에서의 발산 $\nabla \cdot \mathbf{F}$ 의 값은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $5$
+정답: 5
+해설:
+$$\nabla \cdot \mathbf{F} = \frac{\partial}{\partial x}(x^2 y) + \frac{\partial}{\partial y}(yz) + \frac{\partial}{\partial z}(xz^2) = 2xy + z + 2xz$$
+이므로 점 $(1, 1, 1)$ 에서 $2 + 1 + 2 = 5$
+
+=== MV-31
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 법선벡터가 주어진 평면의 방정식
+문제:
+점 $(1,\,1,\,1)$ 을 지나고 법선벡터가 $\mathbf{n} = (2,\,-1,\,3)$ 인 평면의 방정식은?
+보기1: $2x - y + 3z = 4$
+보기2: $2x - y + 3z = 0$
+보기3: $2x - y + 3z = 6$
+보기4: $x + y + z = 4$
+보기5: $2x + y + 3z = 4$
+정답: 1
+해설:
+법선벡터가 $(a, b, c)$ 이고 점 $(x_0, y_0, z_0)$ 을 지나는 평면은 $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$ 이므로
+$$2(x - 1) - (y - 1) + 3(z - 1) = 0 \ \Rightarrow\ 2x - y + 3z = 4$$
+
+=== MV-32
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 직선과 평면의 교점
+문제:
+점 $(1,\,2,\,3)$ 을 지나고 방향벡터가 $(2,\,-1,\,1)$ 인 직선이 평면 $x + y + z = 12$ 와 만나는 점은?
+보기1: $(3,\,1,\,4)$
+보기2: $(5,\,0,\,5)$
+보기3: $(6,\,-1,\,7)$
+보기4: $(7,\,-1,\,6)$
+보기5: $(9,\,-2,\,7)$
+정답: 4
+해설:
+직선 위의 점은 $(1 + 2t,\ 2 - t,\ 3 + t)$ 로 나타낼 수 있다. 평면의 방정식에 대입하면
+$$(1 + 2t) + (2 - t) + (3 + t) = 6 + 2t = 12 \ \Rightarrow\ t = 3$$
+따라서 교점은 $(7,\,-1,\,6)$
+(③도 평면 위의 점이지만 직선 위에 있지 않다.)
+
+=== MV-33
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 반복적분의 계산
+문제:
+다음 반복적분의 값은?
+$$\int_0^2 \int_0^1 (x + 2y)\,dy\,dx$$
+보기1: $1$
+보기2: $\frac{3}{2}$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 5
+해설:
+안쪽 적분부터 계산하면
+$$\int_0^1 (x + 2y)\,dy = \Big[xy + y^2\Big]_0^1 = x + 1$$
+$$\int_0^2 (x + 1)\,dx = \left[\frac{x^2}{2} + x\right]_0^2 = 2 + 2 = 4$$
+
+=== MV-34
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 삼각형 영역 위의 반복적분
+문제:
+다음 반복적분의 값은?
+$$\int_0^1 \int_0^x xy\,dy\,dx$$
+보기1: $\frac{1}{24}$
+보기2: $\frac{1}{8}$
+보기3: $\frac{1}{6}$
+보기4: $\frac{1}{4}$
+보기5: $\frac{1}{2}$
+정답: 2
+해설:
+$$\int_0^x xy\,dy = x \cdot \frac{x^2}{2} = \frac{x^3}{2}, \qquad \int_0^1 \frac{x^3}{2}\,dx = \frac{1}{8}$$
+
+=== MV-35
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 평행육면체의 부피
+문제:
+세 벡터 $\mathbf{a} = (1,\,0,\,1)$, $\mathbf{b} = (2,\,1,\,0)$, $\mathbf{c} = (0,\,1,\,2)$ 로 만들어지는 평행육면체의 부피는?
+보기1: $\frac{2}{3}$
+보기2: $2$
+보기3: $4$
+보기4: $6$
+보기5: $8$
+정답: 3
+해설:
+평행육면체의 부피는 스칼라 삼중곱의 절댓값 $|\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c})|$ 이다.
+$$\mathbf{a} \cdot (\mathbf{b} \times \mathbf{c}) = \begin{vmatrix} 1 & 0 & 1 \\ 2 & 1 & 0 \\ 0 & 1 & 2 \end{vmatrix} = 1(2 - 0) - 0 + 1(2 - 0) = 4$$
+따라서 부피는 $4$ (①의 $\frac{2}{3}$ 은 같은 세 벡터로 만든 사면체의 부피 $\frac{4}{6}$ 이다.)
+
+=== MV-36
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 원판 위의 이중적분
+문제:
+$D = \{(x, y) \mid x^2 + y^2 \le 1\}$ 일 때 다음 이중적분의 값은?
+$$\iint_D (x^2 + y^2)\,dA$$
+보기1: $\frac{\pi}{4}$
+보기2: $\frac{\pi}{2}$
+보기3: $\frac{2\pi}{3}$
+보기4: $\pi$
+보기5: $2\pi$
+정답: 2
+해설:
+극좌표로 바꾸면 $x^2 + y^2 = r^2$, $dA = r\,dr\,d\theta$ 이므로
+$$\int_0^{2\pi} \int_0^1 r^2 \cdot r\,dr\,d\theta = 2\pi \cdot \frac{1}{4} = \frac{\pi}{2}$$
+($dA$ 에 $r$ 을 곱하지 않으면 $\frac{2\pi}{3}$ 이 되어 틀린다.)
+
+=== MV-37
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 최대 변화율
+문제:
+함수 $f(x, y, z) = x^2 + y^2 + z^2$ 의 점 $(1,\,2,\,2)$ 에서의 최대 변화율(방향도함수의 최댓값)은?
+보기1: $3$
+보기2: $4$
+보기3: $2\sqrt{5}$
+보기4: $5$
+보기5: $6$
+정답: 5
+해설:
+방향도함수 $D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u}$ 는 $\mathbf{u}$ 가 $\nabla f$ 와 같은 방향일 때 최대이고, 그 값은 $|\nabla f|$ 이다.
+$\nabla f = (2x,\,2y,\,2z) = (2,\,4,\,4)$ 이므로 최대 변화율은 $\sqrt{4 + 16 + 16} = 6$
+
+=== MV-38
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 라플라시안
+문제:
+함수 $f(x, y) = x^2 y + y^3$ 에 대하여 점 $(2,\,-1)$ 에서 $f_{xx} + f_{yy}$ 의 값은?
+보기1: $-8$
+보기2: $-6$
+보기3: $-2$
+보기4: $6$
+보기5: $8$
+정답: 1
+해설:
+$f_x = 2xy$, $f_{xx} = 2y$ 이고 $f_y = x^2 + 3y^2$, $f_{yy} = 6y$ 이므로
+$$f_{xx} + f_{yy} = 8y$$
+점 $(2, -1)$ 에서 $8 \cdot (-1) = -8$
+
+=== MV-39
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 나선의 속력
+문제:
+곡선 $\mathbf{r}(t) = (\cos t,\ \sin t,\ t)$ 위를 움직이는 점의 속력 $|\mathbf{r}'(t)|$ 은?
+보기1: $\frac{1}{2}$
+보기2: $1$
+보기3: $\sqrt{2}$
+보기4: $\sqrt{3}$
+보기5: $2$
+정답: 3
+해설:
+$\mathbf{r}'(t) = (-\sin t,\ \cos t,\ 1)$ 이므로
+$$|\mathbf{r}'(t)| = \sqrt{\sin^2 t + \cos^2 t + 1} = \sqrt{2}$$
+(속력은 $t$ 에 관계없이 일정하다.)
+
+=== MV-40
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 나선의 길이
+문제:
+곡선 $\mathbf{r}(t) = (3\cos t,\ 3\sin t,\ 4t)$ $(0 \le t \le 2\pi)$ 의 길이는?
+보기1: $6\pi$
+보기2: $8\pi$
+보기3: $9\pi$
+보기4: $10\pi$
+보기5: $14\pi$
+정답: 4
+해설:
+$\mathbf{r}'(t) = (-3\sin t,\ 3\cos t,\ 4)$ 이므로 $|\mathbf{r}'(t)| = \sqrt{9 + 16} = 5$
+$$L = \int_0^{2\pi} 5\,dt = 10\pi$$
+(①의 $6\pi$ 는 바닥에 비친 원의 둘레, ②의 $8\pi$ 는 올라간 높이이다.)
+
+=== MV-41
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 삼각형 영역의 이중적분
+문제:
+세 점 $(0,\,0)$, $(1,\,0)$, $(0,\,1)$ 을 꼭짓점으로 하는 삼각형 영역을 $T$ 라 할 때 다음 이중적분의 값은?
+$$\iint_T (x + y)\,dA$$
+보기1: $\frac{1}{6}$
+보기2: $\frac{1}{4}$
+보기3: $\frac{1}{3}$
+보기4: $\frac{1}{2}$
+보기5: $\frac{2}{3}$
+정답: 3
+해설:
+$T = \{0 \le x \le 1,\ 0 \le y \le 1 - x\}$ 이므로
+$$\int_0^1 \int_0^{1 - x} (x + y)\,dy\,dx = \int_0^1 \left(x(1 - x) + \frac{(1 - x)^2}{2}\right)dx = \int_0^1 \frac{1 - x^2}{2}\,dx = \frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}$$
+
+=== MV-42
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 이변수 함수의 평균값
+문제:
+정사각형 영역 $R = [0,\,2] \times [0,\,2]$ 에서 함수 $f(x, y) = xy$ 의 평균값은?
+보기1: $\frac{1}{2}$
+보기2: $1$
+보기3: $2$
+보기4: $4$
+보기5: $8$
+정답: 2
+해설:
+평균값은 $\frac{1}{(R\text{의 넓이})}\iint_R f\,dA$ 이다.
+$$\iint_R xy\,dA = \int_0^2 x\,dx \int_0^2 y\,dy = 2 \cdot 2 = 4$$
+$R$ 의 넓이가 $4$ 이므로 평균값은 $\frac{4}{4} = 1$ (④의 $4$ 는 이중적분의 값이다.)
+
+=== MV-43
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 로그함수의 편도함수
+문제:
+함수 $f(x, y) = \ln(x^2 + y^2)$ 에 대하여 $f_x(1,\,1) + f_y(1,\,1)$ 의 값은?
+보기1: $0$
+보기2: $\frac{1}{2}$
+보기3: $1$
+보기4: $2$
+보기5: $4$
+정답: 4
+해설:
+$f_x = \frac{2x}{x^2 + y^2}$, $f_y = \frac{2y}{x^2 + y^2}$ 이므로 점 $(1, 1)$ 에서
+$$f_x + f_y = \frac{2}{2} + \frac{2}{2} = 2$$
+
+=== MV-44
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 완전제곱식을 이용한 최솟값
+문제:
+함수 $f(x, y) = x^2 + y^2 - 2x + 4y + 7$ 의 최솟값은?
+보기1: $2$
+보기2: $3$
+보기3: $4$
+보기4: $7$
+보기5: $12$
+정답: 1
+해설:
+$$f(x, y) = (x - 1)^2 + (y + 2)^2 + 2$$
+이므로 $(x, y) = (1, -2)$ 에서 최솟값 $2$ 를 갖는다.
+(편미분으로 구해도 $f_x = 2x - 2 = 0$, $f_y = 2y + 4 = 0$ 에서 임계점은 $(1, -2)$ 이다.)
+
+=== MV-45
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 전미분을 이용한 근사
+문제:
+함수 $z = x^2 y$ 에서 $(x, y)$ 가 $(2,\,1)$ 에서 $(2.1,\,1.2)$ 로 변할 때, 전미분 $dz$ 로 구한 $z$ 의 변화량의 근삿값은?
+보기1: $0.4$
+보기2: $0.6$
+보기3: $0.8$
+보기4: $1$
+보기5: $1.2$
+정답: 5
+해설:
+$dz = z_x\,dx + z_y\,dy = 2xy\,dx + x^2\,dy$ 이고 $dx = 0.1$, $dy = 0.2$ 이므로
+$$dz = 2 \cdot 2 \cdot 1 \cdot 0.1 + 4 \cdot 0.2 = 0.4 + 0.8 = 1.2$$
+(실제 변화량은 $2.1^2 \cdot 1.2 - 4 = 1.292$ 이다.)
+
+=== MV-46
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 평면 아래의 부피
+문제:
+평면 $z = 4 - x - y$ 와 $xy$평면 사이에 있고 정사각형 $[0,\,1] \times [0,\,1]$ 위에 있는 입체의 부피는?
+보기1: $2$
+보기2: $3$
+보기3: $\frac{7}{2}$
+보기4: $4$
+보기5: $5$
+정답: 2
+해설:
+$$V = \int_0^1 \int_0^1 (4 - x - y)\,dy\,dx = \int_0^1 \left(4 - x - \frac{1}{2}\right)dx = 4 - \frac{1}{2} - \frac{1}{2} = 3$$
+
+=== MV-47
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 가장 빠르게 감소하는 방향
+문제:
+함수 $f(x, y) = x^2 y + y^3$ 이 점 $(1,\,1)$ 에서 가장 빠르게 감소하는 방향의 단위벡터는?
+보기1: $\left(-\frac{1}{\sqrt{5}},\,-\frac{2}{\sqrt{5}}\right)$
+보기2: $\left(\frac{1}{\sqrt{5}},\,\frac{2}{\sqrt{5}}\right)$
+보기3: $\left(-\frac{2}{\sqrt{5}},\,-\frac{1}{\sqrt{5}}\right)$
+보기4: $\left(\frac{2}{\sqrt{5}},\,-\frac{1}{\sqrt{5}}\right)$
+보기5: $(-2,\,-4)$
+정답: 1
+해설:
+$\nabla f = (2xy,\ x^2 + 3y^2)$ 이므로 점 $(1, 1)$ 에서 $\nabla f = (2,\,4)$ 이다.
+함수는 $-\nabla f$ 방향으로 가장 빠르게 감소하므로, 단위벡터는
+$$-\frac{\nabla f}{|\nabla f|} = -\frac{(2,\,4)}{2\sqrt{5}} = \left(-\frac{1}{\sqrt{5}},\,-\frac{2}{\sqrt{5}}\right)$$
+(②는 가장 빠르게 증가하는 방향, ⑤는 단위벡터가 아니다.)
+
+=== MV-48
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 직선 위에서의 최솟값
+문제:
+$x + y = 4$ 를 만족시키는 실수 $x$, $y$ 에 대하여 $x^2 + y^2$ 의 최솟값은?
+보기1: $2$
+보기2: $2\sqrt{2}$
+보기3: $4$
+보기4: $4\sqrt{2}$
+보기5: $8$
+정답: 5
+해설:
+라그랑주 승수법: $\nabla(x^2 + y^2) = \lambda\nabla(x + y)$ 에서 $2x = \lambda$, $2y = \lambda$ 이므로 $x = y$
+$x + y = 4$ 에서 $x = y = 2$ 이고 최솟값은 $4 + 4 = 8$
+(원점과 직선 사이의 거리 $\frac{4}{\sqrt{2}} = 2\sqrt{2}$ 의 제곱으로 구해도 된다. ②는 거리 자체이다.)
+
+=== MV-49
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 타원 위에서의 곱의 최댓값
+문제:
+$\frac{x^2}{8} + \frac{y^2}{2} = 1$ 을 만족시키는 실수 $x$, $y$ 에 대하여 $xy$ 의 최댓값은?
+보기1: $1$
+보기2: $\sqrt{2}$
+보기3: $\sqrt{3}$
+보기4: $2$
+보기5: $4$
+정답: 4
+해설:
+라그랑주 승수법: $\nabla(xy) = \lambda\nabla\left(\frac{x^2}{8} + \frac{y^2}{2}\right)$ 에서 $y = \frac{\lambda x}{4}$, $x = \lambda y$ 이다.
+첫째 식에서 $\lambda = \frac{4y}{x}$ 를 둘째 식에 대입하면 $x^2 = 4y^2$ 이고, 이것을 조건식에 대입하면
+$$\frac{4y^2}{8} + \frac{y^2}{2} = y^2 = 1$$
+따라서 $y = 1$, $x = 2$ 일 때 최댓값 $xy = 2$
+(매개변수 $x = 2\sqrt{2}\cos t$, $y = \sqrt{2}\sin t$ 를 쓰면 $xy = 4\sin t\cos t = 2\sin 2t \le 2$)
+
+=== MV-50
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 사분원 위의 이중적분
+문제:
+$D = \{(x, y) \mid x^2 + y^2 \le 1,\ x \ge 0,\ y \ge 0\}$ 일 때 다음 이중적분의 값은?
+$$\iint_D xy\,dA$$
+보기1: $\frac{1}{16}$
+보기2: $\frac{1}{12}$
+보기3: $\frac{1}{8}$
+보기4: $\frac{1}{6}$
+보기5: $\frac{1}{4}$
+정답: 3
+해설:
+극좌표로 바꾸면 $xy = r^2\cos\theta\sin\theta$, $dA = r\,dr\,d\theta$ 이므로
+$$\int_0^{\pi/2} \int_0^1 r^3 \cos\theta\sin\theta\,dr\,d\theta = \frac{1}{4} \cdot \left[\frac{\sin^2\theta}{2}\right]_0^{\pi/2} = \frac{1}{4} \cdot \frac{1}{2} = \frac{1}{8}$$
+
+=== MV-51
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 포물면 아래의 부피
+문제:
+포물면 $z = 4 - x^2 - y^2$ 과 $xy$평면으로 둘러싸인 입체의 부피는?
+보기1: $2\pi$
+보기2: $4\pi$
+보기3: $\frac{16\pi}{3}$
+보기4: $6\pi$
+보기5: $8\pi$
+정답: 5
+해설:
+포물면이 $xy$평면과 만나는 곡선은 $x^2 + y^2 = 4$ 이므로, 원판 $r \le 2$ 위에서 적분한다.
+$$V = \int_0^{2\pi} \int_0^2 (4 - r^2)\,r\,dr\,d\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 2\pi(8 - 4) = 8\pi$$
+
+=== MV-52
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 원기둥좌표를 이용한 삼중적분
+문제:
+$E = \{(x, y, z) \mid x^2 + y^2 \le 1,\ 0 \le z \le 2\}$ 일 때 다음 삼중적분의 값은?
+$$\iiint_E (x^2 + y^2)\,dV$$
+보기1: $\pi$
+보기2: $\frac{4\pi}{3}$
+보기3: $\frac{3\pi}{2}$
+보기4: $2\pi$
+보기5: $4\pi$
+정답: 1
+해설:
+원기둥좌표에서 $x^2 + y^2 = r^2$, $dV = r\,dz\,dr\,d\theta$ 이므로
+$$\int_0^{2\pi} \int_0^1 \int_0^2 r^2 \cdot r\,dz\,dr\,d\theta = 2\pi \cdot \frac{1}{4} \cdot 2 = \pi$$
+
+=== MV-53
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 스칼라 함수의 선적분
+문제:
+$C$ 가 점 $(0,\,0)$ 에서 점 $(3,\,4)$ 까지의 선분일 때 다음 선적분의 값은?
+$$\int_C (x + y)\,ds$$
+보기1: $\frac{7}{2}$
+보기2: $\frac{35}{2}$
+보기3: $21$
+보기4: $25$
+보기5: $35$
+정답: 2
+해설:
+$C$ 를 $x = 3t$, $y = 4t$ $(0 \le t \le 1)$ 로 매개화하면 $ds = \sqrt{3^2 + 4^2}\,dt = 5\,dt$ 이므로
+$$\int_C (x + y)\,ds = \int_0^1 7t \cdot 5\,dt = \frac{35}{2}$$
+($ds = 5\,dt$ 를 쓰지 않고 $dt$ 로 적분하면 ①이 되어 틀린다.)
+
+=== MV-54
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 원 위의 선적분
+문제:
+$C$ 가 단위원 $x^2 + y^2 = 1$ 을 시계 반대 방향으로 한 바퀴 도는 곡선일 때 다음 선적분의 값은?
+$$\oint_C x\,dy - y\,dx$$
+보기1: $-2\pi$
+보기2: $0$
+보기3: $\pi$
+보기4: $2\pi$
+보기5: $4\pi$
+정답: 4
+해설:
+$x = \cos t$, $y = \sin t$ $(0 \le t \le 2\pi)$ 로 매개화하면 $dx = -\sin t\,dt$, $dy = \cos t\,dt$ 이므로
+$$\oint_C x\,dy - y\,dx = \int_0^{2\pi} (\cos^2 t + \sin^2 t)\,dt = 2\pi$$
+(그린 정리로 보면 $\iint_D (1 + 1)\,dA = 2 \times (\text{원의 넓이}) = 2\pi$ 이다.)
+
+=== MV-55
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 그린 정리를 이용한 선적분 계산
+문제:
+$C$ 가 원 $x^2 + y^2 = 9$ 를 시계 반대 방향으로 한 바퀴 도는 곡선일 때 다음 선적분의 값은?
+$$\oint_C \left(3y - e^{\sin x}\right)dx + \left(7x + \sqrt{y^4 + 1}\right)dy$$
+보기1: $9\pi$
+보기2: $18\pi$
+보기3: $36\pi$
+보기4: $63\pi$
+보기5: $81\pi$
+정답: 3
+해설:
+직접 매개화하면 계산이 어려우므로 그린 정리를 이용한다. $P = 3y - e^{\sin x}$, $Q = 7x + \sqrt{y^4 + 1}$ 이라 하면
+$$\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 7 - 3 = 4$$
+이므로 $\oint_C P\,dx + Q\,dy = \iint_D 4\,dA = 4 \times 9\pi = 36\pi$
+
+=== MV-56
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 단위정육면체를 지나는 유량
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (x,\ y,\ z)$ 가 단위정육면체 $[0,\,1] \times [0,\,1] \times [0,\,1]$ 의 겉면을 바깥쪽으로 지나는 유량(flux)은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $6$
+보기5: $9$
+정답: 3
+해설:
+$\nabla \cdot \mathbf{F} = 1 + 1 + 1 = 3$ 이므로 발산 정리에 의해
+$$\iint_S \mathbf{F} \cdot d\mathbf{S} = \iiint_E 3\,dV = 3 \times 1 = 3$$
+(직접 계산해도 $x = 1$, $y = 1$, $z = 1$ 인 세 면에서 각각 $1$ 씩 나가고, 나머지 세 면에서는 $0$ 이다.)
+
+=== MV-57
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 일차변환을 이용한 이중적분
+문제:
+$R = \{(x, y) \mid |x| + |y| \le 1\}$ 일 때 다음 이중적분의 값은?
+$$\iint_R (x + y)^2\,dA$$
+보기1: $\frac{2}{3}$
+보기2: $1$
+보기3: $\frac{4}{3}$
+보기4: $2$
+보기5: $\frac{8}{3}$
+정답: 1
+해설:
+$u = x + y$, $v = x - y$ 로 치환하면 $R$ 은 정사각형 $-1 \le u \le 1$, $-1 \le v \le 1$ 이 된다.
+$\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2$ 이므로 $dA = \frac{1}{2}\,du\,dv$ 이다.
+$$\iint_R (x + y)^2\,dA = \frac{1}{2}\int_{-1}^{1} \int_{-1}^{1} u^2\,du\,dv = \frac{1}{2} \cdot \frac{2}{3} \cdot 2 = \frac{2}{3}$$
+(야코비안 $\frac{1}{2}$ 을 곱하지 않으면 ③이 되어 틀린다.)
+
+=== MV-58
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 이차식의 극솟값
+문제:
+함수 $f(x, y) = x^2 + xy + y^2 - 3x$ 의 극솟값은?
+보기1: $-9$
+보기2: $-6$
+보기3: $-\frac{9}{2}$
+보기4: $-3$
+보기5: $0$
+정답: 4
+해설:
+$f_x = 2x + y - 3 = 0$, $f_y = x + 2y = 0$ 을 연립하면 임계점은 $(2,\,-1)$ 이다.
+$f_{xx} = 2$, $f_{yy} = 2$, $f_{xy} = 1$ 이므로 $D = 2 \cdot 2 - 1^2 = 3 > 0$ 이고 $f_{xx} > 0$ 이어서 극소이다.
+극솟값은 $f(2, -1) = 4 - 2 + 1 - 6 = -3$
+
+=== MV-59
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 안장점에서의 함숫값
+문제:
+함수 $f(x, y) = x^3 - 3x + y^2$ 의 안장점에서의 함숫값은?
+보기1: $-2$
+보기2: $-1$
+보기3: $0$
+보기4: $1$
+보기5: $2$
+정답: 5
+해설:
+$f_x = 3x^2 - 3 = 0$, $f_y = 2y = 0$ 에서 임계점은 $(1,\,0)$, $(-1,\,0)$ 이다.
+$f_{xx} = 6x$, $f_{yy} = 2$, $f_{xy} = 0$ 이므로 $D = 12x$ 이다.
+- $(1, 0)$ : $D = 12 > 0$, $f_{xx} > 0$ → 극소 (극솟값 $-2$)
+- $(-1, 0)$ : $D = -12 < 0$ → 안장점
+따라서 안장점에서의 함숫값은 $f(-1, 0) = -1 + 3 + 0 = 2$ (①의 $-2$ 는 극솟값이다.)
+
+=== MV-60
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 두 변수의 연쇄법칙
+문제:
+$z = x^2 y$, $x = s^2 + t$, $y = st^2$ 일 때 $(s, t) = (1,\,1)$ 에서 $\frac{\partial z}{\partial s}$ 의 값은?
+보기1: $8$
+보기2: $12$
+보기3: $16$
+보기4: $20$
+보기5: $24$
+정답: 2
+해설:
+$(s, t) = (1, 1)$ 이면 $x = 2$, $y = 1$ 이다. 연쇄법칙에 의해
+$$\frac{\partial z}{\partial s} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial s} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial s} = 2xy \cdot 2s + x^2 \cdot t^2 = 4 \cdot 2 + 4 \cdot 1 = 12$$
+
+=== MV-61
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 구를 지나는 유량
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (x^3,\ y^3,\ z^3)$ 가 바깥쪽을 향하는 단위구면 $S : x^2 + y^2 + z^2 = 1$ 을 지나는 유량은?
+$$\iint_S \mathbf{F} \cdot d\mathbf{S}$$
+보기1: $\frac{4\pi}{5}$
+보기2: $\frac{4\pi}{3}$
+보기3: $\frac{8\pi}{5}$
+보기4: $2\pi$
+보기5: $\frac{12\pi}{5}$
+정답: 5
+해설:
+$\nabla \cdot \mathbf{F} = 3x^2 + 3y^2 + 3z^2 = 3\rho^2$ 이므로 발산 정리와 구면좌표에 의해
+$$\iint_S \mathbf{F} \cdot d\mathbf{S} = \iiint_E 3\rho^2\,dV = \int_0^{2\pi} \int_0^{\pi} \int_0^1 3\rho^2 \cdot \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{3}{5} = \frac{12\pi}{5}$$
+
+=== MV-62
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 음함수의 편미분
+문제:
+방정식 $x^2 + y^2 + z^2 = 3xyz$ 가 점 $(1,\,1,\,1)$ 근처에서 $z$ 를 $x$, $y$ 의 함수로 정할 때, 이 점에서 $\frac{\partial z}{\partial x}$ 의 값은?
+보기1: $-3$
+보기2: $-2$
+보기3: $-1$
+보기4: $1$
+보기5: $3$
+정답: 3
+해설:
+$F(x, y, z) = x^2 + y^2 + z^2 - 3xyz$ 라 하면 음함수 정리에 의해
+$$\frac{\partial z}{\partial x} = -\frac{F_x}{F_z} = -\frac{2x - 3yz}{2z - 3xy}$$
+점 $(1, 1, 1)$ 에서 $-\frac{2 - 3}{2 - 3} = -1$
+(부호 $-$ 를 빠뜨리면 ④가 되어 틀린다.)
+
+=== MV-63
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 구면의 접평면
+문제:
+구면 $x^2 + y^2 + z^2 = 9$ 위의 점 $(1,\,2,\,2)$ 에서의 접평면의 방정식은?
+보기1: $x + 2y + 2z = 9$
+보기2: $x + 2y + 2z = 3$
+보기3: $2x + 4y + 4z = 9$
+보기4: $x + y + z = 5$
+보기5: $2x + y + 2z = 8$
+정답: 1
+해설:
+$F(x, y, z) = x^2 + y^2 + z^2$ 이라 하면 접평면의 법선벡터는 $\nabla F(1, 2, 2) = (2,\,4,\,4)$ 이다.
+$$2(x - 1) + 4(y - 2) + 4(z - 2) = 0 \ \Rightarrow\ x + 2y + 2z = 9$$
+(구의 접평면은 반지름 방향 $(1, 2, 2)$ 에 수직이다.)
+
+=== MV-64
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 스토크스 정리
+문제:
+$C$ 가 $xy$평면 위의 원 $x^2 + y^2 = 1$ $(z = 0)$ 을 위에서 볼 때 시계 반대 방향으로 한 바퀴 도는 곡선일 때 다음 선적분의 값은?
+$$\oint_C \mathbf{F} \cdot d\mathbf{r}, \qquad \mathbf{F}(x, y, z) = (-y,\ x,\ z)$$
+보기1: $0$
+보기2: $\frac{\pi}{2}$
+보기3: $\pi$
+보기4: $2\pi$
+보기5: $4\pi$
+정답: 4
+해설:
+$\nabla \times \mathbf{F} = (0 - 0,\ 0 - 0,\ 1 - (-1)) = (0,\,0,\,2)$ 이다.
+스토크스 정리에 의해 $C$ 로 둘러싸인 원판 $D$ (위쪽 법선 $\mathbf{k}$) 에서
+$$\oint_C \mathbf{F} \cdot d\mathbf{r} = \iint_D (\nabla \times \mathbf{F}) \cdot \mathbf{k}\,dA = 2 \times \pi = 2\pi$$
+
+=== MV-65
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 평면의 일부의 곡면적
+문제:
+평면 $z = 2x + 3y$ 중에서 원기둥 $x^2 + y^2 = 1$ 의 내부에 있는 부분의 넓이는?
+보기1: $\pi$
+보기2: $\sqrt{14}\,\pi$
+보기3: $4\pi$
+보기4: $6\pi$
+보기5: $14\pi$
+정답: 2
+해설:
+$z_x = 2$, $z_y = 3$ 이므로
+$$S = \iint_D \sqrt{1 + z_x^2 + z_y^2}\,dA = \sqrt{1 + 4 + 9} \times (\text{원판의 넓이 } \pi) = \sqrt{14}\,\pi$$
+
+=== MV-66
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 반원판의 무게중심
+문제:
+반원판 $D = \{(x, y) \mid x^2 + y^2 \le 1,\ y \ge 0\}$ 의 무게중심(밀도가 일정)의 $y$좌표는?
+보기1: $\frac{1}{4}$
+보기2: $\frac{1}{3}$
+보기3: $\frac{2}{5}$
+보기4: $\frac{4}{3\pi}$
+보기5: $\frac{2}{\pi}$
+정답: 4
+해설:
+$\bar{y} = \frac{1}{A}\iint_D y\,dA$ 이고 반원판의 넓이는 $A = \frac{\pi}{2}$ 이다. 극좌표로 계산하면
+$$\iint_D y\,dA = \int_0^{\pi} \int_0^1 r\sin\theta \cdot r\,dr\,d\theta = \frac{1}{3} \cdot 2 = \frac{2}{3}$$
+따라서 $\bar{y} = \frac{2/3}{\pi/2} = \frac{4}{3\pi}$
+(⑤의 $\frac{2}{\pi}$ 는 반원 모양의 철사(곡선)의 무게중심이다.)
+
+=== MV-67
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 사면체의 부피
+문제:
+평면 $\frac{x}{2} + \frac{y}{3} + \frac{z}{6} = 1$ 과 세 좌표평면으로 둘러싸인 사면체의 부피는?
+보기1: $3$
+보기2: $6$
+보기3: $12$
+보기4: $18$
+보기5: $36$
+정답: 2
+해설:
+평면은 세 축과 $(2, 0, 0)$, $(0, 3, 0)$, $(0, 0, 6)$ 에서 만난다. 사면체의 부피는
+$$V = \frac{1}{3} \times (\text{밑면의 넓이}) \times (\text{높이}) = \frac{1}{3} \cdot \frac{2 \cdot 3}{2} \cdot 6 = 6$$
+(삼중적분 $\int_0^2 \int_0^{3(1 - x/2)} 6\left(1 - \frac{x}{2} - \frac{y}{3}\right)dy\,dx$ 로 계산해도 $6$ 이다.)
+
+=== MV-68
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 구면좌표로 구하는 원뿔 모양 입체의 부피
+문제:
+구 $x^2 + y^2 + z^2 \le 1$ 의 내부이면서 원뿔 $\phi = \frac{\pi}{3}$ 의 안쪽(즉, $0 \le \phi \le \frac{\pi}{3}$)에 있는 입체의 부피는?
+보기1: $\frac{\pi}{12}$
+보기2: $\frac{\pi}{6}$
+보기3: $\frac{\pi}{4}$
+보기4: $\frac{3\pi}{10}$
+보기5: $\frac{\pi}{3}$
+정답: 5
+해설:
+구면좌표에서 $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$ 이므로
+$$V = \int_0^{2\pi} \int_0^{\pi/3} \int_0^1 \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot \Big[-\cos\phi\Big]_0^{\pi/3} \cdot \frac{1}{3} = 2\pi \cdot \frac{1}{2} \cdot \frac{1}{3} = \frac{\pi}{3}$$
+
+=== MV-69
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 적분 순서를 바꾸는 반복적분
+문제:
+다음 반복적분의 값은?
+$$\int_0^1 \int_{\sqrt{y}}^1 \sqrt{x^3 + 1}\,dx\,dy$$
+보기1: $\frac{2}{9}(2\sqrt{2} - 1)$
+보기2: $\frac{4}{9}(2\sqrt{2} - 1)$
+보기3: $\frac{2}{3}(2\sqrt{2} - 1)$
+보기4: $2\sqrt{2} - 1$
+보기5: $2\sqrt{2}$
+정답: 1
+해설:
+영역 $\{0 \le y \le 1,\ \sqrt{y} \le x \le 1\}$ 은 $\{0 \le x \le 1,\ 0 \le y \le x^2\}$ 와 같으므로
+$$\int_0^1 \int_0^{x^2} \sqrt{x^3 + 1}\,dy\,dx = \int_0^1 x^2\sqrt{x^3 + 1}\,dx = \left[\frac{2}{9}(x^3 + 1)^{3/2}\right]_0^1 = \frac{2}{9}(2\sqrt{2} - 1)$$
+
+=== MV-70
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 정사각형 판의 관성모멘트
+문제:
+밀도가 $1$ 인 정사각형 판 $[0,\,1] \times [0,\,1]$ 의 원점에 대한 관성모멘트 $I_0 = \iint (x^2 + y^2)\,dA$ 의 값은?
+보기1: $\frac{1}{3}$
+보기2: $\frac{1}{2}$
+보기3: $\frac{2}{3}$
+보기4: $1$
+보기5: $\frac{4}{3}$
+정답: 3
+해설:
+$$\int_0^1 \int_0^1 (x^2 + y^2)\,dy\,dx = \int_0^1 \left(x^2 + \frac{1}{3}\right)dx = \frac{1}{3} + \frac{1}{3} = \frac{2}{3}$$
+
+=== MV-71
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 퍼텐셜 함수를 이용한 선적분
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (yz,\ xz,\ xy + 2z)$ 에 대하여, 점 $(0,\,0,\,0)$ 에서 점 $(1,\,2,\,3)$ 까지 가는 임의의 매끄러운 곡선 $C$ 를 따라가는 선적분 $\int_C \mathbf{F} \cdot d\mathbf{r}$ 의 값은?
+보기1: $6$
+보기2: $9$
+보기3: $12$
+보기4: $15$
+보기5: $18$
+정답: 4
+해설:
+$f(x, y, z) = xyz + z^2$ 이라 하면 $\nabla f = (yz,\ xz,\ xy + 2z) = \mathbf{F}$ 이므로 $\mathbf{F}$ 는 보존적이다.
+따라서 경로에 관계없이
+$$\int_C \mathbf{F} \cdot d\mathbf{r} = f(1, 2, 3) - f(0, 0, 0) = 6 + 9 = 15$$
+
+=== MV-72
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 한 점을 향하는 방향도함수
+문제:
+함수 $f(x, y, z) = xyz$ 의 점 $P(1,\,2,\,3)$ 에서 점 $Q(2,\,4,\,5)$ 를 향하는 방향으로의 방향도함수의 값은?
+보기1: $3$
+보기2: $4$
+보기3: $\frac{14}{3}$
+보기4: $5$
+보기5: $\frac{16}{3}$
+정답: 5
+해설:
+$\nabla f = (yz,\ xz,\ xy)$ 이므로 점 $P$ 에서 $\nabla f = (6,\,3,\,2)$ 이다.
+$\overrightarrow{PQ} = (1,\,2,\,2)$ 이고 $|\overrightarrow{PQ}| = 3$ 이므로 단위벡터는 $\mathbf{u} = \frac{1}{3}(1,\,2,\,2)$
+$$D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u} = \frac{6 + 6 + 4}{3} = \frac{16}{3}$$
+
+=== MV-73
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 원기둥 부피의 변화량 근사
+문제:
+원기둥의 밑면의 반지름이 $2$ 에서 $2.1$ 로 늘어나고 높이가 $5$ 에서 $4.9$ 로 줄어들 때, 전미분으로 구한 부피의 변화량의 근삿값은?
+보기1: $1.6\pi$
+보기2: $2\pi$
+보기3: $2.4\pi$
+보기4: $4\pi$
+보기5: $6\pi$
+정답: 1
+해설:
+$V = \pi r^2 h$ 이므로 $dV = 2\pi rh\,dr + \pi r^2\,dh$ 이다. $r = 2$, $h = 5$, $dr = 0.1$, $dh = -0.1$ 을 대입하면
+$$dV = 2\pi \cdot 2 \cdot 5 \cdot 0.1 + \pi \cdot 4 \cdot (-0.1) = 2\pi - 0.4\pi = 1.6\pi$$
+($dh$ 의 부호를 $+$ 로 계산하면 ③이 되어 틀린다.)
+
+=== MV-74
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 극좌표를 이용한 이변수 극한
+문제:
+다음 극한값은?
+$$\lim_{(x, y) \to (0, 0)} (x^2 + y^2)\ln(x^2 + y^2)$$
+보기1: $-1$
+보기2: $-\frac{1}{2}$
+보기3: $0$
+보기4: $1$
+보기5: 존재하지 않는다
+정답: 3
+해설:
+$x = r\cos\theta$, $y = r\sin\theta$ 로 놓으면 $x^2 + y^2 = r^2$ 이므로 식은 $\theta$ 와 관계없이 $r^2\ln r^2$ 이다.
+$t = r^2 \to 0^+$ 일 때 로피탈 정리에 의해
+$$\lim_{t \to 0^+} t\ln t = \lim_{t \to 0^+} \frac{\ln t}{1/t} = \lim_{t \to 0^+} \frac{1/t}{-1/t^2} = 0$$
+따라서 극한값은 $0$ 이다.
+
+=== MV-75
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 원환 영역의 이중적분
+문제:
+$D = \{(x, y) \mid 1 \le x^2 + y^2 \le 4\}$ 일 때 다음 이중적분의 값은?
+$$\iint_D \frac{1}{x^2 + y^2}\,dA$$
+보기1: $\pi\ln 2$
+보기2: $2\pi\ln 2$
+보기3: $\frac{3\pi}{2}$
+보기4: $2\pi$
+보기5: $4\pi\ln 2$
+정답: 2
+해설:
+극좌표로 바꾸면
+$$\int_0^{2\pi} \int_1^2 \frac{1}{r^2} \cdot r\,dr\,d\theta = 2\pi\Big[\ln r\Big]_1^2 = 2\pi\ln 2$$
+
+=== MV-76
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 평면 전체에서의 이상 이중적분
+문제:
+다음 이상 이중적분의 값은?
+$$\iint_{\mathbb{R}^2} \frac{1}{(1 + x^2 + y^2)^2}\,dA$$
+보기1: $\frac{\pi}{4}$
+보기2: $\frac{\pi}{2}$
+보기3: $\pi$
+보기4: $2\pi$
+보기5: $4\pi$
+정답: 3
+해설:
+극좌표로 바꾸면
+$$\int_0^{2\pi} \int_0^{\infty} \frac{r}{(1 + r^2)^2}\,dr\,d\theta = 2\pi\left[-\frac{1}{2(1 + r^2)}\right]_0^{\infty} = 2\pi \cdot \frac{1}{2} = \pi$$
+
+=== MV-77
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 구면 위에서 일차식의 최댓값
+문제:
+$x^2 + y^2 + z^2 = 12$ 를 만족시키는 실수 $x$, $y$, $z$ 에 대하여 $x + y + z$ 의 최댓값은?
+보기1: $2\sqrt{3}$
+보기2: $4$
+보기3: $3\sqrt{2}$
+보기4: $2\sqrt{6}$
+보기5: $6$
+정답: 5
+해설:
+라그랑주 승수법: $(1,\,1,\,1) = \lambda(2x,\,2y,\,2z)$ 에서 $x = y = z$ 이다.
+$3x^2 = 12$ 에서 $x = \pm 2$ 이고, $(2, 2, 2)$ 일 때 최댓값 $6$ 을 갖는다.
+(코시-슈바르츠 부등식: $(x + y + z)^2 \le 3(x^2 + y^2 + z^2) = 36$ 이므로 $x + y + z \le 6$)
+
+=== MV-78
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 곡면과 원점 사이의 최단 거리
+문제:
+곡면 $xyz = 8$ $(x > 0,\ y > 0,\ z > 0)$ 위의 점과 원점 사이의 거리의 최솟값은?
+보기1: $2$
+보기2: $2\sqrt{3}$
+보기3: $4$
+보기4: $3\sqrt{3}$
+보기5: $12$
+정답: 2
+해설:
+거리의 제곱 $x^2 + y^2 + z^2$ 을 조건 $xyz = 8$ 에서 최소화한다. 라그랑주 승수법에 의해
+$$2x = \lambda yz, \quad 2y = \lambda xz, \quad 2z = \lambda xy$$
+각 식에 $x$, $y$, $z$ 를 곱하면 $2x^2 = 2y^2 = 2z^2 = \lambda xyz$ 이므로 $x = y = z = 2$ 이다.
+따라서 최솟값은 $\sqrt{4 + 4 + 4} = 2\sqrt{3}$ (⑤의 $12$ 는 거리의 제곱이다.)
+(산술-기하 평균: $x^2 + y^2 + z^2 \ge 3\sqrt[3]{(xyz)^2} = 12$)
+
+=== MV-79
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원기둥에 대한 발산 정리
+문제:
+$E$ 가 원기둥 $x^2 + y^2 \le 1$, $0 \le z \le 2$ 이고 $S$ 가 $E$ 의 겉면(바깥쪽 방향)일 때, 벡터장 $\mathbf{F}(x, y, z) = (x,\ y,\ z^2)$ 의 유량 $\iint_S \mathbf{F} \cdot d\mathbf{S}$ 는?
+보기1: $8\pi$
+보기2: $10\pi$
+보기3: $12\pi$
+보기4: $16\pi$
+보기5: $24\pi$
+정답: 1
+해설:
+$\nabla \cdot \mathbf{F} = 1 + 1 + 2z = 2 + 2z$ 이므로 발산 정리와 원기둥좌표에 의해
+$$\iiint_E (2 + 2z)\,dV = \int_0^{2\pi} \int_0^1 \int_0^2 (2 + 2z)\,r\,dz\,dr\,d\theta = 2\pi \cdot \frac{1}{2} \cdot \Big[2z + z^2\Big]_0^2 = \pi \cdot 8 = 8\pi$$
+(직접 계산해도 옆면에서 $4\pi$, 윗면에서 $4\pi$, 아랫면에서 $0$ 이 나간다.)
+
+=== MV-80
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 스토크스 정리와 포물면
+문제:
+$S$ 가 포물면 $z = 1 - x^2 - y^2$ 중 $z \ge 0$ 인 부분이고 위쪽을 향할 때, 벡터장 $\mathbf{F}(x, y, z) = (z,\ x,\ y)$ 에 대하여 다음 면적분의 값은?
+$$\iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S}$$
+보기1: $-\pi$
+보기2: $0$
+보기3: $\frac{\pi}{2}$
+보기4: $\pi$
+보기5: $2\pi$
+정답: 4
+해설:
+스토크스 정리에 의해 $S$ 의 경계인 단위원 $C : x = \cos t,\ y = \sin t,\ z = 0$ (시계 반대 방향) 위의 선적분과 같다.
+$C$ 위에서 $\mathbf{F} = (0,\ \cos t,\ \sin t)$, $d\mathbf{r} = (-\sin t,\ \cos t,\ 0)\,dt$ 이므로
+$$\oint_C \mathbf{F} \cdot d\mathbf{r} = \int_0^{2\pi} \cos^2 t\,dt = \pi$$
+(직접 계산: $\nabla \times \mathbf{F} = (1,\,1,\,1)$ 이고, 경계가 같은 원판 $D$ 를 지나는 유량과 같으므로 $\iint_D (1, 1, 1) \cdot \mathbf{k}\,dA = \pi$)
+
+=== MV-81
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 반구면 위의 면적분
+문제:
+$S$ 가 반구면 $x^2 + y^2 + z^2 = 1$, $z \ge 0$ 일 때 다음 면적분의 값은?
+$$\iint_S z\,dS$$
+보기1: $\frac{\pi}{4}$
+보기2: $\frac{\pi}{3}$
+보기3: $\frac{\pi}{2}$
+보기4: $\frac{2\pi}{3}$
+보기5: $\pi$
+정답: 5
+해설:
+구면좌표 $x = \sin\phi\cos\theta$, $y = \sin\phi\sin\theta$, $z = \cos\phi$ 에서 $dS = \sin\phi\,d\phi\,d\theta$ 이므로
+$$\iint_S z\,dS = \int_0^{2\pi} \int_0^{\pi/2} \cos\phi\sin\phi\,d\phi\,d\theta = 2\pi \cdot \left[\frac{\sin^2\phi}{2}\right]_0^{\pi/2} = 2\pi \cdot \frac{1}{2} = \pi$$
+
+=== MV-82
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 닫히지 않은 곡면의 유량
+문제:
+$S$ 가 포물면 $z = 4 - x^2 - y^2$ 중 $z \ge 0$ 인 부분이고 위쪽을 향할 때, 벡터장 $\mathbf{F}(x, y, z) = (x,\ y,\ z)$ 의 유량 $\iint_S \mathbf{F} \cdot d\mathbf{S}$ 는?
+보기1: $8\pi$
+보기2: $12\pi$
+보기3: $16\pi$
+보기4: $24\pi$
+보기5: $32\pi$
+정답: 4
+해설:
+$S$ 에 바닥 원판 $D : x^2 + y^2 \le 4,\ z = 0$ (아래쪽 방향)을 더하면 닫힌 곡면이 되고, 둘러싸인 입체 $E$ 의 부피는 $8\pi$ 이다.
+$\nabla \cdot \mathbf{F} = 3$ 이므로 발산 정리에 의해 닫힌 곡면 전체의 유량은 $3 \times 8\pi = 24\pi$ 이다.
+바닥 $D$ 에서는 $\mathbf{F} \cdot (-\mathbf{k}) = -z = 0$ 이므로 유량이 $0$ 이다. 따라서
+$$\iint_S \mathbf{F} \cdot d\mathbf{S} = 24\pi - 0 = 24\pi$$
+
+=== MV-83
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 삼각형 경계를 따라가는 선적분
+문제:
+$C$ 가 세 점 $(0,\,0)$, $(1,\,0)$, $(1,\,1)$ 을 꼭짓점으로 하는 삼각형의 경계를 시계 반대 방향으로 한 바퀴 도는 곡선일 때 다음 선적분의 값은?
+$$\oint_C xy\,dx + x^2\,dy$$
+보기1: $\frac{1}{6}$
+보기2: $\frac{1}{4}$
+보기3: $\frac{1}{3}$
+보기4: $\frac{1}{2}$
+보기5: $\frac{2}{3}$
+정답: 3
+해설:
+그린 정리에서 $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 2x - x = x$ 이고, 삼각형 영역은 $\{0 \le x \le 1,\ 0 \le y \le x\}$ 이므로
+$$\oint_C xy\,dx + x^2\,dy = \int_0^1 \int_0^x x\,dy\,dx = \int_0^1 x^2\,dx = \frac{1}{3}$$
+
+=== MV-84
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 변수변환이 필요한 이중적분
+문제:
+$R$ 이 세 직선 $x = 0$, $y = 0$, $x + y = 1$ 로 둘러싸인 삼각형 영역일 때 다음 이중적분의 값은?
+$$\iint_R e^{\frac{x - y}{x + y}}\,dA$$
+보기1: $\frac{e - 1}{4}$
+보기2: $\frac{e - e^{-1}}{4}$
+보기3: $\frac{e - e^{-1}}{2}$
+보기4: $e - e^{-1}$
+보기5: $e$
+정답: 2
+해설:
+$u = x - y$, $v = x + y$ 로 치환하면 $x = \frac{u + v}{2}$, $y = \frac{v - u}{2}$ 이고 $\left|\frac{\partial(x, y)}{\partial(u, v)}\right| = \frac{1}{2}$ 이다.
+$x \ge 0$, $y \ge 0$, $x + y \le 1$ 은 $-v \le u \le v$, $0 \le v \le 1$ 이 되므로
+$$\iint_R e^{\frac{x - y}{x + y}}\,dA = \frac{1}{2}\int_0^1 \int_{-v}^{v} e^{u/v}\,du\,dv = \frac{1}{2}\int_0^1 v\left(e - e^{-1}\right)dv = \frac{e - e^{-1}}{4}$$
+
+=== MV-85
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 거리 함수의 삼중적분
+문제:
+$E$ 가 단위구 $x^2 + y^2 + z^2 \le 1$ 일 때 다음 삼중적분의 값은?
+$$\iiint_E \sqrt{x^2 + y^2 + z^2}\,dV$$
+보기1: $\pi$
+보기2: $\frac{4\pi}{3}$
+보기3: $\frac{3\pi}{2}$
+보기4: $2\pi$
+보기5: $4\pi$
+정답: 1
+해설:
+구면좌표에서 $\sqrt{x^2 + y^2 + z^2} = \rho$, $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$ 이므로
+$$\int_0^{2\pi} \int_0^{\pi} \int_0^1 \rho \cdot \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{1}{4} = \pi$$
+
+=== MV-86
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 구에서 원기둥을 뚫고 남은 부분의 부피
+문제:
+구 $x^2 + y^2 + z^2 \le 4$ 의 내부이면서 원기둥 $x^2 + y^2 = 1$ 의 바깥쪽에 있는 입체의 부피는?
+보기1: $2\sqrt{3}\,\pi$
+보기2: $4\sqrt{3}\,\pi$
+보기3: $8\pi$
+보기4: $\frac{32\pi}{3}$
+보기5: $12\pi$
+정답: 2
+해설:
+원기둥좌표로 $1 \le r \le 2$ 에서 높이 $2\sqrt{4 - r^2}$ 을 적분하면
+$$V = \int_0^{2\pi} \int_1^2 2\sqrt{4 - r^2}\,r\,dr\,d\theta = 2\pi\left[-\frac{2}{3}(4 - r^2)^{3/2}\right]_1^2 = 2\pi \cdot \frac{2}{3} \cdot 3\sqrt{3} = 4\sqrt{3}\,\pi$$
+(④의 $\frac{32\pi}{3}$ 은 구 전체의 부피이다.)
+
+=== MV-87
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 포물면과 평면 사이의 부피
+문제:
+포물면 $z = x^2 + y^2$ 과 평면 $z = 2y$ 로 둘러싸인 입체의 부피는?
+보기1: $\frac{\pi}{8}$
+보기2: $\frac{\pi}{6}$
+보기3: $\frac{\pi}{4}$
+보기4: $\frac{\pi}{2}$
+보기5: $\pi$
+정답: 4
+해설:
+두 곡면의 교선을 $xy$평면에 정사영하면 $x^2 + y^2 = 2y$, 즉 원 $x^2 + (y - 1)^2 = 1$ 이다. 이 원판 $D$ 에서 평면이 포물면보다 위에 있으므로
+$$V = \iint_D \left(2y - x^2 - y^2\right)dA = \iint_D \left(1 - x^2 - (y - 1)^2\right)dA$$
+원의 중심을 원점으로 옮겨 극좌표로 계산하면 $\int_0^{2\pi} \int_0^1 (1 - r^2)\,r\,dr\,d\theta = 2\pi\left(\frac{1}{2} - \frac{1}{4}\right) = \frac{\pi}{2}$
+
+=== MV-88
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원점을 감싸는 곡선 위의 선적분
+문제:
+$C$ 가 원 $x^2 + y^2 = 9$ 를 시계 반대 방향으로 한 바퀴 도는 곡선일 때 다음 선적분의 값은?
+$$\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2}$$
+보기1: $0$
+보기2: $\pi$
+보기3: $2\pi$
+보기4: $6\pi$
+보기5: $18\pi$
+정답: 3
+해설:
+$x = 3\cos t$, $y = 3\sin t$ 로 매개화하면
+$$\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2} = \int_0^{2\pi} \frac{9\sin^2 t + 9\cos^2 t}{9}\,dt = 2\pi$$
+($\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$ 이지만 벡터장이 원점에서 정의되지 않으므로 그린 정리를 그대로 적용해 $0$ 이라고 하면 틀린다. 원의 반지름과 관계없이 $2\pi$ 이다.)
+
+=== MV-89
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 닫힌 원판에서의 최댓값
+문제:
+닫힌 원판 $x^2 + y^2 \le 4$ 에서 함수 $f(x, y) = x^2 + y^2 - 2x$ 의 최댓값은?
+보기1: $-1$
+보기2: $0$
+보기3: $4$
+보기4: $6$
+보기5: $8$
+정답: 5
+해설:
+- 내부: $f_x = 2x - 2 = 0$, $f_y = 2y = 0$ 에서 임계점 $(1, 0)$, $f(1, 0) = -1$
+- 경계 $x^2 + y^2 = 4$ 위: $f = 4 - 2x$ $(-2 \le x \le 2)$ 이므로 $x = -2$ 에서 최대 $8$, $x = 2$ 에서 최소 $0$
+따라서 최댓값은 $f(-2, 0) = 8$ (①의 $-1$ 은 최솟값이다.)
+
+=== MV-90
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 삼차 이변수 함수의 극솟값
+문제:
+함수 $f(x, y) = x^3 + y^3 - 3xy$ 의 극솟값은?
+보기1: $-1$
+보기2: $0$
+보기3: $1$
+보기4: $2$
+보기5: $3$
+정답: 1
+해설:
+$f_x = 3x^2 - 3y = 0$, $f_y = 3y^2 - 3x = 0$ 에서 $y = x^2$, $x = y^2 = x^4$ 이므로 임계점은 $(0, 0)$, $(1, 1)$ 이다.
+$f_{xx} = 6x$, $f_{yy} = 6y$, $f_{xy} = -3$ 이므로 $D = 36xy - 9$ 이다.
+- $(0, 0)$ : $D = -9 < 0$ → 안장점 ($f = 0$)
+- $(1, 1)$ : $D = 27 > 0$, $f_{xx} = 6 > 0$ → 극소
+따라서 극솟값은 $f(1, 1) = 1 + 1 - 3 = -1$
+
+=== MV-91
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 밀도가 주어진 판의 질량
+문제:
+세 점 $(0,\,0)$, $(2,\,0)$, $(0,\,2)$ 를 꼭짓점으로 하는 삼각형 모양의 판의 밀도가 $\rho(x, y) = x + y$ 일 때 판의 질량은?
+보기1: $\frac{8}{3}$
+보기2: $3$
+보기3: $4$
+보기4: $\frac{16}{3}$
+보기5: $8$
+정답: 1
+해설:
+판은 $\{0 \le x \le 2,\ 0 \le y \le 2 - x\}$ 이므로
+$$m = \int_0^2 \int_0^{2 - x} (x + y)\,dy\,dx = \int_0^2 \left(x(2 - x) + \frac{(2 - x)^2}{2}\right)dx = \int_0^2 \left(2 - \frac{x^2}{2}\right)dx = 4 - \frac{4}{3} = \frac{8}{3}$$
+
+=== MV-92
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 구면의 일부의 넓이
+문제:
+구면 $x^2 + y^2 + z^2 = 4$ 중에서 평면 $z = 1$ 의 위쪽에 있는 부분의 넓이는?
+보기1: $2\pi$
+보기2: $4\pi$
+보기3: $6\pi$
+보기4: $8\pi$
+보기5: $16\pi$
+정답: 2
+해설:
+$z = \sqrt{4 - x^2 - y^2}$ 이고 이 부분을 $xy$평면에 정사영하면 원판 $x^2 + y^2 \le 3$ 이다.
+$\sqrt{1 + z_x^2 + z_y^2} = \frac{2}{\sqrt{4 - x^2 - y^2}}$ 이므로
+$$S = \int_0^{2\pi} \int_0^{\sqrt{3}} \frac{2r}{\sqrt{4 - r^2}}\,dr\,d\theta = 2\pi\Big[-2\sqrt{4 - r^2}\Big]_0^{\sqrt{3}} = 2\pi(-2 + 4) = 4\pi$$
+(구면의 띠의 넓이 공식 $2\pi R h = 2\pi \cdot 2 \cdot 1$ 과 같다.)
+
+=== MV-93
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 나선을 따라가는 벡터장의 선적분
+문제:
+곡선 $C : \mathbf{r}(t) = (\cos t,\ \sin t,\ t)$ $(0 \le t \le 2\pi)$ 와 벡터장 $\mathbf{F}(x, y, z) = (z,\ x,\ y)$ 에 대하여 $\int_C \mathbf{F} \cdot d\mathbf{r}$ 의 값은?
+보기1: $0$
+보기2: $\pi$
+보기3: $\frac{3\pi}{2}$
+보기4: $2\pi$
+보기5: $3\pi$
+정답: 5
+해설:
+$\mathbf{F}(\mathbf{r}(t)) = (t,\ \cos t,\ \sin t)$, $\mathbf{r}'(t) = (-\sin t,\ \cos t,\ 1)$ 이므로
+$$\int_C \mathbf{F} \cdot d\mathbf{r} = \int_0^{2\pi} \left(-t\sin t + \cos^2 t + \sin t\right)dt$$
+$\int_0^{2\pi} (-t\sin t)\,dt = \Big[t\cos t - \sin t\Big]_0^{2\pi} = 2\pi$, $\int_0^{2\pi} \cos^2 t\,dt = \pi$, $\int_0^{2\pi} \sin t\,dt = 0$ 이므로 값은 $3\pi$
+
+=== MV-94
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원점에 점전하가 있는 전기장의 유량
+문제:
+벡터장 $\mathbf{E}(x, y, z) = \frac{(x,\ y,\ z)}{(x^2 + y^2 + z^2)^{3/2}}$ 가 정육면체 $|x| \le 1$, $|y| \le 1$, $|z| \le 1$ 의 겉면을 바깥쪽으로 지나는 유량은?
+보기1: $0$
+보기2: $2\pi$
+보기3: $4\pi$
+보기4: $6\pi$
+보기5: $8\pi$
+정답: 3
+해설:
+원점이 아닌 곳에서 $\nabla \cdot \mathbf{E} = 0$ 이지만 $\mathbf{E}$ 는 원점에서 정의되지 않으므로 발산 정리를 정육면체에 바로 적용할 수 없다.
+원점을 중심으로 하는 작은 구면 $S_a$ ($|\mathbf{r}| = a$) 를 정육면체 안에 잡으면, 두 곡면 사이의 영역에는 발산 정리를 쓸 수 있으므로 두 유량은 같다.
+$S_a$ 위에서 $\mathbf{E} \cdot \mathbf{n} = \frac{a}{a^3} = \frac{1}{a^2}$ 이므로 유량은 $\frac{1}{a^2} \times 4\pi a^2 = 4\pi$ 이다.
+(①의 $0$ 은 원점의 특이점을 무시한 잘못된 계산이다.)
+
+=== MV-95
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 제1사분면 전체에서의 이상 이중적분
+문제:
+다음 이상 이중적분의 값은?
+$$\int_0^{\infty} \int_0^{\infty} (x^2 + y^2)\,e^{-(x^2 + y^2)}\,dx\,dy$$
+보기1: $\frac{\pi}{16}$
+보기2: $\frac{\pi}{8}$
+보기3: $\frac{1}{2}$
+보기4: $\frac{\pi}{4}$
+보기5: $\frac{\pi}{2}$
+정답: 4
+해설:
+제1사분면을 극좌표로 나타내면 $0 \le \theta \le \frac{\pi}{2}$, $r \ge 0$ 이므로
+$$\int_0^{\pi/2} \int_0^{\infty} r^2 e^{-r^2}\,r\,dr\,d\theta = \frac{\pi}{2}\int_0^{\infty} r^3 e^{-r^2}\,dr = \frac{\pi}{2} \cdot \frac{1}{2} = \frac{\pi}{4}$$
+($u = r^2$ 으로 치환하면 $\int_0^{\infty} r^3 e^{-r^2}\,dr = \frac{1}{2}\int_0^{\infty} u e^{-u}\,du = \frac{1}{2}$)
+
+=== MV-96
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 구각 위의 삼중적분
+문제:
+$E$ 가 두 구면 $x^2 + y^2 + z^2 = 1$ 과 $x^2 + y^2 + z^2 = 4$ 사이의 영역일 때 다음 삼중적분의 값은?
+$$\iiint_E \frac{1}{\sqrt{x^2 + y^2 + z^2}}\,dV$$
+보기1: $2\pi$
+보기2: $3\pi$
+보기3: $4\pi$
+보기4: $6\pi$
+보기5: $12\pi$
+정답: 4
+해설:
+구면좌표에서 $\frac{1}{\rho} \cdot \rho^2\sin\phi = \rho\sin\phi$ 이므로
+$$\int_0^{2\pi} \int_0^{\pi} \int_1^2 \rho\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{4 - 1}{2} = 6\pi$$
+
+=== MV-97
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원의 바깥 영역에서의 이상 이중적분
+문제:
+$D = \{(x, y) \mid x^2 + y^2 \ge 1\}$ 일 때 다음 이상 이중적분의 값은?
+$$\iint_D \frac{1}{(x^2 + y^2)^{3/2}}\,dA$$
+보기1: $2\pi$
+보기2: $3\pi$
+보기3: $4\pi$
+보기4: $6\pi$
+보기5: 발산한다
+정답: 1
+해설:
+극좌표로 바꾸면
+$$\int_0^{2\pi} \int_1^{\infty} \frac{1}{r^3} \cdot r\,dr\,d\theta = 2\pi\left[-\frac{1}{r}\right]_1^{\infty} = 2\pi$$
+(일반적으로 $\iint_{r \ge 1} \frac{dA}{r^p}$ 는 $p > 2$ 일 때 수렴한다.)
+
+=== MV-98
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 두 곡면이 만나는 각
+문제:
+구면 $x^2 + y^2 + z^2 = 3$ 과 포물면 $z = x^2 + y^2 - 1$ 은 점 $(1,\,1,\,1)$ 에서 만난다. 이 점에서 두 곡면이 이루는 각을 $\theta$ $\left(0 \le \theta \le \frac{\pi}{2}\right)$ 라 할 때 $\cos\theta$ 의 값은?
+보기1: $0$
+보기2: $\frac{1}{3}$
+보기3: $\frac{\sqrt{3}}{3}$
+보기4: $\frac{2}{3}$
+보기5: $1$
+정답: 3
+해설:
+두 곡면이 이루는 각은 두 법선벡터가 이루는 각이다.
+$F = x^2 + y^2 + z^2$ 에서 $\nabla F = (2,\,2,\,2)$, $G = x^2 + y^2 - z$ 에서 $\nabla G = (2,\,2,\,-1)$ 이므로
+$$\cos\theta = \frac{|\nabla F \cdot \nabla G|}{|\nabla F|\,|\nabla G|} = \frac{|4 + 4 - 2|}{2\sqrt{3} \cdot 3} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$$
+
+=== MV-99
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 두 곡면의 교선 위에서의 최댓값
+문제:
+원기둥 $x^2 + y^2 = 2$ 와 평면 $x + y + z = 1$ 의 교선 위에서 $z$ 의 최댓값은?
+보기1: $1$
+보기2: $\sqrt{2}$
+보기3: $2$
+보기4: $1 + \sqrt{2}$
+보기5: $3$
+정답: 5
+해설:
+교선 위에서 $z = 1 - (x + y)$ 이므로 $x^2 + y^2 = 2$ 에서 $x + y$ 의 최솟값을 구하면 된다.
+$x = \sqrt{2}\cos t$, $y = \sqrt{2}\sin t$ 로 놓으면 $x + y = \sqrt{2}(\cos t + \sin t) = 2\sin\left(t + \frac{\pi}{4}\right)$ 의 최솟값은 $-2$ 이다.
+따라서 $z$ 의 최댓값은 $1 - (-2) = 3$ (점 $(-1, -1, 3)$)
+(라그랑주 승수 두 개를 써서 $\nabla z = \lambda\nabla g + \mu\nabla h$ 로 풀어도 같은 결과를 얻는다.)
+
+=== MV-100
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 두 포물면으로 둘러싸인 입체의 부피
+문제:
+두 포물면 $z = x^2 + y^2$ 과 $z = 8 - x^2 - y^2$ 으로 둘러싸인 입체의 부피는?
+보기1: $8\pi$
+보기2: $16\pi$
+보기3: $24\pi$
+보기4: $32\pi$
+보기5: $64\pi$
+정답: 2
+해설:
+두 곡면은 $x^2 + y^2 = 8 - x^2 - y^2$, 즉 $r^2 = 4$ 에서 만난다. 원판 $r \le 2$ 에서 위쪽 곡면과 아래쪽 곡면의 차를 적분하면
+$$V = \int_0^{2\pi} \int_0^2 \left(8 - 2r^2\right)r\,dr\,d\theta = 2\pi\left[4r^2 - \frac{r^4}{2}\right]_0^2 = 2\pi(16 - 8) = 16\pi$$
+
+=== MV-101
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 평행한 두 평면 사이의 거리
+문제:
+두 평면 $x + 2y + 2z = 3$, $x + 2y + 2z = 12$ 사이의 거리는?
+보기1: $1$
+보기2: $\frac{3}{2}$
+보기3: $2$
+보기4: $3$
+보기5: $9$
+정답: 4
+해설:
+두 평면은 법선벡터가 $(1,\,2,\,2)$ 로 같으므로 평행하다. 첫째 평면 위의 점 $(3,\,0,\,0)$ 과 둘째 평면 사이의 거리를 구하면
+$$\frac{|3 + 0 + 0 - 12|}{\sqrt{1^2 + 2^2 + 2^2}} = \frac{9}{3} = 3$$
+($9$ 는 법선벡터의 크기로 나누지 않은 값이다.)
+
+=== MV-102
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 직선과 좌표평면의 교점
+문제:
+두 점 $(1,\,2,\,3)$, $(3,\,1,\,5)$ 를 지나는 직선이 $xy$평면과 만나는 점의 $x$좌표는?
+보기1: $-2$
+보기2: $-1$
+보기3: $\frac{1}{2}$
+보기4: $2$
+보기5: $4$
+정답: 1
+해설:
+방향벡터는 $(3 - 1,\ 1 - 2,\ 5 - 3) = (2,\,-1,\,2)$ 이므로 직선은 $(x,\,y,\,z) = (1 + 2t,\ 2 - t,\ 3 + 2t)$ 이다.
+$xy$평면($z = 0$)과 만나는 점에서 $t = -\frac{3}{2}$ 이므로 $x = 1 + 2 \cdot \left(-\frac{3}{2}\right) = -2$
+
+=== MV-103
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 역탄젠트 함수의 편도함수
+문제:
+함수 $f(x, y) = \tan^{-1}\frac{y}{x}$ 에 대하여 $f_x(1,\,1)$ 의 값은?
+보기1: $-1$
+보기2: $-\frac{1}{2}$
+보기3: $0$
+보기4: $\frac{1}{2}$
+보기5: $1$
+정답: 2
+해설:
+$$f_x = \frac{1}{1 + \left(\frac{y}{x}\right)^2} \cdot \left(-\frac{y}{x^2}\right) = -\frac{y}{x^2 + y^2}$$
+이므로 $f_x(1,\,1) = -\frac{1}{2}$
+
+=== MV-104
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 세 변수 함수의 연쇄법칙
+문제:
+$w = xyz$, $x = t$, $y = t^2$, $z = t^3$ 일 때 $t = 1$ 에서 $\frac{dw}{dt}$ 의 값은?
+보기1: $3$
+보기2: $5$
+보기3: $6$
+보기4: $9$
+보기5: $12$
+정답: 3
+해설:
+연쇄법칙에 의해
+$$\frac{dw}{dt} = yz\frac{dx}{dt} + xz\frac{dy}{dt} + xy\frac{dz}{dt} = t^5 \cdot 1 + t^4 \cdot 2t + t^3 \cdot 3t^2 = 6t^5$$
+이므로 $t = 1$ 에서 $6$ ($w = t^6$ 을 직접 미분해도 같다.)
+
+=== MV-105
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 삼각함수의 반복적분
+문제:
+다음 반복적분의 값은?
+$$\int_0^{\pi/2}\int_0^{\pi/2} \sin(x + y)\,dy\,dx$$
+보기1: $0$
+보기2: $\frac{1}{2}$
+보기3: $1$
+보기4: $\frac{\pi}{2}$
+보기5: $2$
+정답: 5
+해설:
+$$\int_0^{\pi/2} \sin(x + y)\,dy = \Big[-\cos(x + y)\Big]_0^{\pi/2} = \cos x - \cos\left(x + \frac{\pi}{2}\right) = \cos x + \sin x$$
+$$\int_0^{\pi/2} (\cos x + \sin x)\,dx = 1 + 1 = 2$$
+
+=== MV-106
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 이중적분으로 구하는 넓이
+문제:
+두 곡선 $y = x^2$, $y = 2x$ 로 둘러싸인 영역 $D$ 에 대하여 $\iint_D 1\,dA$ 의 값은?
+보기1: $\frac{2}{3}$
+보기2: $1$
+보기3: $\frac{4}{3}$
+보기4: $2$
+보기5: $\frac{8}{3}$
+정답: 3
+해설:
+두 곡선은 $x = 0$, $x = 2$ 에서 만나고 $0 \le x \le 2$ 에서 $2x \ge x^2$ 이므로
+$$\iint_D 1\,dA = \int_0^2\int_{x^2}^{2x} dy\,dx = \int_0^2 (2x - x^2)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$$
+
+=== MV-107
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 등위곡선의 방정식
+문제:
+함수 $f(x, y) = x^2 - y$ 의 등위곡선 중 점 $(2,\,1)$ 을 지나는 것은?
+보기1: $y = x^2 + 3$
+보기2: $y = x^2 - 3$
+보기3: $y = x^2 - 1$
+보기4: $y = 3 - x^2$
+보기5: $y = 2x^2 - 3$
+정답: 2
+해설:
+등위곡선은 $f(x, y) = k$ (상수) 꼴의 곡선이다. $f(2,\,1) = 4 - 1 = 3$ 이므로 점 $(2,\,1)$ 을 지나는 등위곡선은 $x^2 - y = 3$, 즉 $y = x^2 - 3$ 이다.
+(① 은 $x^2 - y = -3$, ③ 은 $x^2 - y = 1$ 로 점 $(2,\,1)$ 을 지나지 않고, ④, ⑤ 는 $f$ 의 등위곡선이 아니다.)
+
+=== MV-108
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 공간곡선의 속력
+문제:
+곡선 $\mathbf{r}(t) = (t^2,\ 2t,\ \ln t)$ $(t > 0)$ 위를 움직이는 점의 $t = 1$ 에서의 속력 $|\mathbf{r}'(1)|$ 은?
+보기1: $\sqrt{5}$
+보기2: $\sqrt{6}$
+보기3: $2\sqrt{2}$
+보기4: $3$
+보기5: $5$
+정답: 4
+해설:
+$\mathbf{r}'(t) = \left(2t,\ 2,\ \frac{1}{t}\right)$ 이므로 $\mathbf{r}'(1) = (2,\,2,\,1)$ 이고
+$$|\mathbf{r}'(1)| = \sqrt{4 + 4 + 1} = 3$$
+
+=== MV-109
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 평행사변형의 넓이
+문제:
+두 벡터 $\mathbf{a} = (1,\,1,\,0)$, $\mathbf{b} = (0,\,1,\,1)$ 로 만들어지는 평행사변형의 넓이는?
+보기1: $\frac{\sqrt{3}}{2}$
+보기2: $\sqrt{3}$
+보기3: $2$
+보기4: $\sqrt{6}$
+보기5: $3$
+정답: 2
+해설:
+$$\mathbf{a} \times \mathbf{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{vmatrix} = (1,\,-1,\,1)$$
+이므로 넓이는 $|\mathbf{a} \times \mathbf{b}| = \sqrt{3}$
+($\frac{\sqrt{3}}{2}$ 은 두 벡터로 만들어지는 삼각형의 넓이이다.)
+
+=== MV-110
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 원기둥좌표와 직교좌표
+문제:
+원기둥좌표가 $(r,\,\theta,\,z) = \left(2,\,\frac{\pi}{3},\,1\right)$ 인 점의 직교좌표를 $(a,\,b,\,c)$ 라 할 때 $a + b + c$ 의 값은?
+보기1: $2$
+보기2: $1 + \sqrt{3}$
+보기3: $2 + \sqrt{3}$
+보기4: $3 + \sqrt{3}$
+보기5: $2 + 2\sqrt{3}$
+정답: 3
+해설:
+$a = r\cos\theta = 2\cos\frac{\pi}{3} = 1$, $b = r\sin\theta = 2\sin\frac{\pi}{3} = \sqrt{3}$, $c = z = 1$ 이므로
+$$a + b + c = 2 + \sqrt{3}$$
+
+=== MV-111
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 구면좌표의 각
+문제:
+직교좌표가 $(1,\,1,\,\sqrt{2})$ 인 점을 구면좌표 $(\rho,\,\theta,\,\phi)$ 로 나타낼 때 $\phi$ 의 값은? (단, $\phi$ 는 $z$축의 양의 방향과 이루는 각이고 $0 \le \phi \le \pi$)
+보기1: $\frac{\pi}{4}$
+보기2: $\frac{\pi}{3}$
+보기3: $\frac{\pi}{2}$
+보기4: $\frac{2\pi}{3}$
+보기5: $\frac{3\pi}{4}$
+정답: 1
+해설:
+$\rho = \sqrt{1 + 1 + 2} = 2$ 이고 $z = \rho\cos\phi$ 이므로 $\cos\phi = \frac{\sqrt{2}}{2}$, $\phi = \frac{\pi}{4}$
+
+=== MV-112
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 조화함수 판정
+문제:
+다음 중 라플라스 방정식 $f_{xx} + f_{yy} = 0$ 을 만족시키는 함수는?
+보기1: $x^2 + y^2$
+보기2: $x^2y$
+보기3: $x^3 - 3xy^2$
+보기4: $e^{x + y}$
+보기5: $xy^2$
+정답: 3
+해설:
+각 함수의 $f_{xx} + f_{yy}$ 를 구하면
+① $2 + 2 = 4$
+② $2y + 0 = 2y$
+③ $6x + (-6x) = 0$
+④ $e^{x + y} + e^{x + y} = 2e^{x + y}$
+⑤ $0 + 2x = 2x$
+따라서 라플라스 방정식을 만족시키는 것은 ③
+
+=== MV-113
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 삼변수 함수의 방향도함수
+문제:
+함수 $f(x, y, z) = x^2y + z^3$ 의 점 $(1,\,2,\,1)$ 에서 벡터 $\mathbf{v} = (2,\,-1,\,2)$ 방향으로의 방향도함수의 값은?
+보기1: $3$
+보기2: $\frac{11}{3}$
+보기3: $\frac{13}{3}$
+보기4: $\sqrt{26}$
+보기5: $13$
+정답: 3
+해설:
+$\nabla f = (2xy,\ x^2,\ 3z^2)$ 이므로 $\nabla f(1, 2, 1) = (4,\,1,\,3)$ 이고, $\mathbf{v}$ 방향의 단위벡터는 $\mathbf{u} = \frac{1}{3}(2,\,-1,\,2)$ 이다.
+$$D_{\mathbf{u}}f = \nabla f \cdot \mathbf{u} = \frac{8 - 1 + 6}{3} = \frac{13}{3}$$
+($13$ 은 $\mathbf{v}$ 를 단위벡터로 바꾸지 않은 값, $\sqrt{26}$ 은 최대 변화율 $|\nabla f|$ 이다.)
+
+=== MV-114
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 음함수 곡면의 접평면
+문제:
+곡면 $xy + yz + zx = 11$ 위의 점 $(1,\,2,\,3)$ 에서의 접평면이 $x$축과 만나는 점의 $x$좌표는?
+보기1: $\frac{11}{5}$
+보기2: $3$
+보기3: $4$
+보기4: $\frac{22}{5}$
+보기5: $\frac{11}{2}$
+정답: 4
+해설:
+$F(x, y, z) = xy + yz + zx$ 라 하면 $\nabla F = (y + z,\ x + z,\ x + y)$ 이고 $\nabla F(1, 2, 3) = (5,\,4,\,3)$ 이다.
+접평면은 $5(x - 1) + 4(y - 2) + 3(z - 3) = 0$, 즉 $5x + 4y + 3z = 22$ 이므로 $x$축과 만나는 점의 $x$좌표는 $\frac{22}{5}$
+
+=== MV-115
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 극댓값과 극솟값의 합
+문제:
+함수 $f(x, y) = x^3 + y^3 - 3x - 12y + 20$ 의 극댓값과 극솟값의 합은?
+보기1: $20$
+보기2: $32$
+보기3: $36$
+보기4: $38$
+보기5: $40$
+정답: 5
+해설:
+$f_x = 3x^2 - 3 = 0$, $f_y = 3y^2 - 12 = 0$ 에서 임계점은 $(\pm 1,\,\pm 2)$ 이고, $f_{xx} = 6x$, $f_{yy} = 6y$, $f_{xy} = 0$ 이다.
+• $(1,\,2)$: $D = 6 \cdot 12 > 0$, $f_{xx} > 0$ 이므로 극솟값 $f(1, 2) = 2$
+• $(-1,\,-2)$: $D = (-6)(-12) > 0$, $f_{xx} < 0$ 이므로 극댓값 $f(-1, -2) = 38$
+• $(1,\,-2)$, $(-1,\,2)$: $D < 0$ 이므로 안장점
+따라서 극댓값과 극솟값의 합은 $2 + 38 = 40$
+
+=== MV-116
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 타원 위에서 일차식의 최댓값
+문제:
+$x^2 + 2y^2 = 6$ 을 만족시키는 실수 $x$, $y$ 에 대하여 $x + y$ 의 최댓값은?
+보기1: $\sqrt{6}$
+보기2: $2\sqrt{2}$
+보기3: $3$
+보기4: $2\sqrt{3}$
+보기5: $6$
+정답: 3
+해설:
+라그랑주 승수법: $\nabla(x + y) = \lambda\nabla(x^2 + 2y^2)$ 에서 $1 = 2\lambda x$, $1 = 4\lambda y$ 이므로 $x = 2y$ 이다.
+$x^2 + 2y^2 = 6y^2 = 6$ 에서 $y = \pm 1$ 이고, 최댓값은 $(x,\,y) = (2,\,1)$ 일 때 $x + y = 3$
+(코시-슈바르츠 부등식 $(x + y)^2 \le (x^2 + 2y^2)\left(1 + \frac{1}{2}\right) = 9$ 로 구해도 같다.)
+
+=== MV-117
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 반구 위의 삼중적분
+문제:
+$E = \{(x, y, z) \mid x^2 + y^2 + z^2 \le 1,\ z \ge 0\}$ 일 때 다음 삼중적분의 값은?
+$$\iiint_E z\,dV$$
+보기1: $\frac{\pi}{8}$
+보기2: $\frac{\pi}{6}$
+보기3: $\frac{\pi}{4}$
+보기4: $\frac{\pi}{3}$
+보기5: $\frac{2\pi}{3}$
+정답: 3
+해설:
+구면좌표로 바꾸면 $z = \rho\cos\phi$, $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$ 이므로
+$$\iiint_E z\,dV = \int_0^{2\pi}\int_0^{\pi/2}\int_0^1 \rho^3\cos\phi\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot \frac{1}{2} \cdot \frac{1}{4} = \frac{\pi}{4}$$
+($\frac{2\pi}{3}$ 은 반구의 부피이다.)
+
+=== MV-118
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 반원판 위의 이중적분
+문제:
+$D = \{(x, y) \mid x^2 + y^2 \le 4,\ y \ge 0\}$ 일 때 다음 이중적분의 값은?
+$$\iint_D y\,dA$$
+보기1: $\frac{8}{3}$
+보기2: $\frac{16}{3}$
+보기3: $2\pi$
+보기4: $8$
+보기5: $\frac{32}{3}$
+정답: 2
+해설:
+극좌표로 바꾸면
+$$\iint_D y\,dA = \int_0^{\pi}\int_0^2 (r\sin\theta)\,r\,dr\,d\theta = \int_0^{\pi} \sin\theta\,d\theta \cdot \int_0^2 r^2\,dr = 2 \cdot \frac{8}{3} = \frac{16}{3}$$
+
+=== MV-119
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 포물선을 따라가는 선적분
+문제:
+$C$ 가 포물선 $y = x^2$ 위의 점 $(0,\,0)$ 에서 점 $(1,\,1)$ 까지의 곡선일 때 다음 선적분의 값은?
+$$\int_C x^2\,dx + xy\,dy$$
+보기1: $\frac{1}{3}$
+보기2: $\frac{7}{12}$
+보기3: $\frac{2}{3}$
+보기4: $\frac{11}{15}$
+보기5: $\frac{4}{5}$
+정답: 4
+해설:
+$x = t$, $y = t^2$ $(0 \le t \le 1)$ 로 놓으면 $dx = dt$, $dy = 2t\,dt$ 이므로
+$$\int_C x^2\,dx + xy\,dy = \int_0^1 \left(t^2 + t \cdot t^2 \cdot 2t\right)dt = \int_0^1 (t^2 + 2t^4)\,dt = \frac{1}{3} + \frac{2}{5} = \frac{11}{15}$$
+($\frac{2}{3}$ 은 선분 $y = x$ 를 따라 계산한 값이다. 이 벡터장 $(x^2,\ xy)$ 는 보존적이 아니므로 경로에 따라 값이 다르다.)
+
+=== MV-120
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 그린 정리로 구하는 타원의 넓이
+문제:
+타원 $\frac{x^2}{9} + \frac{y^2}{4} = 1$ 을 시계 반대 방향으로 한 바퀴 도는 곡선 $C$ 에 대하여 다음 선적분의 값은?
+$$\frac{1}{2}\oint_C (x\,dy - y\,dx)$$
+보기1: $6\pi$
+보기2: $8\pi$
+보기3: $9\pi$
+보기4: $12\pi$
+보기5: $36\pi$
+정답: 1
+해설:
+그린 정리에 의해
+$$\frac{1}{2}\oint_C (x\,dy - y\,dx) = \frac{1}{2}\iint_D \left\{\frac{\partial x}{\partial x} - \frac{\partial(-y)}{\partial y}\right\}dA = \iint_D dA$$
+이므로 타원의 넓이 $\pi \cdot 3 \cdot 2 = 6\pi$ 와 같다.
+(직접 $x = 3\cos t$, $y = 2\sin t$ 로 놓아도 $\frac{1}{2}\int_0^{2\pi} (6\cos^2 t + 6\sin^2 t)\,dt = 6\pi$)
+
+=== MV-121
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 원뿔면의 넓이
+문제:
+원뿔면 $z = \sqrt{x^2 + y^2}$ 중에서 $0 \le z \le 1$ 인 부분의 넓이는?
+보기1: $\pi$
+보기2: $\sqrt{2}\pi$
+보기3: $\frac{3\pi}{2}$
+보기4: $2\pi$
+보기5: $2\sqrt{2}\pi$
+정답: 2
+해설:
+$z_x = \frac{x}{\sqrt{x^2 + y^2}}$, $z_y = \frac{y}{\sqrt{x^2 + y^2}}$ 이므로 $\sqrt{1 + z_x^2 + z_y^2} = \sqrt{2}$ 이다.
+곡면을 $xy$평면에 정사영한 영역은 원판 $x^2 + y^2 \le 1$ 이므로
+$$S = \iint_{x^2 + y^2 \le 1} \sqrt{2}\,dA = \sqrt{2}\pi$$
+
+=== MV-122
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 사면체를 지나는 유량
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (x,\ y,\ z)$ 가 사면체 $E = \{(x, y, z) \mid x \ge 0,\ y \ge 0,\ z \ge 0,\ x + y + z \le 1\}$ 의 겉면을 바깥쪽으로 지나는 유량(flux)은?
+보기1: $\frac{1}{8}$
+보기2: $\frac{1}{6}$
+보기3: $\frac{1}{4}$
+보기4: $\frac{1}{3}$
+보기5: $\frac{1}{2}$
+정답: 5
+해설:
+$\nabla \cdot \mathbf{F} = 1 + 1 + 1 = 3$ 이고 사면체의 부피는 $\frac{1}{3} \cdot \frac{1}{2} \cdot 1 = \frac{1}{6}$ 이므로 발산 정리에 의해
+$$\iint_S \mathbf{F} \cdot d\mathbf{S} = \iiint_E 3\,dV = 3 \cdot \frac{1}{6} = \frac{1}{2}$$
+
+=== MV-123
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 보존적 벡터장이 되는 조건
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (y + az,\ x + 3z,\ 2x + by)$ 가 보존적일 때 상수 $a$, $b$ 에 대하여 $a + b$ 의 값은?
+보기1: $1$
+보기2: $3$
+보기3: $4$
+보기4: $5$
+보기5: $6$
+정답: 4
+해설:
+$\mathbf{F} = (P,\,Q,\,R)$ 가 보존적이려면 $\nabla \times \mathbf{F} = \mathbf{0}$ 이어야 한다.
+$$\nabla \times \mathbf{F} = \left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z},\ \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x},\ \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) = (b - 3,\ a - 2,\ 0)$$
+이므로 $a = 2$, $b = 3$ 이고 $a + b = 5$
+
+=== MV-124
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 변수변환의 야코비안 값
+문제:
+$x = u^2 - v^2$, $y = 2uv$ 일 때 점 $(u,\,v) = (1,\,1)$ 에서 야코비안 $\frac{\partial(x, y)}{\partial(u, v)}$ 의 값은?
+보기1: $4$
+보기2: $8$
+보기3: $12$
+보기4: $16$
+보기5: $32$
+정답: 2
+해설:
+$$\frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} = \begin{vmatrix} 2u & -2v \\ 2v & 2u \end{vmatrix} = 4u^2 + 4v^2$$
+이므로 $(u,\,v) = (1,\,1)$ 에서 $8$
+
+=== MV-125
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 직사각형 영역에서의 최댓값과 최솟값
+문제:
+직사각형 영역 $D = \{(x, y) \mid 0 \le x \le 3,\ 0 \le y \le 2\}$ 에서 함수 $f(x, y) = x^2 - 2xy + 2y$ 의 최댓값을 $M$, 최솟값을 $m$ 이라 할 때 $M + m$ 의 값은?
+보기1: $9$
+보기2: $10$
+보기3: $11$
+보기4: $13$
+보기5: $15$
+정답: 1
+해설:
+내부의 임계점은 $f_x = 2x - 2y = 0$, $f_y = -2x + 2 = 0$ 에서 $(1,\,1)$ 이고 $f(1, 1) = 1$ 이다.
+경계에서는
+• $y = 0$: $f = x^2$ $(0 \le x \le 3)$ 의 값은 $0 \sim 9$
+• $x = 3$: $f = 9 - 4y$ $(0 \le y \le 2)$ 의 값은 $1 \sim 9$
+• $y = 2$: $f = (x - 2)^2$ $(0 \le x \le 3)$ 의 값은 $0 \sim 4$
+• $x = 0$: $f = 2y$ $(0 \le y \le 2)$ 의 값은 $0 \sim 4$
+따라서 $M = 9$, $m = 0$ 이고 $M + m = 9$ (내부의 임계점 값 $1$ 은 최솟값이 아니다.)
+
+=== MV-126
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 공간곡선의 곡률
+문제:
+곡선 $\mathbf{r}(t) = (t,\ t^2,\ t^3)$ 의 $t = 0$ 인 점에서의 곡률 $\kappa = \frac{|\mathbf{r}' \times \mathbf{r}''|}{|\mathbf{r}'|^3}$ 은?
+보기1: $\frac{1}{2}$
+보기2: $1$
+보기3: $\sqrt{2}$
+보기4: $\sqrt{3}$
+보기5: $2$
+정답: 5
+해설:
+$\mathbf{r}'(t) = (1,\ 2t,\ 3t^2)$, $\mathbf{r}''(t) = (0,\ 2,\ 6t)$ 이므로 $\mathbf{r}'(0) = (1,\,0,\,0)$, $\mathbf{r}''(0) = (0,\,2,\,0)$ 이다.
+$\mathbf{r}'(0) \times \mathbf{r}''(0) = (0,\,0,\,2)$ 이므로 $\kappa = \frac{2}{1^3} = 2$
+
+=== MV-127
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 꼬인 위치에 있는 두 직선 사이의 거리
+문제:
+두 직선 $L_1 : (x, y, z) = (1, 0, 0) + t(1, 1, 0)$, $L_2 : (x, y, z) = (0, 0, 2) + s(0, 1, 1)$ 사이의 거리는?
+보기1: $\frac{\sqrt{3}}{3}$
+보기2: $\frac{\sqrt{2}}{2}$
+보기3: $1$
+보기4: $\sqrt{2}$
+보기5: $\sqrt{3}$
+정답: 1
+해설:
+방향벡터 $\mathbf{d}_1 = (1,\,1,\,0)$, $\mathbf{d}_2 = (0,\,1,\,1)$ 에 모두 수직인 벡터는 $\mathbf{n} = \mathbf{d}_1 \times \mathbf{d}_2 = (1,\,-1,\,1)$ 이다.
+두 직선 위의 점 $P_1(1, 0, 0)$, $P_2(0, 0, 2)$ 에 대하여 $\overrightarrow{P_1P_2} = (-1,\,0,\,2)$ 를 $\mathbf{n}$ 방향으로 정사영한 길이가 거리이므로
+$$d = \frac{|\overrightarrow{P_1P_2} \cdot \mathbf{n}|}{|\mathbf{n}|} = \frac{|-1 + 0 + 2|}{\sqrt{3}} = \frac{\sqrt{3}}{3}$$
+
+=== MV-128
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 원판의 관성모멘트
+문제:
+밀도가 $1$ 인 원판 $D = \{(x, y) \mid x^2 + y^2 \le 4\}$ 의 원점에 대한 관성모멘트 $I_0 = \iint_D (x^2 + y^2)\,dA$ 의 값은?
+보기1: $2\pi$
+보기2: $4\pi$
+보기3: $8\pi$
+보기4: $16\pi$
+보기5: $32\pi$
+정답: 3
+해설:
+극좌표로 바꾸면
+$$I_0 = \int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\theta = 2\pi \cdot \frac{2^4}{4} = 8\pi$$
+
+=== MV-129
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 구와 원뿔로 둘러싸인 입체의 부피
+문제:
+구 $x^2 + y^2 + z^2 = 2z$ 의 내부이면서 원뿔 $z = \sqrt{x^2 + y^2}$ 의 위쪽에 있는 입체의 부피는?
+보기1: $\pi$
+보기2: $\frac{4\pi}{3}$
+보기3: $\frac{3\pi}{2}$
+보기4: $2\pi$
+보기5: $\frac{8\pi}{3}$
+정답: 1
+해설:
+구면좌표에서 구는 $\rho^2 = 2\rho\cos\phi$, 즉 $\rho = 2\cos\phi$ 이고 원뿔은 $\phi = \frac{\pi}{4}$ 이다.
+$$V = \int_0^{2\pi}\int_0^{\pi/4}\int_0^{2\cos\phi} \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi\int_0^{\pi/4} \frac{8}{3}\cos^3\phi\sin\phi\,d\phi = \frac{16\pi}{3}\Big[-\frac{\cos^4\phi}{4}\Big]_0^{\pi/4} = \frac{16\pi}{3} \cdot \frac{3}{16} = \pi$$
+($\frac{4\pi}{3}$ 은 반지름이 $1$ 인 구 전체의 부피이다.)
+
+=== MV-130
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 타원면에 내접하는 직육면체의 최대 부피
+문제:
+타원면 $x^2 + \frac{y^2}{4} + \frac{z^2}{9} = 1$ 에 내접하고 각 모서리가 좌표축에 평행한 직육면체의 부피의 최댓값은?
+보기1: $\frac{8\sqrt{3}}{3}$
+보기2: $\frac{16}{3}$
+보기3: $8$
+보기4: $\frac{16\sqrt{3}}{3}$
+보기5: $16$
+정답: 4
+해설:
+제1팔분공간에 있는 꼭짓점을 $(x,\,y,\,z)$ 라 하면 부피는 $V = 8xyz$ 이다. 라그랑주 승수법으로 $g = x^2 + \frac{y^2}{4} + \frac{z^2}{9} = 1$ 의 조건에서 $\nabla(xyz) = \lambda\nabla g$ 를 풀면
+$$yz = 2\lambda x, \quad xz = \frac{\lambda y}{2}, \quad xy = \frac{2\lambda z}{9}$$
+각 식의 양변에 $x$, $y$, $z$ 를 차례로 곱하면 $xyz = 2\lambda x^2 = \frac{\lambda y^2}{2} = \frac{2\lambda z^2}{9}$ 이므로 $x^2 = \frac{y^2}{4} = \frac{z^2}{9} = \frac{1}{3}$ 이다.
+$x = \frac{1}{\sqrt{3}}$, $y = \frac{2}{\sqrt{3}}$, $z = \frac{3}{\sqrt{3}}$ 이므로
+$$V = 8 \cdot \frac{1 \cdot 2 \cdot 3}{3\sqrt{3}} = \frac{16}{\sqrt{3}} = \frac{16\sqrt{3}}{3}$$
+
+=== MV-131
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원기둥 안쪽에 있는 구면의 넓이
+문제:
+구면 $x^2 + y^2 + z^2 = 4$ 중에서 원기둥 $x^2 + y^2 = 2y$ 의 안쪽에 있는 부분의 넓이는?
+보기1: $4\pi - 8$
+보기2: $8\pi - 16$
+보기3: $4\pi$
+보기4: $8\pi - 8$
+보기5: $16\pi - 16$
+정답: 2
+해설:
+위쪽 반구면 $z = \sqrt{4 - x^2 - y^2}$ 에서 $\sqrt{1 + z_x^2 + z_y^2} = \frac{2}{\sqrt{4 - x^2 - y^2}}$ 이고, 원기둥의 안쪽은 극좌표로 $0 \le r \le 2\sin\theta$ $(0 \le \theta \le \pi)$ 이다. 위·아래 두 부분을 합하면
+$$S = 2\int_0^{\pi}\int_0^{2\sin\theta} \frac{2r}{\sqrt{4 - r^2}}\,dr\,d\theta = 4\int_0^{\pi} \left(2 - 2|\cos\theta|\right)d\theta = 4(2\pi - 4) = 8\pi - 16$$
+
+=== MV-132
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 반구의 무게중심
+문제:
+밀도가 일정한 반구 $E = \{(x, y, z) \mid x^2 + y^2 + z^2 \le 4,\ z \ge 0\}$ 의 무게중심의 $z$좌표는?
+보기1: $\frac{1}{2}$
+보기2: $\frac{3}{4}$
+보기3: $\frac{8}{3\pi}$
+보기4: $1$
+보기5: $\frac{4}{3}$
+정답: 2
+해설:
+반구의 부피는 $V = \frac{2}{3}\pi \cdot 2^3 = \frac{16\pi}{3}$ 이고, 구면좌표로
+$$\iiint_E z\,dV = \int_0^{2\pi}\int_0^{\pi/2}\int_0^2 \rho^3\cos\phi\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot \frac{1}{2} \cdot 4 = 4\pi$$
+이므로 $\bar{z} = \frac{4\pi}{16\pi/3} = \frac{3}{4}$
+($\frac{8}{3\pi}$ 은 반지름이 $2$ 인 반원판의 무게중심의 높이이다.)
+
+=== MV-133
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 스토크스 정리와 반구면
+문제:
+$S$ 가 반구면 $x^2 + y^2 + z^2 = 1$, $z \ge 0$ 이고 위쪽(바깥쪽)을 향할 때, 벡터장 $\mathbf{F}(x, y, z) = (z,\ x,\ y)$ 에 대하여 다음 면적분의 값은?
+$$\iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S}$$
+보기1: $0$
+보기2: $\frac{\pi}{2}$
+보기3: $\pi$
+보기4: $2\pi$
+보기5: $3\pi$
+정답: 3
+해설:
+스토크스 정리에 의해 면적분은 경계인 원 $C : x^2 + y^2 = 1$, $z = 0$ (위에서 볼 때 시계 반대 방향) 위의 선적분과 같다.
+$\mathbf{r}(t) = (\cos t,\ \sin t,\ 0)$ 으로 놓으면 $\mathbf{F} = (0,\ \cos t,\ \sin t)$, $\mathbf{r}'(t) = (-\sin t,\ \cos t,\ 0)$ 이므로
+$$\oint_C \mathbf{F} \cdot d\mathbf{r} = \int_0^{2\pi} \cos^2 t\,dt = \pi$$
+($\nabla \times \mathbf{F} = (1,\,1,\,1)$ 이므로, 경계가 같은 원판 $x^2 + y^2 \le 1$ 위의 유량 $\iint 1\,dA = \pi$ 로 구해도 같다.)
+
+=== MV-134
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 쌍곡선으로 둘러싸인 영역의 넓이
+문제:
+제1사분면에서 네 곡선 $xy = 1$, $xy = 4$, $y = x$, $y = 4x$ 로 둘러싸인 영역의 넓이는?
+보기1: $\ln 2$
+보기2: $\frac{3}{2}\ln 2$
+보기3: $2\ln 2$
+보기4: $3\ln 2$
+보기5: $6\ln 2$
+정답: 4
+해설:
+$u = xy$, $v = \frac{y}{x}$ 로 변수변환하면 영역은 $1 \le u \le 4$, $1 \le v \le 4$ 가 된다.
+$$\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} y & x \\ -\frac{y}{x^2} & \frac{1}{x} \end{vmatrix} = \frac{2y}{x} = 2v \quad\text{이므로}\quad dA = \frac{1}{2v}\,du\,dv$$
+$$\text{넓이} = \int_1^4\int_1^4 \frac{1}{2v}\,dv\,du = 3 \cdot \frac{1}{2}\ln 4 = 3\ln 2$$
+($6\ln 2$ 는 야코비안의 역수를 쓰지 않은 값이다.)
+
+=== MV-135
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 말안장 곡면의 넓이
+문제:
+곡면 $z = xy$ 중에서 원기둥 $x^2 + y^2 = 1$ 의 안쪽에 있는 부분의 넓이는?
+보기1: $\frac{\pi}{3}(2\sqrt{2} - 1)$
+보기2: $\pi$
+보기3: $\frac{2\pi}{3}(2\sqrt{2} - 1)$
+보기4: $\sqrt{2}\pi$
+보기5: $\frac{2\pi}{3}(3\sqrt{3} - 1)$
+정답: 3
+해설:
+$z_x = y$, $z_y = x$ 이므로
+$$S = \iint_{x^2 + y^2 \le 1} \sqrt{1 + x^2 + y^2}\,dA = \int_0^{2\pi}\int_0^1 \sqrt{1 + r^2}\,r\,dr\,d\theta = 2\pi \cdot \frac{1}{3}\Big[(1 + r^2)^{3/2}\Big]_0^1 = \frac{2\pi}{3}(2\sqrt{2} - 1)$$
+
+=== MV-136
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 구면 위에서의 면적분
+문제:
+$S$ 가 단위구면 $x^2 + y^2 + z^2 = 1$ 일 때 다음 면적분의 값은?
+$$\iint_S (x^2 + y^2)\,dS$$
+보기1: $\frac{8\pi}{3}$
+보기2: $3\pi$
+보기3: $\frac{10\pi}{3}$
+보기4: $4\pi$
+보기5: $\frac{16\pi}{3}$
+정답: 1
+해설:
+대칭성에 의해 $\iint_S x^2\,dS = \iint_S y^2\,dS = \iint_S z^2\,dS$ 이므로
+$$\iint_S x^2\,dS = \frac{1}{3}\iint_S (x^2 + y^2 + z^2)\,dS = \frac{1}{3}\iint_S 1\,dS = \frac{4\pi}{3}$$
+따라서 $\iint_S (x^2 + y^2)\,dS = 2 \cdot \frac{4\pi}{3} = \frac{8\pi}{3}$
+($4\pi$ 는 구면의 넓이이다.)
+
+=== MV-137
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원 위에서 단항식의 최댓값
+문제:
+$x^2 + y^2 = 3$ 을 만족시키는 실수 $x$, $y$ 에 대하여 $x^2y$ 의 최댓값은?
+보기1: $2$
+보기2: $\sqrt{6}$
+보기3: $2\sqrt{2}$
+보기4: $3$
+보기5: $4$
+정답: 1
+해설:
+$x^2 = 3 - y^2$ 이므로 $x^2y = (3 - y^2)y = 3y - y^3$ $(-\sqrt{3} \le y \le \sqrt{3})$ 이다.
+$g(y) = 3y - y^3$ 이라 하면 $g'(y) = 3 - 3y^2 = 0$ 에서 $y = \pm 1$ 이고, $g(1) = 2$, $g(-\sqrt{3}) = 0$ 이므로 최댓값은 $2$ (이때 $x^2 = 2$)
+(라그랑주 승수법으로 $2xy = 2\lambda x$, $x^2 = 2\lambda y$ 를 풀어도 같다.)
+
+=== MV-138
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 그린 정리를 쓰면 쉬워지는 선적분
+문제:
+$C$ 가 두 포물선 $y = x^2$, $x = y^2$ 으로 둘러싸인 영역의 경계를 시계 반대 방향으로 한 바퀴 도는 곡선일 때 다음 선적분의 값은?
+$$\oint_C \left(y + e^{\sqrt{x}}\right)dx + \left(2x + \cos y^2\right)dy$$
+보기1: $\frac{1}{6}$
+보기2: $\frac{1}{3}$
+보기3: $\frac{1}{2}$
+보기4: $\frac{2}{3}$
+보기5: $1$
+정답: 2
+해설:
+$P = y + e^{\sqrt{x}}$, $Q = 2x + \cos y^2$ 이라 하면 $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 2 - 1 = 1$ 이므로 그린 정리에 의해
+$$\oint_C P\,dx + Q\,dy = \iint_D 1\,dA = \int_0^1 (\sqrt{x} - x^2)\,dx = \frac{2}{3} - \frac{1}{3} = \frac{1}{3}$$
+
+=== MV-139
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원뿔 영역에서의 삼중적분
+문제:
+$E$ 가 원뿔 $z = \sqrt{x^2 + y^2}$ 과 평면 $z = 2$ 로 둘러싸인 입체일 때 다음 삼중적분의 값은?
+$$\iiint_E z\,dV$$
+보기1: $\pi$
+보기2: $2\pi$
+보기3: $\frac{8\pi}{3}$
+보기4: $\frac{10\pi}{3}$
+보기5: $4\pi$
+정답: 5
+해설:
+원기둥좌표로 바꾸면 $E = \{(r, \theta, z) \mid 0 \le \theta \le 2\pi,\ 0 \le r \le 2,\ r \le z \le 2\}$ 이므로
+$$\iiint_E z\,dV = \int_0^{2\pi}\int_0^2\int_r^2 z\,r\,dz\,dr\,d\theta = 2\pi\int_0^2 \frac{r(4 - r^2)}{2}\,dr = \pi(8 - 4) = 4\pi$$
+($z$ 에서 자른 단면의 넓이 $\pi z^2$ 을 이용하여 $\int_0^2 z \cdot \pi z^2\,dz$ 로 구해도 같다. $\frac{8\pi}{3}$ 은 원뿔의 부피이다.)
+
+=== MV-140
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 원뿔 나선의 길이
+문제:
+곡선 $\mathbf{r}(t) = (e^t\cos t,\ e^t\sin t,\ e^t)$ $(0 \le t \le \ln 2)$ 의 길이는?
+보기1: $1$
+보기2: $\sqrt{3}\ln 2$
+보기3: $\sqrt{2}$
+보기4: $\frac{3}{2}$
+보기5: $\sqrt{3}$
+정답: 5
+해설:
+$\mathbf{r}'(t) = \left(e^t(\cos t - \sin t),\ e^t(\sin t + \cos t),\ e^t\right)$ 이므로
+$$|\mathbf{r}'(t)| = e^t\sqrt{(\cos t - \sin t)^2 + (\sin t + \cos t)^2 + 1} = e^t\sqrt{2 + 1} = \sqrt{3}\,e^t$$
+$$L = \int_0^{\ln 2} \sqrt{3}\,e^t\,dt = \sqrt{3}(2 - 1) = \sqrt{3}$$
+
+=== MV-141
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 편도함수의 합
+문제:
+함수 $f(x, y) = x^3y^2 - 2xy$ 에 대하여 $f_x(1,\,2) + f_y(1,\,2)$ 의 값을 구하시오.
+정답: 10
+해설:
+$f_x = 3x^2y^2 - 2y$, $f_y = 2x^3y - 2x$ 이므로 $f_x(1, 2) = 12 - 4 = 8$, $f_y(1, 2) = 4 - 2 = 2$ 이고, 합은 $10$
+
+=== MV-142
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 직사각형 영역에서의 반복적분 계산
+문제:
+다음 반복적분의 값을 구하시오.
+$$\int_0^2\int_0^3 (2x + y)\,dy\,dx$$
+정답: 21
+해설:
+$$\int_0^3 (2x + y)\,dy = \Big[2xy + \frac{y^2}{2}\Big]_0^3 = 6x + \frac{9}{2}$$
+$$\int_0^2 \left(6x + \frac{9}{2}\right)dx = 12 + 9 = 21$$
+
+=== MV-143
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: EASY
+제목: 접평면의 z절편
+문제:
+곡면 $z = x^2 + 3y^2$ 위의 점 $(1,\,1,\,4)$ 에서의 접평면이 $z$축과 만나는 점의 $z$좌표를 구하시오.
+정답: -4
+해설:
+$z_x = 2x$, $z_y = 6y$ 이므로 점 $(1,\,1,\,4)$ 에서의 접평면은
+$$z = 4 + 2(x - 1) + 6(y - 1)$$
+이다. $x = y = 0$ 을 넣으면 $z = 4 - 2 - 6 = -4$
+
+=== MV-144
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 절댓값 함수의 이중적분
+문제:
+다음 이중적분의 값을 구하시오.
+$$\int_0^1\int_0^1 |x - y|\,dx\,dy$$
+정답: 1/3
+해설:
+정사각형을 직선 $y = x$ 로 나누면 두 삼각형에서의 적분값은 대칭성에 의해 같으므로
+$$\int_0^1\int_0^1 |x - y|\,dx\,dy = 2\int_0^1\int_0^y (y - x)\,dx\,dy = 2\int_0^1 \frac{y^2}{2}\,dy = \frac{1}{3}$$
+
+=== MV-145
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 퍼텐셜 함수로 구하는 일
+문제:
+벡터장 $\mathbf{F}(x, y, z) = (2xy + z,\ x^2 + 2yz,\ y^2 + x)$ 에 대하여 선적분 $\int_C \mathbf{F} \cdot d\mathbf{r}$ 의 값을 구하시오. (단, $C$ 는 점 $(0,\,0,\,0)$ 에서 점 $(1,\,2,\,3)$ 까지 가는 매끄러운 곡선)
+정답: 17
+해설:
+$f(x, y, z) = x^2y + y^2z + xz$ 라 하면 $\nabla f = (2xy + z,\ x^2 + 2yz,\ y^2 + x) = \mathbf{F}$ 이므로 $\mathbf{F}$ 는 보존적이고, 선적분의 값은 경로와 관계없다.
+$$\int_C \mathbf{F} \cdot d\mathbf{r} = f(1, 2, 3) - f(0, 0, 0) = 2 + 12 + 3 = 17$$
+
+=== MV-146
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 쌍곡선 위에서 원점까지 거리 제곱의 최솟값
+문제:
+$xy = 4$ $(x > 0,\ y > 0)$ 를 만족시키는 실수 $x$, $y$ 에 대하여 $x^2 + y^2$ 의 최솟값을 구하시오.
+정답: 8
+해설:
+산술평균과 기하평균의 관계에 의해 $x^2 + y^2 \ge 2xy = 8$ 이고, 등호는 $x = y = 2$ 일 때 성립하므로 최솟값은 $8$
+(라그랑주 승수법으로 $2x = \lambda y$, $2y = \lambda x$ 에서 $x = y$ 를 얻어도 같다.)
+
+=== MV-147
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: MEDIUM
+제목: 최대 증가율의 제곱
+문제:
+함수 $f(x, y, z) = xy + yz + zx$ 의 점 $(1,\,2,\,-1)$ 에서의 최대 증가율을 $k$ 라 할 때, $k^2$ 의 값을 구하시오.
+정답: 10
+해설:
+최대 증가율은 기울기 벡터의 크기 $|\nabla f|$ 이다. $\nabla f = (y + z,\ x + z,\ x + y)$ 이므로 $\nabla f(1, 2, -1) = (1,\,0,\,3)$ 이고
+$$k^2 = |\nabla f|^2 = 1 + 0 + 9 = 10$$
+
+=== MV-148
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 타원체의 부피
+문제:
+타원체 $\frac{x^2}{4} + \frac{y^2}{9} + z^2 \le 1$ 의 부피가 $k\pi$ 일 때, 상수 $k$ 의 값을 구하시오.
+정답: 8
+해설:
+$x = 2u$, $y = 3v$, $z = w$ 로 변수변환하면 야코비안은 $2 \cdot 3 \cdot 1 = 6$ 이고, 영역은 단위구 $u^2 + v^2 + w^2 \le 1$ 이 된다.
+$$V = \iiint_{u^2 + v^2 + w^2 \le 1} 6\,dV = 6 \cdot \frac{4}{3}\pi = 8\pi$$
+따라서 $k = 8$
+
+=== MV-149
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 조건이 있는 곱의 최댓값
+문제:
+양수 $x$, $y$, $z$ 가 $x + y + z = 12$ 를 만족시킬 때 $xyz^2$ 의 최댓값을 구하시오.
+정답: 324
+해설:
+라그랑주 승수법으로 $\nabla(xyz^2) = \lambda\nabla(x + y + z)$ 를 풀면
+$$yz^2 = \lambda, \quad xz^2 = \lambda, \quad 2xyz = \lambda$$
+첫째·둘째 식에서 $x = y$ 이고, 첫째·셋째 식에서 $yz^2 = 2xyz$ 이므로 $z = 2x$ 이다.
+$x + x + 2x = 12$ 에서 $x = y = 3$, $z = 6$ 이므로 최댓값은 $3 \cdot 3 \cdot 6^2 = 324$
+
+=== MV-150
+유형: SHORT_ANSWER
+과목: MULTIVARIABLE_CALCULUS
+난이도: HARD
+제목: 삼각형 경계에서의 스토크스 정리
+문제:
+$C$ 가 평면 $x + y + z = 1$ 과 세 좌표평면이 만나서 생기는 삼각형의 경계를 위에서 볼 때 시계 반대 방향으로 한 바퀴 도는 곡선일 때, 벡터장 $\mathbf{F}(x, y, z) = (y,\ z,\ x)$ 에 대하여 $\oint_C \mathbf{F} \cdot d\mathbf{r}$ 의 값을 구하시오.
+정답: -3/2
+해설:
+$\nabla \times \mathbf{F} = (0 - 1,\ 0 - 1,\ 0 - 1) = (-1,\,-1,\,-1)$ 이고, 삼각형 $S$ 의 위쪽 단위법선벡터는 $\mathbf{n} = \frac{1}{\sqrt{3}}(1,\,1,\,1)$ 이다.
+스토크스 정리에 의해
+$$\oint_C \mathbf{F} \cdot d\mathbf{r} = \iint_S (\nabla \times \mathbf{F}) \cdot \mathbf{n}\,dS = -\sqrt{3} \cdot (\text{삼각형의 넓이}) = -\sqrt{3} \cdot \frac{\sqrt{3}}{2} = -\frac{3}{2}$$
+(세 꼭짓점 $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$ 로 이루어진 정삼각형의 한 변의 길이는 $\sqrt{2}$ 이므로 넓이는 $\frac{\sqrt{3}}{4} \cdot 2 = \frac{\sqrt{3}}{2}$)

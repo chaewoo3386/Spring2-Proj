@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>출석 현황 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('attendance')}"></th:block>
+
+    <main class="page-container">
+        <h1>출석 현황</h1>
+
+        <!-- 날짜 이동: ?date=2026-10-01 형식 -->
+        <div class="calendar-header">
+            <a th:href="@{/admin/attendance(date=${previousDate})}">◀ 이전 날</a>
+            <h2 th:text="${#temporals.format(date, 'yyyy-MM-dd')}">2026-10-01</h2>
+            <!-- 오늘 이후로는 이동하지 않는다 (빈 span 은 날짜를 가운데에 두기 위한 자리) -->
+            <a th:if="${nextDate}" th:href="@{/admin/attendance(date=${nextDate})}">다음 날 ▶</a>
+            <span th:unless="${nextDate}"></span>
+        </div>
+
+        <p class="list-summary">
+            출석 <strong th:text="${attendedCount}">0</strong>명 / 학생 <span th:text="${students.size()}">0</span>명
+            (출석률 <span th:text="${attendanceRate}">0</span>%)
+        </p>
+
+        <!-- attendances : 회원 번호 → 그날 출석 기록 (출석하지 않은 학생은 없음) -->
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>이름</th>
+                    <th>아이디</th>
+                    <th>출석</th>
+                    <th>출석 시각</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${students.empty}">
+                    <td colspan="4" class="empty">학생 회원이 없습니다.</td>
+                </tr>
+                <tr th:each="student : ${students}" th:with="attendance=${attendances[student.id]}">
+                    <td class="long-text" th:text="${student.name}">홍길동</td>
+                    <td class="title">
+                        <a th:href="@{/admin/users/{id}(id=${student.id})}" th:text="${student.loginId}">student01</a>
+                    </td>
+                    <td>
+                        <span th:if="${attendance}" class="status status-correct">출석</span>
+                        <span th:unless="${attendance}" class="status status-wrong">결석</span>
+                    </td>
+                    <td th:text="${attendance} ? ${#temporals.format(attendance.createdAt, 'HH:mm')} : '-'">09:00</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

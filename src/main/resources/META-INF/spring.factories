@@ -1,0 +1,3 @@
+# DB 연결 실패 시 원인을 알기 쉽게 출력하는 FailureAnalyzer 등록
+org.springframework.boot.diagnostics.FailureAnalyzer=\
+com.transfermath.config.OracleConnectionFailureAnalyzer

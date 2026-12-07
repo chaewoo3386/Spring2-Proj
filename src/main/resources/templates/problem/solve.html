@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${problem.title} + ' - Transfer Math'">문제 풀기</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- 수식 표시 (fragments/mathjax.html) -->
+    <th:block th:replace="~{fragments/mathjax :: mathjax}"></th:block>
+</head>
+<body>
+    <!-- 이 화면에는 정답과 해설을 출력하지 않는다 (문제를 푼 뒤 해설 화면에서만 보여줌) -->
+    <main class="page-container" th:with="multipleChoice=${problem.type.name() == 'MULTIPLE_CHOICE'}">
+        <h1 th:text="${problem.title}">문제 제목</h1>
+
+        <!-- 풀지 않은 문제의 해설을 열면 이 화면으로 오면서 안내 메시지가 한 번 전달된다 (ExplanationController) -->
+        <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <p class="tags">
+            <span class="tag" th:text="${problem.subject.label}">미적분</span>
+            <span class="tag" th:text="'난이도 ' + ${problem.difficulty.label}">난이도 중</span>
+            <span class="tag" th:text="${problem.type.label}">객관식</span>
+            <span class="tag" th:if="${problem.source}" th:text="${problem.source}">출처</span>
+        </p>
+
+        <section class="detail-section">
+            <div class="problem-content" th:text="${problem.content}">문제 본문</div>
+        </section>
+
+        <!-- onsubmit: 제출 버튼을 바로 비활성화해서 두 번 클릭해도 한 번만 제출되게 한다 -->
+        <form th:action="@{/problems/{id}/solve(id=${problem.id})}" th:object="${solveRequest}" method="post" novalidate
+              onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+
+            <!-- 객관식: 보기 중 하나를 선택 (선택한 보기 번호 1, 2, 3... 이 answer 로 전송된다) -->
+            <div class="choice-options" th:if="${multipleChoice}">
+                <label class="choice-option" th:each="choice, stat : ${problem.choices}">
+                    <input type="radio" th:field="*{answer}" th:value="${stat.count}">
+                    <span class="choice-number" th:text="${stat.count} + '.'">1.</span>
+                    <span th:text="${choice}">보기</span>
+                </label>
+            </div>
+
+            <!-- 주관식: 답을 직접 입력 -->
+            <div class="form-group" th:unless="${multipleChoice}">
+                <label for="answer">답</label>
+                <input type="text" id="answer" th:field="*{answer}" th:errorclass="input-error"
+                       placeholder="예: 1/2" autocomplete="off">
+                <p class="hint">
+                    값이 같으면 표기가 달라도 정답입니다. (예: <code>1/2</code>, <code>0.5</code>, <code>\frac{1}{2}</code>)<br>
+                    근삿값은 오답입니다. (예: <code>1/3</code> 대신 <code>0.333</code>)
+                </p>
+            </div>
+
+            <p class="error" th:if="${#fields.hasErrors('answer')}" th:errors="*{answer}"></p>
+
+            <div class="button-row">
+                <a th:href="@{/problems}" class="btn btn-secondary">목록</a>
+                <button type="submit" class="btn">제출하기</button>
+            </div>
+        </form>
+
+        <!-- 문제나 보기가 잘못된 것 같으면 관리자에게 알린다 (ProblemReportController) -->
+        <p class="report-link">문제에 오류가 있나요? <a th:href="@{/problems/{id}/report(id=${problem.id})}">오류 신고</a></p>
+    </main>
+</body>
+</html>

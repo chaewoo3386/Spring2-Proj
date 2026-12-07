@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'오류 신고 - ' + ${problem.title} + ' - Transfer Math'">오류 신고</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- 수식 표시 (fragments/mathjax.html) -->
+    <th:block th:replace="~{fragments/mathjax :: mathjax}"></th:block>
+</head>
+<body>
+    <main class="page-container">
+        <h1>문제 오류 신고</h1>
+
+        <!-- 처리를 기다리는 신고가 이미 있는 경우 (ProblemReportService.report) -->
+        <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <!-- 어떤 문제를 신고하는지 보여준다. 정답과 해설은 보여주지 않는다 (아직 풀지 않은 학생도 신고할 수 있으므로) -->
+        <section class="detail-section">
+            <h2 th:text="${problem.title}">문제 제목</h2>
+            <p class="tags">
+                <span class="tag" th:text="${problem.subject.label}">미적분</span>
+                <span class="tag" th:text="${problem.type.label}">객관식</span>
+            </p>
+            <div class="problem-content" th:text="${problem.content}">문제 본문</div>
+            <ol class="choice-list" th:if="${!problem.choices.empty}">
+                <li th:each="choice : ${problem.choices}" th:text="${choice}">보기</li>
+            </ol>
+        </section>
+
+        <form th:action="@{/problems/{id}/report(id=${problem.id})}" th:object="${reportForm}" method="post" novalidate
+              onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+            <fieldset class="choices">
+                <legend>어떤 오류인가요?</legend>
+                <div class="radio-options">
+                    <label th:each="t : ${types}">
+                        <input type="radio" th:field="*{type}" th:value="${t}">
+                        <span th:text="${t.label}">정답이 틀림</span>
+                    </label>
+                </div>
+                <p class="error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="content">내용</label>
+                <textarea id="content" th:field="*{content}" th:errorclass="input-error" rows="5" maxlength="1000"
+                          placeholder="예: 보기 3번의 분모가 x+1 이 아니라 x-1 이어야 합니다."></textarea>
+                <p class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+            </div>
+
+            <div class="button-row">
+                <a th:href="@{/problems/{id}(id=${problem.id})}" class="btn btn-secondary">취소</a>
+                <button type="submit" class="btn">신고하기</button>
+            </div>
+        </form>
+
+        <p class="form-footer"><a th:href="@{/reports}">내 신고 내역</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>오류 신고 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('reports')}"></th:block>
+
+    <main class="page-container">
+        <h1>문제 오류 신고</h1>
+
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+        <!-- 탭: 접수(기본) / 처리 완료 / 반려 / 전체 -->
+        <nav class="subject-tabs">
+            <a th:each="s : ${statuses}" th:href="@{/admin/reports(status=${s.name()})}"
+               th:classappend="${selectedStatus == s.name()} ? 'active'"
+               th:text="${s.label} + ' (' + ${counts.get(s)} + ')'">접수 (0)</a>
+            <a th:href="@{/admin/reports(status='ALL')}" th:classappend="${selectedStatus == 'ALL'} ? 'active'">전체</a>
+        </nav>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>문제</th>
+                    <th>종류</th>
+                    <th class="hide-on-mobile">신고한 회원</th>
+                    <th>상태</th>
+                    <th>신고일</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${reportPage.empty}">
+                    <td colspan="6" class="empty" th:text="${selectedStatus == 'PENDING'} ? '처리할 신고가 없습니다.' : '신고가 없습니다.'">처리할 신고가 없습니다.</td>
+                </tr>
+                <tr th:each="report : ${reportPage.content}">
+                    <td th:text="${report.id}">1</td>
+                    <td class="title">
+                        <a th:href="@{/admin/reports/{id}(id=${report.id})}" th:text="${report.problem.title}">문제 제목</a>
+                    </td>
+                    <td th:text="${report.type.label}">정답이 틀림</td>
+                    <td class="long-text hide-on-mobile" th:text="${report.user.loginId}">student01</td>
+                    <td>
+                        <span class="status" th:classappend="${report.status.name() == 'RESOLVED'} ? 'status-correct' : (${report.status.name() == 'REJECTED'} ? 'status-wrong' : '')"
+                              th:text="${report.status.label}">접수</span>
+                    </td>
+                    <td class="date" th:text="${#temporals.format(report.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 페이지 번호 (화면에는 1부터, 주소의 page 값은 0부터). 고른 상태(status)를 유지한다 -->
+        <nav class="pagination" th:if="${reportPage.totalPages > 1}"
+             th:with="current=${reportPage.number < reportPage.totalPages ? reportPage.number : reportPage.totalPages - 1},
+                      blockStart=${current / 10 * 10},
+                      blockEnd=${blockStart + 9 < reportPage.totalPages - 1 ? blockStart + 9 : reportPage.totalPages - 1}">
+            <a th:if="${blockStart > 0}"
+               th:href="@{/admin/reports(status=${selectedStatus}, page=${blockStart - 1})}">이전</a>
+            <a th:each="i : ${#numbers.sequence(blockStart, blockEnd)}"
+               th:href="@{/admin/reports(status=${selectedStatus}, page=${i})}"
+               th:text="${i + 1}"
+               th:classappend="${i == reportPage.number} ? 'active'">1</a>
+            <a th:if="${blockEnd < reportPage.totalPages - 1}"
+               th:href="@{/admin/reports(status=${selectedStatus}, page=${blockEnd + 1})}">다음</a>
+        </nav>
+    </main>
+</body>
+</html>

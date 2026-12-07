@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>문제 관리 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('problems')}"></th:block>
+
+    <main class="page-container">
+        <div class="page-header">
+            <h1>문제 관리</h1>
+            <a th:href="@{/admin/problems/new}" class="btn">문제 등록</a>
+        </div>
+
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+        <!-- problemPage : Spring Data 의 Page 객체 (content = 현재 페이지의 문제 목록) -->
+        <p class="list-summary">전체 <strong th:text="${problemPage.totalElements}">0</strong>문제</p>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>과목</th>
+                    <th>난이도</th>
+                    <th>유형</th>
+                    <th>등록일</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${problemPage.empty}">
+                    <td colspan="6" class="empty">등록된 문제가 없습니다.</td>
+                </tr>
+                <tr th:each="problem : ${problemPage.content}">
+                    <td th:text="${problem.id}">1</td>
+                    <td class="title">
+                        <a th:href="@{/admin/problems/{id}(id=${problem.id})}" th:text="${problem.title}">문제 제목</a>
+                    </td>
+                    <td th:text="${problem.subject.label}">미적분</td>
+                    <td th:text="${problem.difficulty.label}">중</td>
+                    <td th:text="${problem.type.label}">객관식</td>
+                    <td class="date" th:text="${#temporals.format(problem.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 페이지 번호 (화면에는 1부터, 주소의 page 값은 0부터)
+             10개씩 묶어서 보여준다. 계산 방법은 problem/list.html 과 같다 -->
+        <nav class="pagination" th:if="${problemPage.totalPages > 1}"
+             th:with="current=${problemPage.number < problemPage.totalPages ? problemPage.number : problemPage.totalPages - 1},
+                      blockStart=${current / 10 * 10},
+                      blockEnd=${blockStart + 9 < problemPage.totalPages - 1 ? blockStart + 9 : problemPage.totalPages - 1}">
+            <a th:if="${blockStart > 0}"
+               th:href="@{/admin/problems(page=${blockStart - 1})}">이전</a>
+            <a th:each="i : ${#numbers.sequence(blockStart, blockEnd)}"
+               th:href="@{/admin/problems(page=${i})}"
+               th:text="${i + 1}"
+               th:classappend="${i == problemPage.number} ? 'active'">1</a>
+            <a th:if="${blockEnd < problemPage.totalPages - 1}"
+               th:href="@{/admin/problems(page=${blockEnd + 1})}">다음</a>
+        </nav>
+    </main>
+</body>
+</html>

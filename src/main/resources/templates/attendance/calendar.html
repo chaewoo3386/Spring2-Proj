@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>출석체크 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <div class="page-header">
+            <h1>출석체크</h1>
+        </div>
+
+        <!-- 출석 체크 후 redirect 로 한 번만 전달되는 메시지 -->
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="notice" th:if="${noticeMessage}" th:text="${noticeMessage}"></p>
+
+        <!-- 오늘 출석: 아직 안 했으면 버튼, 했으면 완료 표시 -->
+        <div class="attendance-today">
+            <p class="attendance-done" th:if="${checkedInToday}">✓ 오늘 출석 완료</p>
+            <!-- onsubmit: 버튼을 바로 비활성화해서 두 번 클릭해도 한 번만 요청되게 한다 -->
+            <form th:unless="${checkedInToday}" th:action="@{/attendance}" method="post"
+                  onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+                <button type="submit" class="btn">오늘 출석 체크</button>
+            </form>
+        </div>
+
+        <!-- 출석 통계 -->
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-value" th:text="${streak} + '일'">0일</span>
+                <span class="stat-label">연속 출석</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" th:text="${calendar.attendedCount} + '일'">0일</span>
+                <span class="stat-label" th:text="${calendar.month.monthValue} + '월 출석'">이번 달 출석</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" th:text="${totalCount} + '일'">0일</span>
+                <span class="stat-label">총 출석</span>
+            </div>
+        </div>
+
+        <!-- 월 이동: ?month=2026-09 형식 -->
+        <div class="calendar-header">
+            <a th:href="@{/attendance(month=${calendar.previousMonth})}">◀ 이전 달</a>
+            <h2 th:text="${calendar.month.year} + '년 ' + ${calendar.month.monthValue} + '월'">2026년 9월</h2>
+            <!-- 이번 달 이후로는 이동하지 않는다 (빈 span 은 제목을 가운데에 두기 위한 자리) -->
+            <a th:if="${calendar.nextAvailable}" th:href="@{/attendance(month=${calendar.nextMonth})}">다음 달 ▶</a>
+            <span th:unless="${calendar.nextAvailable}"></span>
+        </div>
+
+        <!-- 달력: 한 줄(일~토)씩 출력. 1일 앞과 말일 뒤의 빈칸(null)은 비워 둔다 -->
+        <table class="calendar">
+            <thead>
+                <tr>
+                    <th class="sunday">일</th>
+                    <th>월</th>
+                    <th>화</th>
+                    <th>수</th>
+                    <th>목</th>
+                    <th>금</th>
+                    <th class="saturday">토</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="week : ${calendar.weeks}">
+                    <td th:each="day, stat : ${week}"
+                        th:class="${stat.index == 0} ? 'sunday' : (${stat.index == 6} ? 'saturday' : '')"
+                        th:classappend="${day != null and day.attended} ? 'attended'">
+                        <th:block th:if="${day != null}">
+                            <span class="day-number" th:classappend="${day.today} ? 'today'"
+                                  th:text="${day.dayOfMonth}">1</span>
+                            <span class="stamp" th:if="${day.attended}">출석</span>
+                        </th:block>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="form-footer"><a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${user.name} + ' - 회원 관리 - Transfer Math'">회원 상세</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('users')}"></th:block>
+
+    <main class="page-container">
+        <h1 th:text="${user.name} + ' (' + ${user.loginId} + ')'">홍길동 (student01)</h1>
+
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <section class="detail-section">
+            <h2>기본 정보</h2>
+            <table class="info-table">
+                <tr>
+                    <th>회원 번호</th>
+                    <td th:text="${user.id}">1</td>
+                </tr>
+                <tr>
+                    <th>이메일</th>
+                    <td th:text="${user.email}">student01@example.com</td>
+                </tr>
+                <tr>
+                    <th>권한</th>
+                    <td>
+                        <span th:text="${user.role.label}">학생</span>
+                        <!-- 권한 변경: 학생 ↔ 관리자. 본인 계정은 바꿀 수 없다 -->
+                        <form th:unless="${isMe}" th:action="@{/admin/users/{id}/role(id=${user.id})}" method="post"
+                              class="inline-form" onsubmit="return confirm('이 회원의 권한을 변경하시겠습니까?');">
+                            <input type="hidden" name="role" th:value="${user.role.name() == 'ADMIN'} ? 'STUDENT' : 'ADMIN'">
+                            <button type="submit" class="btn btn-secondary btn-small"
+                                    th:text="${user.role.name() == 'ADMIN'} ? '학생으로 변경' : '관리자로 변경'">관리자로 변경</button>
+                        </form>
+                        <span th:if="${isMe}" class="hint">(본인 계정은 권한을 바꿀 수 없습니다)</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>가입일</th>
+                    <td class="date" th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+                </tr>
+                <tr>
+                    <th>마지막 접속</th>
+                    <td class="date" th:text="${user.lastLoginAt} ? ${#temporals.format(user.lastLoginAt, 'yyyy-MM-dd HH:mm')} : '접속 기록 없음'">2026-01-01 00:00</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- stats : UserStudyStats (AdminUserService 에서 계산) -->
+        <section class="detail-section">
+            <h2>학습 현황</h2>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value" th:text="${stats.solveCount} + '회'">0회</span>
+                    <span class="stat-label" th:text="'문제 풀이 (정답률 ' + ${stats.accuracy} + '%)'">문제 풀이 (정답률 0%)</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" th:text="${stats.wrongAnswerCount} + '개'">0개</span>
+                    <span class="stat-label" th:text="'오답노트 (복습 전 ' + ${stats.notReviewedCount} + '개)'">오답노트 (복습 전 0개)</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" th:text="${stats.attendanceCount} + '일'">0일</span>
+                    <span class="stat-label"
+                          th:text="${stats.lastAttendanceDate} ? '출석 (최근 ' + ${#temporals.format(stats.lastAttendanceDate, 'MM-dd')} + ')' : '출석'">출석</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" th:text="${mockTestAttempts.size()} + '회'">0회</span>
+                    <span class="stat-label">모의고사 응시</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>최근 문제 풀이 (최근 10개까지)</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>문제</th>
+                        <th>제출한 답</th>
+                        <th>결과</th>
+                        <th>푼 시각</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${recentSolves.empty}">
+                        <td colspan="4" class="empty">풀이 기록이 없습니다.</td>
+                    </tr>
+                    <!-- history.problem : Repository 의 @EntityGraph 로 함께 조회되어 추가 SELECT 가 없다 -->
+                    <tr th:each="history : ${recentSolves}">
+                        <td class="title">
+                            <a th:href="@{/admin/problems/{id}(id=${history.problem.id})}" th:text="${history.problem.title}">문제 제목</a>
+                        </td>
+                        <!-- 객관식은 "3번" 처럼 번호로 보여준다 -->
+                        <td class="long-text" th:text="${history.problem.type.name() == 'MULTIPLE_CHOICE'} ? ${history.submittedAnswer + '번'} : ${history.submittedAnswer}">2번</td>
+                        <td>
+                            <span th:if="${history.correct}" class="status status-correct">정답</span>
+                            <span th:unless="${history.correct}" class="status status-wrong">오답</span>
+                        </td>
+                        <td class="date" th:text="${#temporals.format(history.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="detail-section">
+            <h2>모의고사 응시 기록</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>모의고사</th>
+                        <th>점수</th>
+                        <th>맞힌 문항</th>
+                        <th>이탈 횟수</th>
+                        <th>제출 시각</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${mockTestAttempts.empty}">
+                        <td colspan="5" class="empty">제출한 모의고사가 없습니다.</td>
+                    </tr>
+                    <tr th:each="attempt : ${mockTestAttempts}">
+                        <td class="title">
+                            <a th:href="@{/admin/mock-tests/{id}(id=${attempt.mockTest.id})}" th:text="${attempt.mockTest.title}">모의고사 제목</a>
+                        </td>
+                        <td th:text="${attempt.score} + ' / ' + ${attempt.mockTest.totalPoints} + '점'">8 / 10점</td>
+                        <td th:text="${attempt.correctCount} + ' / ' + ${attempt.mockTest.problems.size()}">2 / 3</td>
+                        <!-- 시험 중 다른 탭·창으로 이동한 횟수 (부정행위 판단의 참고 자료) -->
+                        <td th:text="${attempt.leaveCount} + '회'">0회</td>
+                        <td class="date" th:text="${#temporals.format(attempt.submittedAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 주간 리포트: 학생 주간 리포트 화면과 같은 계산 (WeeklyReportService), 같은 화면 조각 -->
+        <section class="detail-section">
+            <h2>주간 리포트</h2>
+            <div th:replace="~{fragments/weekly-report :: weeklyReport(${weeklyReport}, |/admin/users/${user.id}|)}"></div>
+        </section>
+
+        <div class="button-row">
+            <a th:href="@{/admin/users}" class="btn btn-secondary">목록</a>
+        </div>
+    </main>
+</body>
+</html>

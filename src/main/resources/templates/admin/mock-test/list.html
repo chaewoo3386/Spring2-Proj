@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>모의고사 관리 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('mockTests')}"></th:block>
+
+    <main class="page-container">
+        <div class="page-header">
+            <h1>모의고사 관리</h1>
+            <a th:href="@{/admin/mock-tests/new}" class="btn">모의고사 등록</a>
+        </div>
+
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>문항 수</th>
+                    <th>총점</th>
+                    <th>제한 시간</th>
+                    <th>등록일</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${mockTests.empty}">
+                    <td colspan="6" class="empty">등록된 모의고사가 없습니다.</td>
+                </tr>
+                <!-- mockTest.problems : Repository 의 @EntityGraph 로 함께 조회되어 추가 SELECT 가 없다 -->
+                <tr th:each="mockTest : ${mockTests}">
+                    <td th:text="${mockTest.id}">1</td>
+                    <td class="title">
+                        <a th:href="@{/admin/mock-tests/{id}(id=${mockTest.id})}" th:text="${mockTest.title}">모의고사 제목</a>
+                    </td>
+                    <td th:text="${mockTest.problems.size()} + '문항'">20문항</td>
+                    <td th:text="${mockTest.totalPoints} + '점'">100점</td>
+                    <td th:text="${mockTest.timeLimitMinutes} + '분'">60분</td>
+                    <td class="date" th:text="${#temporals.format(mockTest.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

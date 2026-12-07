@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${mockTest.title} + ' - 결과 - Transfer Math'">모의고사 결과</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- 수식 표시 (fragments/mathjax.html) -->
+    <th:block th:replace="~{fragments/mathjax :: mathjax}"></th:block>
+</head>
+<body>
+    <main class="page-container" th:with="itemCount=${mockTest.problems.size()}">
+        <h1 th:text="${mockTest.title}">모의고사 제목</h1>
+
+        <!-- 점수 -->
+        <div class="result-banner score-banner">
+            <span th:text="${attempt.score}">85</span> / <span th:text="${mockTest.totalPoints}">100</span>점
+        </div>
+        <p class="score-summary">
+            맞힌 문항 <strong th:text="${attempt.correctCount} + ' / ' + ${itemCount}">17 / 20</strong>
+            · 걸린 시간 <strong th:text="${attempt.elapsedSeconds / 60} + '분 ' + ${attempt.elapsedSeconds % 60} + '초'">52분 10초</strong>
+            · 제출 <span class="date" th:text="${#temporals.format(attempt.submittedAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</span>
+            · 화면 이탈 <strong th:text="${attempt.leaveCount} + '회'">0회</strong>
+        </p>
+
+        <!-- 이탈 횟수가 제한(3회)에 닿아 자동으로 제출된 시험 -->
+        <p class="alert-error" th:if="${attempt.leaveLimitReached}"
+           th:text="|화면 이탈이 ${T(com.transfermath.entity.MockTestAttempt).MAX_LEAVE_COUNT}회가 되어 자동으로 제출된 시험입니다.|">
+            화면 이탈이 3회가 되어 자동으로 제출된 시험입니다.
+        </p>
+
+        <p class="notice" th:if="${attempt.correctCount < itemCount}">
+            틀린 문제와 풀지 않은 문제 <span th:text="${itemCount - attempt.correctCount}">3</span>개를 오답노트에 추가했습니다.
+            <a th:href="@{/wrong-answers}">오답노트 보기</a>
+        </p>
+
+        <!-- 문항별 결과 요약. answers : 문항 ID → 답안 -->
+        <section class="detail-section">
+            <h2>문항별 결과</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>문항</th>
+                        <th>배점</th>
+                        <th>내 답</th>
+                        <th>정답</th>
+                        <th>결과</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${mockTest.problems}"
+                        th:with="answer=${answers[item.id]}, multipleChoice=${item.problem.type.name() == 'MULTIPLE_CHOICE'}">
+                        <td><a th:href="|#item-${item.problemNumber}|" th:text="${item.problemNumber} + '번'">1번</a></td>
+                        <td th:text="${item.points} + '점'">5점</td>
+                        <td class="long-text" th:text="${answer.submittedAnswer == null} ? '-' : (${multipleChoice} ? ${answer.submittedAnswer + '번'} : ${answer.submittedAnswer})">3번</td>
+                        <td class="long-text" th:text="${multipleChoice} ? ${item.problem.answer + '번'} : ${item.problem.answer}">2번</td>
+                        <td>
+                            <span th:if="${answer.correct}" class="status status-correct">정답</span>
+                            <span th:if="${!answer.correct and answer.submittedAnswer != null}" class="status status-wrong">오답</span>
+                            <span th:if="${answer.submittedAnswer == null}" class="status status-wrong">미응답</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 문항별 풀이: 문제, 내 답, 정답, 해설 -->
+        <section class="detail-section exam-item" th:each="item : ${mockTest.problems}"
+                 th:id="|item-${item.problemNumber}|"
+                 th:with="problem=${item.problem}, answer=${answers[item.id]}, multipleChoice=${item.problem.type.name() == 'MULTIPLE_CHOICE'}">
+            <h2 class="item-header">
+                <span th:text="${item.problemNumber} + '번'">1번</span>
+                <span class="points" th:text="'(' + ${item.points} + '점)'">(5점)</span>
+                <span th:if="${answer.correct}" class="status status-correct">정답</span>
+                <span th:unless="${answer.correct}" class="status status-wrong"
+                      th:text="${answer.submittedAnswer == null} ? '미응답' : '오답'">오답</span>
+            </h2>
+
+            <div class="problem-content" th:text="${problem.content}">문제 본문</div>
+            <ol class="choice-list" th:if="${multipleChoice}">
+                <li th:each="choice : ${problem.choices}" th:text="${choice}">보기</li>
+            </ol>
+
+            <table class="info-table">
+                <tr>
+                    <th>내 답</th>
+                    <td th:text="${answer.submittedAnswer == null} ? '(풀지 않음)' : (${multipleChoice} ? ${answer.submittedAnswer + '번'} : ${answer.submittedAnswer})">3번</td>
+                </tr>
+                <tr>
+                    <th>정답</th>
+                    <td th:text="${multipleChoice} ? ${problem.answer + '번'} : ${problem.answer}">2번</td>
+                </tr>
+            </table>
+
+            <details class="answer-box">
+                <summary>해설 보기</summary>
+                <div class="problem-content" th:if="${problem.explanation}" th:text="${problem.explanation}">해설</div>
+                <p class="empty" th:unless="${problem.explanation}">등록된 해설이 없습니다.</p>
+            </details>
+        </section>
+
+        <div class="button-row">
+            <a th:href="@{/mock-tests}" class="btn btn-secondary">모의고사 목록</a>
+            <a th:href="@{/mock-tests/{id}(id=${mockTest.id})}" class="btn">다시 응시하기</a>
+        </div>
+    </main>
+</body>
+</html>

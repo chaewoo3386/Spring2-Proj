@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내 정보 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="form-container">
+        <h1>내 정보</h1>
+
+        <!-- UserController.myPage() 에서 넘겨준 loginUser (세션에 저장된 로그인 정보) -->
+        <table class="info-table">
+            <tr>
+                <th>아이디</th>
+                <td th:text="${loginUser.loginId}">loginId</td>
+            </tr>
+            <tr>
+                <th>이름</th>
+                <td th:text="${loginUser.name}">name</td>
+            </tr>
+            <tr>
+                <th>권한</th>
+                <td th:text="${loginUser.role.label}">학생</td>
+            </tr>
+        </table>
+
+        <div class="button-row">
+            <a th:href="@{/}" class="btn btn-secondary">메인으로</a>
+            <!-- 로그아웃은 POST 로 요청한다 (링크 클릭/미리보기만으로 로그아웃되는 것을 방지) -->
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn">로그아웃</button>
+            </form>
+        </div>
+
+        <!-- 학생이 문제 화면에서 보낸 오류 신고 (관리자는 관리자 페이지의 '오류 신고'에서 처리하므로 보이지 않는다) -->
+        <p class="form-footer" sec:authorize="!hasRole('ADMIN')">
+            <a th:href="@{/reports}">내 오류 신고 내역</a>
+        </p>
+
+        <p class="form-footer">
+            <a th:href="@{/mypage/withdraw}" class="danger-link">회원 탈퇴</a>
+        </p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>회원가입 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="form-container">
+        <h1>회원가입</h1>
+
+        <!-- th:object : 이 폼의 값을 SignupRequest 객체와 연결 -->
+        <!-- th:field  : 입력칸의 name/value 를 객체 필드와 연결 (오류로 다시 돌아와도 입력값 유지) -->
+        <!-- th:errors : 해당 필드의 검증 오류 메시지 출력 -->
+        <!-- onsubmit: 가입 버튼을 바로 비활성화해서 두 번 클릭해도 한 번만 제출되게 한다 -->
+        <form th:action="@{/signup}" th:object="${signupRequest}" method="post" novalidate
+              onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+
+            <div class="form-group">
+                <label for="loginId">아이디</label>
+                <input type="text" id="loginId" th:field="*{loginId}" th:errorclass="input-error"
+                       placeholder="영문, 숫자, _ 4~20자" autocomplete="username">
+                <p class="error" th:if="${#fields.hasErrors('loginId')}" th:errors="*{loginId}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">비밀번호</label>
+                <input type="password" id="password" th:field="*{password}" th:errorclass="input-error"
+                       placeholder="영문과 숫자 포함 8~20자" autocomplete="new-password">
+                <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="passwordConfirm">비밀번호 확인</label>
+                <input type="password" id="passwordConfirm" th:field="*{passwordConfirm}" th:errorclass="input-error"
+                       autocomplete="new-password">
+                <p class="error" th:if="${#fields.hasErrors('passwordConfirm')}" th:errors="*{passwordConfirm}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="name">이름</label>
+                <input type="text" id="name" th:field="*{name}" th:errorclass="input-error" autocomplete="name">
+                <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">이메일</label>
+                <input type="email" id="email" th:field="*{email}" th:errorclass="input-error"
+                       placeholder="example@email.com" autocomplete="email">
+                <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+            </div>
+
+            <button type="submit" class="btn">가입하기</button>
+        </form>
+
+        <p class="form-footer"><a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>

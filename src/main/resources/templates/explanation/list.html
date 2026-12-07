@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>해설 모음 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <div class="page-header">
+            <h1>해설 모음</h1>
+        </div>
+
+        <p class="notice">
+            문제 풀기에서 푼 문제의 정답과 해설이 여기에 모입니다.
+            아직 풀지 않은 문제의 해설은 문제를 푼 뒤에 볼 수 있습니다.
+            (모의고사 문항의 해설은 모의고사 결과 화면에서 볼 수 있습니다.)
+        </p>
+
+        <!-- 과목 선택 (selectedSubject 가 null 이면 "전체") -->
+        <nav class="subject-tabs">
+            <a th:href="@{/explanations}" th:classappend="${selectedSubject == null} ? 'active'">전체</a>
+            <a th:each="s : ${subjects}"
+               th:href="@{/explanations(subject=${s})}"
+               th:text="${s.label}"
+               th:classappend="${s == selectedSubject} ? 'active'">미적분</a>
+        </nav>
+
+        <p class="list-summary">푼 문제 <strong th:text="${problemPage.totalElements}">0</strong>개</p>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>과목</th>
+                    <th>난이도</th>
+                    <th>최근 결과</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${problemPage.empty}">
+                    <td colspan="5" class="empty">
+                        아직 푼 문제가 없습니다. <a th:href="@{/problems}">문제 풀기</a>에서 문제를 풀면 해설이 여기에 모입니다.
+                    </td>
+                </tr>
+                <tr th:each="problem : ${problemPage.content}">
+                    <td th:text="${problem.id}">1</td>
+                    <td class="title">
+                        <a th:href="@{/explanations/{id}(id=${problem.id})}" th:text="${problem.title}">문제 제목</a>
+                    </td>
+                    <td th:text="${problem.subject.label}">미적분</td>
+                    <td th:text="${problem.difficulty.label}">중</td>
+                    <!-- results : 문제 번호 → 가장 최근 풀이의 정답 여부 -->
+                    <td th:with="result=${results.get(problem.id)}">
+                        <span th:if="${result == true}" class="status status-correct">정답</span>
+                        <span th:if="${result == false}" class="status status-wrong">오답</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 페이지 번호 (선택한 과목을 유지한 채로 이동)
+             10개씩 묶어서 보여준다. 계산 방법은 problem/list.html 과 같다 -->
+        <nav class="pagination" th:if="${problemPage.totalPages > 1}"
+             th:with="current=${problemPage.number < problemPage.totalPages ? problemPage.number : problemPage.totalPages - 1},
+                      blockStart=${current / 10 * 10},
+                      blockEnd=${blockStart + 9 < problemPage.totalPages - 1 ? blockStart + 9 : problemPage.totalPages - 1}">
+            <a th:if="${blockStart > 0}"
+               th:href="@{/explanations(subject=${selectedSubject}, page=${blockStart - 1})}">이전</a>
+            <a th:each="i : ${#numbers.sequence(blockStart, blockEnd)}"
+               th:href="@{/explanations(subject=${selectedSubject}, page=${i})}"
+               th:text="${i + 1}"
+               th:classappend="${i == problemPage.number} ? 'active'">1</a>
+            <a th:if="${blockEnd < problemPage.totalPages - 1}"
+               th:href="@{/explanations(subject=${selectedSubject}, page=${blockEnd + 1})}">다음</a>
+        </nav>
+
+        <p class="form-footer"><a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>

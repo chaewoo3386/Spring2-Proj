@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${problem.title} + ' - Transfer Math'">문제 상세</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <!-- 수식 표시 (fragments/mathjax.html) -->
+    <th:block th:replace="~{fragments/mathjax :: mathjax}"></th:block>
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('problems')}"></th:block>
+
+    <main class="page-container">
+        <div class="page-header">
+            <h1 th:text="${problem.title}">문제 제목</h1>
+        </div>
+
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <p class="tags">
+            <span class="tag" th:text="${problem.subject.label}">미적분</span>
+            <span class="tag" th:text="'난이도 ' + ${problem.difficulty.label}">난이도 중</span>
+            <span class="tag" th:text="${problem.type.label}">객관식</span>
+            <span class="tag" th:if="${problem.source}" th:text="${problem.source}">출처</span>
+        </p>
+
+        <section class="detail-section">
+            <h2>문제</h2>
+            <!-- th:text 는 HTML 태그를 그대로 문자로 출력하므로 안전하다 (줄바꿈은 CSS pre-wrap 으로 유지) -->
+            <div class="problem-content" th:text="${problem.content}">문제 본문</div>
+
+            <!-- 객관식 보기: getChoices() 가 입력된 보기만 돌려준다 -->
+            <ol class="choice-list" th:if="${!problem.choices.empty}">
+                <li th:each="choice : ${problem.choices}" th:text="${choice}">보기</li>
+            </ol>
+        </section>
+
+        <section class="detail-section">
+            <h2>정답</h2>
+            <!-- 객관식은 학생 화면과 같이 "3번" 처럼 번호로 보여준다 -->
+            <p class="answer"
+               th:text="${problem.type.name() == 'MULTIPLE_CHOICE'} ? ${problem.answer + '번'} : ${problem.answer}">정답</p>
+        </section>
+
+        <section class="detail-section">
+            <h2>해설</h2>
+            <div class="problem-content" th:if="${problem.explanation}" th:text="${problem.explanation}">해설</div>
+            <p class="empty" th:unless="${problem.explanation}">등록된 해설이 없습니다.</p>
+        </section>
+
+        <p class="meta">
+            등록 <span class="date" th:text="${#temporals.format(problem.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</span>
+            · 수정 <span class="date" th:text="${#temporals.format(problem.updatedAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</span>
+        </p>
+
+        <div class="button-row">
+            <a th:href="@{/admin/problems}" class="btn btn-secondary">목록</a>
+            <a th:href="@{/admin/problems/{id}/edit(id=${problem.id})}" class="btn">수정</a>
+            <form th:action="@{/admin/problems/{id}/delete(id=${problem.id})}" method="post" class="inline-form"
+                  onsubmit="return confirm('이 문제를 삭제하시겠습니까?');">
+                <button type="submit" class="btn btn-danger">삭제</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

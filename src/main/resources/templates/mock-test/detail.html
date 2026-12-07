@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${mockTest.title} + ' - Transfer Math'">모의고사 안내</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <h1 th:text="${mockTest.title}">모의고사 제목</h1>
+
+        <!-- 시간 초과 등 redirect 로 한 번만 전달되는 메시지 -->
+        <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <p class="tags">
+            <span class="tag" th:text="${mockTest.problems.size()} + '문항'">20문항</span>
+            <span class="tag" th:text="'총점 ' + ${mockTest.totalPoints} + '점'">총점 100점</span>
+            <span class="tag" th:text="'제한 시간 ' + ${mockTest.timeLimitMinutes} + '분'">제한 시간 60분</span>
+        </p>
+
+        <p class="problem-content" th:if="${mockTest.description}" th:text="${mockTest.description}">설명</p>
+
+        <section class="detail-section">
+            <h2>응시 안내</h2>
+            <ul class="rules">
+                <li>시작하면 타이머가 시작되고, 중간에 화면을 닫아도 시간은 계속 흐릅니다.</li>
+                <li>제한 시간이 끝나면 그때까지 입력한 답이 자동으로 제출됩니다.</li>
+                <li>입력한 답은 자동으로 저장됩니다. 제출 전에 화면을 닫거나 새로고침해도 이어서 풀면 입력한 답이 그대로 남아 있습니다.</li>
+                <li>제출한 뒤에는 답을 고칠 수 없습니다. 풀지 않은 문항은 0점입니다.</li>
+                <li>틀린 문제와 풀지 않은 문제는 오답노트에 추가됩니다.</li>
+            </ul>
+
+            <!-- 시험 규칙: 이탈 기록·자동 제출(SFR-048), 복사·인쇄·화면 캡처 제한(SFR-049).
+                 휴대폰 촬영 등 웹 페이지가 막을 수 없는 것은 금지 사항으로 안내 -->
+            <h3 class="rules-title">시험 규칙</h3>
+            <ul class="rules">
+                <li>시험 중에 다른 탭·창·프로그램으로 이동하면 <strong>이탈 횟수가 기록</strong>되고, 관리자가 확인합니다.</li>
+                <li>이탈이 <strong th:text="|${T(com.transfermath.entity.MockTestAttempt).MAX_LEAVE_COUNT}회|">3회</strong>가 되면
+                    그때까지 입력한 답으로 <strong>시험이 자동 제출</strong>됩니다.</li>
+                <li>시험 화면의 문제는 복사하거나 인쇄할 수 없습니다.</li>
+                <li>화면 캡처와 휴대폰 촬영은 금지합니다. 화면 캡처를 시도하면 문제가 가려지고 이탈로 기록됩니다.</li>
+            </ul>
+
+            <div class="button-row">
+                <a th:href="@{/mock-tests}" class="btn btn-secondary">목록</a>
+                <!-- 진행 중인 응시가 있으면 새로 시작하지 않고 이어서 푼다 (서버도 같은 응시로 보낸다) -->
+                <form th:action="@{/mock-tests/{id}/start(id=${mockTest.id})}" method="post" class="inline-form"
+                      th:if="${inProgress}">
+                    <button type="submit" class="btn"
+                            th:text="'이어서 풀기 (남은 시간 약 ' + ${(inProgress.remainingSeconds + 59) / 60} + '분)'">이어서 풀기</button>
+                </form>
+                <form th:action="@{/mock-tests/{id}/start(id=${mockTest.id})}" method="post" class="inline-form"
+                      th:unless="${inProgress}"
+                      onsubmit="return confirm('시작하면 타이머가 시작됩니다. 시험을 시작할까요?');">
+                    <button type="submit" class="btn">시험 시작</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 내 응시 기록 (최근 순이므로 회차 = 전체 개수 - 순서) -->
+        <section class="detail-section">
+            <h2>내 응시 기록</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>회차</th>
+                        <th>시작 시각</th>
+                        <th>상태</th>
+                        <th>점수</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${attempts.empty}">
+                        <td colspan="5" class="empty">아직 응시한 기록이 없습니다.</td>
+                    </tr>
+                    <tr th:each="attempt, stat : ${attempts}">
+                        <td th:text="${attempts.size() - stat.index} + '회'">1회</td>
+                        <td class="date" th:text="${#temporals.format(attempt.startedAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+                        <td>
+                            <span th:if="${attempt.submitted}" class="status status-correct">제출 완료</span>
+                            <span th:if="${attempt.inProgress}" class="status">진행 중</span>
+                            <span th:if="${attempt.expired}" class="status status-wrong">시간 초과 (미제출)</span>
+                        </td>
+                        <td th:text="${attempt.submitted} ? (${attempt.score} + ' / ' + ${mockTest.totalPoints} + '점') : '-'">80 / 100점</td>
+                        <td>
+                            <a th:if="${attempt.submitted}" th:href="@{/mock-tests/attempts/{id}(id=${attempt.id})}">결과 보기</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

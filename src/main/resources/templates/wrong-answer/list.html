@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>오답노트 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <div class="page-header">
+            <h1>오답노트</h1>
+        </div>
+
+        <!-- 과목 선택 (문제 풀기와 같은 모양). 틀린 문제는 그 문제의 과목으로 자동으로 나뉜다
+             괄호 안 숫자는 그 과목을 누르면 보이는 문제 수 (view : WrongAnswerListView, filter : WrongAnswerFilter) -->
+        <nav class="subject-tabs">
+            <a th:href="@{${filter.withSubject(null)}}" th:classappend="${selectedSubject == null} ? 'active'"
+               th:text="'전체 (' + ${view.subjectTotal} + ')'">전체 (0)</a>
+            <a th:each="s : ${subjects}"
+               th:href="@{${filter.withSubject(s)}}"
+               th:classappend="${s == selectedSubject} ? 'active'"
+               th:text="${s.label} + ' (' + ${view.subjectCounts.get(s)} + ')'">미적분 (0)</a>
+        </nav>
+
+        <!-- 복습할 문제(기본) / 모든 문제. 고른 과목은 그대로 둔다 -->
+        <div class="filter-tabs">
+            <a th:href="@{${filter.withAll(false)}}" th:classappend="${!all} ? 'active'"
+               th:text="'복습할 문제 (' + ${notReviewedCount} + ')'">복습할 문제 (0)</a>
+            <a th:href="@{${filter.withAll(true)}}" th:classappend="${all} ? 'active'"
+               th:text="'모든 문제 (' + ${totalCount} + ')'">모든 문제 (0)</a>
+        </div>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>문제</th>
+                    <th>과목</th>
+                    <th class="hide-on-mobile">틀린 횟수</th>
+                    <th>상태</th>
+                    <th class="hide-on-mobile">메모</th>
+                    <th class="hide-on-mobile">처음 틀린 날</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 비었을 때: 과목을 골랐으면 "미적분 과목에 복습할 문제가 없습니다." 처럼 과목 이름을 붙인다 -->
+                <tr th:if="${wrongAnswers.empty}"
+                    th:with="where=${selectedSubject == null ? '' : selectedSubject.label + ' 과목에 '}">
+                    <td colspan="6" class="empty"
+                        th:text="${all} ? (${selectedSubject == null} ? '오답노트가 비어 있습니다.' : ${where} + '틀린 문제가 없습니다.')
+                                        : ${where} + '복습할 문제가 없습니다.'">복습할 문제가 없습니다.</td>
+                </tr>
+                <!-- wrongAnswer.problem : Repository 의 @EntityGraph 로 함께 조회되어 추가 SELECT 가 없다 -->
+                <tr th:each="wrongAnswer : ${wrongAnswers}">
+                    <td class="title">
+                        <a th:href="@{/wrong-answers/{id}(id=${wrongAnswer.id})}"
+                           th:text="${wrongAnswer.problem.title}">문제 제목</a>
+                    </td>
+                    <td th:text="${wrongAnswer.problem.subject.label}">미적분</td>
+                    <td class="hide-on-mobile" th:text="${wrongAnswer.wrongCount} + '회'">1회</td>
+                    <td>
+                        <span th:if="${wrongAnswer.reviewed}" class="status status-correct">복습 완료</span>
+                        <span th:unless="${wrongAnswer.reviewed}" class="status status-wrong">복습 전</span>
+                    </td>
+                    <!-- 메모는 앞부분 20자만 -->
+                    <td class="memo-preview long-text hide-on-mobile"
+                        th:text="${wrongAnswer.memo} ? ${#strings.abbreviate(wrongAnswer.memo, 20)} : '-'">-</td>
+                    <td class="date hide-on-mobile" th:text="${#temporals.format(wrongAnswer.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="form-footer"><a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>

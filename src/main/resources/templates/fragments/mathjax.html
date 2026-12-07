@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--
+    MathJax: 화면의 $...$ 부분을 수식으로 그려준다 (인터넷 연결 필요)
+    사용법: <head> 안에 <th:block th:replace="~{fragments/mathjax :: mathjax}"></th:block>
+-->
+<th:block th:fragment="mathjax">
+    <!-- th:inline="none" : Thymeleaf 는 [[ ... ]] 를 자기 문법으로 해석하므로, 이 스크립트는 처리하지 않도록 한다 -->
+    <!-- 수식의 오른쪽 버튼 메뉴(수식 복사 등)는 기본으로 켜고, <html data-math-menu="off"> 인 화면(시험 화면)에서만 끈다 -->
+    <!-- 수식 안의 링크·스타일 명령(\href, \style, \class, \cssId)은 막는다 (MathJax 의 ui/safe 확장).
+         학생이 쓴 오류 신고 내용과 이름도 관리자 신고 상세 화면에서 수식으로 그려지므로,
+         $\href{javascript:...}{...}$ 같은 링크나 화면 전체를 덮는 스타일로 다른 사람의 화면에서 스크립트를 실행하지 못하게 한다 -->
+    <script th:inline="none">
+        window.MathJax = {
+            loader: { load: ['ui/safe'] },
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            options: {
+                enableMenu: document.documentElement.dataset.mathMenu !== 'off',
+                // URLs: 'none' → 수식 안의 링크는 모두 지운다
+                // classes·cssIDs·styles: 'safe' → MathJax 가 쓰는 이름과 글자색·크기 같은 안전한 스타일만 남긴다 (위치·크기 지정 등은 지움)
+                safeOptions: { allow: { URLs: 'none', classes: 'safe', cssIDs: 'safe', styles: 'safe' } }
+            }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</th:block>
+</html>

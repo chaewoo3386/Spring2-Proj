@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'풀이 결과 - ' + ${problem.title} + ' - Transfer Math'">풀이 결과</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- 수식 표시 (fragments/mathjax.html) -->
+    <th:block th:replace="~{fragments/mathjax :: mathjax}"></th:block>
+</head>
+<body>
+    <main class="page-container" th:with="multipleChoice=${problem.type.name() == 'MULTIPLE_CHOICE'}">
+        <h1 th:text="${problem.title}">문제 제목</h1>
+
+        <!-- 채점 결과 -->
+        <div class="result-banner result-correct" th:if="${history.correct}">정답입니다!</div>
+        <div class="result-banner result-wrong" th:unless="${history.correct}">오답입니다.</div>
+
+        <!-- 이 문제가 오답노트에 있으면 안내 (틀리면 자동으로 추가되고, 다시 맞히면 복습 완료가 된다) -->
+        <p class="notice" th:if="${wrongAnswer}">
+            이 문제는 오답노트에 있습니다
+            (틀린 횟수 <span th:text="${wrongAnswer.wrongCount}">1</span>회,
+            <span th:text="${wrongAnswer.reviewed} ? '복습 완료' : '복습 전'">복습 전</span>).
+            <a th:href="@{/wrong-answers/{id}(id=${wrongAnswer.id})}">오답노트에서 보기</a>
+        </p>
+
+        <section class="detail-section">
+            <h2>문제</h2>
+            <div class="problem-content" th:text="${problem.content}">문제 본문</div>
+            <ol class="choice-list" th:if="${multipleChoice}">
+                <li th:each="choice : ${problem.choices}" th:text="${choice}">보기</li>
+            </ol>
+        </section>
+
+        <!-- 정답과 해설은 이 화면에 보여주지 않는다. "해설 보기" 버튼을 누르면 해설 화면(/explanations/{id})에서 본다 -->
+        <section class="detail-section">
+            <h2>답 확인</h2>
+            <!-- 객관식은 "3번" 처럼 번호로 보여준다 -->
+            <table class="info-table">
+                <tr>
+                    <th>내 답</th>
+                    <td th:text="${multipleChoice} ? ${history.submittedAnswer + '번'} : ${history.submittedAnswer}">3번</td>
+                </tr>
+            </table>
+            <p class="hint" th:unless="${history.correct}">
+                정답과 해설은 <strong>해설 보기</strong>에서 확인할 수 있습니다. 해설을 보기 전에 다시 풀어 봐도 좋습니다.
+            </p>
+        </section>
+
+        <!-- 이 문제를 지금까지 푼 기록 (attempts 는 최근 순이므로 회차 = 전체 개수 - 순서) -->
+        <section class="detail-section">
+            <h2>이 문제 풀이 기록</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>회차</th>
+                        <th>제출한 답</th>
+                        <th>결과</th>
+                        <th>푼 시각</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="attempt, stat : ${attempts}"
+                        th:classappend="${attempt.id == history.id} ? 'current-row'">
+                        <td th:text="${attempts.size() - stat.index} + '회'">1회</td>
+                        <td class="long-text" th:text="${multipleChoice} ? ${attempt.submittedAnswer + '번'} : ${attempt.submittedAnswer}">3번</td>
+                        <td>
+                            <span th:if="${attempt.correct}" class="status status-correct">정답</span>
+                            <span th:unless="${attempt.correct}" class="status status-wrong">오답</span>
+                        </td>
+                        <td class="date" th:text="${#temporals.format(attempt.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="button-row">
+            <a th:href="@{/problems}" class="btn btn-secondary">목록</a>
+            <a th:href="@{/problems/{id}(id=${problem.id})}" class="btn btn-secondary">다시 풀기</a>
+            <a th:href="@{/explanations/{id}(id=${problem.id})}" class="btn">해설 보기</a>
+        </div>
+
+        <p class="report-link">문제에 오류가 있나요? <a th:href="@{/problems/{id}/report(id=${problem.id})}">오류 신고</a></p>
+    </main>
+</body>
+</html>

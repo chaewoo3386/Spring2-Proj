@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>페이지를 찾을 수 없음 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- 404 오류가 나면 Spring Boot 가 이 화면(templates/error/404.html)을 자동으로 보여준다 -->
+    <main class="container">
+        <h1>페이지를 찾을 수 없습니다</h1>
+        <p>주소가 올바르지 않거나, 삭제된 항목입니다.</p>
+        <nav class="menu">
+            <a th:href="@{/}" class="btn">메인으로</a>
+        </nav>
+    </main>
+</body>
+</html>

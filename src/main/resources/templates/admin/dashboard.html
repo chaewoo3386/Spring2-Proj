@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>관리자 대시보드 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('dashboard')}"></th:block>
+
+    <main class="page-container">
+        <h1>대시보드</h1>
+
+        <!-- summary : DashboardSummary (AdminDashboardService 에서 계산) -->
+        <div class="stats">
+            <a class="stat stat-link" th:href="@{/admin/users}">
+                <span class="stat-value" th:text="${summary.studentCount} + '명'">0명</span>
+                <span class="stat-label" th:text="'학생 (관리자 ' + ${summary.adminCount} + '명)'">학생 (관리자 0명)</span>
+            </a>
+            <a class="stat stat-link" th:href="@{/admin/problems}">
+                <span class="stat-value" th:text="${summary.problemCount} + '개'">0개</span>
+                <span class="stat-label">문제</span>
+            </a>
+            <a class="stat stat-link" th:href="@{/admin/mock-tests}">
+                <span class="stat-value" th:text="${summary.mockTestCount} + '개'">0개</span>
+                <span class="stat-label">모의고사</span>
+            </a>
+            <!-- 학생이 신고한 문제 오류 중 아직 처리하지 않은 것 -->
+            <a class="stat stat-link" th:href="@{/admin/reports}">
+                <span class="stat-value" th:text="${summary.pendingReportCount} + '건'">0건</span>
+                <span class="stat-label">처리할 오류 신고</span>
+            </a>
+        </div>
+
+        <!-- 아래 "최근 가입한 회원" 과 같은 구역 모양 (위 구분선 + 회색 소제목) -->
+        <section class="detail-section">
+            <h2>오늘</h2>
+            <div class="stats">
+                <a class="stat stat-link" th:href="@{/admin/attendance}">
+                    <span class="stat-value" th:text="${summary.todayAttendanceCount} + '명'">0명</span>
+                    <span class="stat-label" th:text="'출석 (출석률 ' + ${summary.todayAttendanceRate} + '%)'">출석 (출석률 0%)</span>
+                </a>
+                <div class="stat">
+                    <span class="stat-value" th:text="${summary.todaySolveCount} + '회'">0회</span>
+                    <span class="stat-label" th:text="'문제 풀이 (정답률 ' + ${summary.todayAccuracy} + '%)'">문제 풀이 (정답률 0%)</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" th:text="${summary.todayMockTestSubmitCount} + '회'">0회</span>
+                    <span class="stat-label">모의고사 제출</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>최근 가입한 회원</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>아이디</th>
+                        <th>이름</th>
+                        <th>권한</th>
+                        <th>가입일</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${recentUsers.empty}">
+                        <td colspan="4" class="empty">가입한 회원이 없습니다.</td>
+                    </tr>
+                    <tr th:each="user : ${recentUsers}">
+                        <td class="title">
+                            <a th:href="@{/admin/users/{id}(id=${user.id})}" th:text="${user.loginId}">student01</a>
+                        </td>
+                        <td class="long-text" th:text="${user.name}">홍길동</td>
+                        <td th:text="${user.role.label}">학생</td>
+                        <td class="date" th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

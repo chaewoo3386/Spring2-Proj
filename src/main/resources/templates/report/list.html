@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>내 신고 내역 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <h1>내 신고 내역</h1>
+
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+        <p class="hint">문제 풀기, 풀이 결과, 해설, 오답노트 화면 아래의 <strong>오류 신고</strong>로 신고할 수 있습니다.</p>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>문제</th>
+                    <th>종류</th>
+                    <th>상태</th>
+                    <th>신고일</th>
+                </tr>
+            </thead>
+            <!-- 신고 1건 = 위 줄(문제, 종류, 상태, 날짜) + 아래 줄(내용, 관리자 답변) -->
+            <tbody th:if="${reports.empty}">
+                <tr>
+                    <td colspan="4" class="empty">신고한 내역이 없습니다.</td>
+                </tr>
+            </tbody>
+            <tbody th:each="report : ${reports}" class="report-item">
+                <tr>
+                    <td class="title">
+                        <a th:href="@{/problems/{id}(id=${report.problem.id})}" th:text="${report.problem.title}">문제 제목</a>
+                    </td>
+                    <td th:text="${report.type.label}">정답이 틀림</td>
+                    <td>
+                        <span class="status" th:classappend="${report.status.name() == 'RESOLVED'} ? 'status-correct' : (${report.status.name() == 'REJECTED'} ? 'status-wrong' : '')"
+                              th:text="${report.status.label}">접수</span>
+                    </td>
+                    <td class="date" th:text="${#temporals.format(report.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                </tr>
+                <tr class="report-detail">
+                    <td colspan="4">
+                        <p class="report-content" th:text="${report.content}">신고 내용</p>
+                        <p class="report-reply" th:if="${report.adminReply}">
+                            <strong>관리자 답변</strong>
+                            <span th:text="${report.adminReply}">답변</span>
+                        </p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="form-footer"><a th:href="@{/mypage}">내 정보</a> · <a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>주간 리포트 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <div class="page-header">
+            <h1>주간 리포트</h1>
+        </div>
+
+        <p class="hint report-intro">월요일부터 일요일까지 한 주 동안의 문제 풀이·출석·모의고사 기록을 지난주와 비교합니다.</p>
+
+        <!-- report : WeeklyReport (WeeklyReportService). 관리자 회원 상세 화면과 같은 조각을 쓴다 -->
+        <div th:replace="~{fragments/weekly-report :: weeklyReport(${report}, '/weekly-report')}"></div>
+
+        <p class="form-footer"><a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>

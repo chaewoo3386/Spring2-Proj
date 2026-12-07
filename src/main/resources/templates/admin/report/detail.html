@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'오류 신고 ' + ${report.id} + '번 - Transfer Math'">오류 신고</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <!-- 수식 표시 (fragments/mathjax.html) -->
+    <th:block th:replace="~{fragments/mathjax :: mathjax}"></th:block>
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('reports')}"></th:block>
+
+    <main class="page-container" th:with="multipleChoice=${problem.type.name() == 'MULTIPLE_CHOICE'}">
+        <h1 th:text="'오류 신고 ' + ${report.id} + '번'">오류 신고 1번</h1>
+
+        <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <table class="info-table">
+            <tr>
+                <th>상태</th>
+                <td th:text="${report.status.label}">접수</td>
+            </tr>
+            <tr>
+                <th>종류</th>
+                <td th:text="${report.type.label}">정답이 틀림</td>
+            </tr>
+            <tr>
+                <th>신고한 회원</th>
+                <td>
+                    <a th:href="@{/admin/users/{id}(id=${report.user.id})}"
+                       th:text="${report.user.loginId} + ' (' + ${report.user.name} + ')'">student01 (홍길동)</a>
+                </td>
+            </tr>
+            <tr>
+                <th>신고일</th>
+                <td class="date" th:text="${#temporals.format(report.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+            </tr>
+            <tr th:if="${report.processedAt}">
+                <th>처리일</th>
+                <td class="date" th:text="${#temporals.format(report.processedAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+            </tr>
+        </table>
+
+        <section class="detail-section">
+            <h2>신고 내용</h2>
+            <!-- th:text 는 HTML 태그를 그대로 문자로 출력하므로 학생이 쓴 내용에 태그가 있어도 안전하다 -->
+            <p class="report-content" th:text="${report.content}">신고 내용</p>
+        </section>
+
+        <!-- 신고한 문제 (관리자 문제 상세와 같은 내용). 고칠 곳이 있으면 '문제 수정'으로 바로 이동 -->
+        <section class="detail-section">
+            <h2 th:text="'문제: ' + ${problem.title}">문제</h2>
+            <p class="tags">
+                <span class="tag" th:text="${problem.subject.label}">미적분</span>
+                <span class="tag" th:text="'난이도 ' + ${problem.difficulty.label}">난이도 중</span>
+                <span class="tag" th:text="${problem.type.label}">객관식</span>
+            </p>
+            <div class="problem-content" th:text="${problem.content}">문제 본문</div>
+            <ol class="choice-list" th:if="${!problem.choices.empty}">
+                <li th:each="choice : ${problem.choices}" th:text="${choice}">보기</li>
+            </ol>
+            <p class="answer" th:text="'정답: ' + (${multipleChoice} ? ${problem.answer + '번'} : ${problem.answer})">정답: 2번</p>
+            <div class="problem-content" th:if="${problem.explanation}" th:text="${problem.explanation}">해설</div>
+            <p class="empty" th:unless="${problem.explanation}">등록된 해설이 없습니다.</p>
+            <div class="button-row">
+                <a th:href="@{/admin/problems/{id}/edit(id=${problem.id})}" class="btn btn-secondary">문제 수정</a>
+            </div>
+        </section>
+
+        <section class="detail-section">
+            <h2>처리</h2>
+            <form th:action="@{/admin/reports/{id}/process(id=${report.id})}" th:object="${processForm}" method="post" novalidate>
+                <fieldset class="choices">
+                    <legend>처리 결과</legend>
+                    <div class="radio-options">
+                        <label th:each="s : ${resultStatuses}">
+                            <input type="radio" th:field="*{status}" th:value="${s}">
+                            <span th:text="${s.label}">처리 완료</span>
+                        </label>
+                    </div>
+                    <p class="error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></p>
+                </fieldset>
+                <div class="form-group">
+                    <label for="reply">학생에게 보여줄 답변 (반려할 때는 꼭 적어 주세요)</label>
+                    <textarea id="reply" th:field="*{reply}" th:errorclass="input-error" rows="3" maxlength="500"
+                              placeholder="예: 보기 3번을 고쳤습니다. 알려 주셔서 감사합니다."></textarea>
+                    <p class="error" th:if="${#fields.hasErrors('reply')}" th:errors="*{reply}"></p>
+                </div>
+                <div class="button-row">
+                    <a th:href="@{/admin/reports}" class="btn btn-secondary">목록</a>
+                    <button type="submit" class="btn">저장</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 같은 문제에 들어온 다른 신고 (여러 학생이 같은 오류를 신고했는지 확인) -->
+        <section class="detail-section" th:unless="${otherReports.empty}">
+            <h2 th:text="'같은 문제의 다른 신고 (' + ${otherReports.size()} + '건)'">같은 문제의 다른 신고</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>번호</th>
+                        <th>종류</th>
+                        <th>상태</th>
+                        <th>신고일</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="other : ${otherReports}">
+                        <td class="title"><a th:href="@{/admin/reports/{id}(id=${other.id})}" th:text="${other.id}">2</a></td>
+                        <td th:text="${other.type.label}">해설 오류</td>
+                        <td th:text="${other.status.label}">접수</td>
+                        <td class="date" th:text="${#temporals.format(other.createdAt, 'yyyy-MM-dd')}">2026-01-01</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

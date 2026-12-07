@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${problemId} ? '문제 수정 - Transfer Math' : '문제 등록 - Transfer Math'">문제 등록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('problems')}"></th:block>
+
+    <main class="page-container">
+        <!-- 등록과 수정이 같은 화면을 사용한다. problemId 가 있으면 수정 모드 -->
+        <h1 th:text="${problemId} ? '문제 수정' : '문제 등록'">문제 등록</h1>
+
+        <!-- onsubmit: 등록·수정 버튼을 바로 비활성화해서 두 번 클릭해도 한 번만 제출되게 한다 (같은 문제가 두 번 등록되지 않게) -->
+        <form th:action="${problemId} ? @{/admin/problems/{id}/edit(id=${problemId})} : @{/admin/problems}"
+              th:object="${problemForm}" method="post" novalidate
+              onsubmit="this.querySelector('button[type=submit]').disabled = true;">
+
+            <div class="form-group">
+                <label for="title">제목</label>
+                <input type="text" id="title" th:field="*{title}" th:errorclass="input-error"
+                       placeholder="목록에 표시될 짧은 제목 (예: 정적분 계산)">
+                <p class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="subject">과목</label>
+                    <select id="subject" th:field="*{subject}" th:errorclass="input-error">
+                        <option value="">선택</option>
+                        <option th:each="s : ${subjects}" th:value="${s}" th:text="${s.label}">미적분</option>
+                    </select>
+                    <p class="error" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">난이도</label>
+                    <select id="difficulty" th:field="*{difficulty}" th:errorclass="input-error">
+                        <option value="">선택</option>
+                        <option th:each="d : ${difficulties}" th:value="${d}" th:text="${d.label}">중</option>
+                    </select>
+                    <p class="error" th:if="${#fields.hasErrors('difficulty')}" th:errors="*{difficulty}"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">문제 유형</label>
+                    <select id="type" th:field="*{type}" th:errorclass="input-error">
+                        <option value="">선택</option>
+                        <option th:each="t : ${problemTypes}" th:value="${t}" th:text="${t.label}">객관식</option>
+                    </select>
+                    <p class="error" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="content">문제 본문</label>
+                <textarea id="content" th:field="*{content}" th:errorclass="input-error" rows="8"
+                          placeholder="수식은 LaTeX 로 입력합니다. 예) 다음 정적분의 값을 구하시오. $\int_0^1 x^2\,dx$"></textarea>
+                <p class="hint">수식은 <code>$ ... $</code> 안에 LaTeX 문법으로 입력합니다. 저장 후 상세 화면에서 수식 모양을 확인할 수 있습니다.</p>
+                <p class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+            </div>
+
+            <fieldset class="choices">
+                <legend>객관식 보기</legend>
+                <p class="hint">객관식은 1~4번이 필수이고 5번은 선택입니다. 주관식이면 보기는 저장되지 않습니다.</p>
+
+                <div class="form-group choice">
+                    <label for="choice1">1번</label>
+                    <input type="text" id="choice1" th:field="*{choice1}" th:errorclass="input-error">
+                    <p class="error" th:if="${#fields.hasErrors('choice1')}" th:errors="*{choice1}"></p>
+                </div>
+                <div class="form-group choice">
+                    <label for="choice2">2번</label>
+                    <input type="text" id="choice2" th:field="*{choice2}" th:errorclass="input-error">
+                    <p class="error" th:if="${#fields.hasErrors('choice2')}" th:errors="*{choice2}"></p>
+                </div>
+                <div class="form-group choice">
+                    <label for="choice3">3번</label>
+                    <input type="text" id="choice3" th:field="*{choice3}" th:errorclass="input-error">
+                    <p class="error" th:if="${#fields.hasErrors('choice3')}" th:errors="*{choice3}"></p>
+                </div>
+                <div class="form-group choice">
+                    <label for="choice4">4번</label>
+                    <input type="text" id="choice4" th:field="*{choice4}" th:errorclass="input-error">
+                    <p class="error" th:if="${#fields.hasErrors('choice4')}" th:errors="*{choice4}"></p>
+                </div>
+                <div class="form-group choice">
+                    <label for="choice5">5번</label>
+                    <input type="text" id="choice5" th:field="*{choice5}" th:errorclass="input-error"
+                           placeholder="5지선다일 때만 입력">
+                    <p class="error" th:if="${#fields.hasErrors('choice5')}" th:errors="*{choice5}"></p>
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="answer">정답</label>
+                <input type="text" id="answer" th:field="*{answer}" th:errorclass="input-error"
+                       placeholder="객관식: 보기 번호 (예: 3) / 주관식: 답 (예: 1/2)">
+                <p class="hint">
+                    주관식은 값이 같으면 학생이 다른 표기로 써도 정답 처리됩니다.
+                    (<code>1/2</code> = <code>0.5</code> = <code>\frac{1}{2}</code>, <code>\frac{\pi}{2}</code> = <code>π/2</code>)<br>
+                    변수가 있는 식(<code>2x+1</code>)은 표기가 같아야 정답이므로, 이런 문제는 객관식을 권장합니다.
+                </p>
+                <p class="error" th:if="${#fields.hasErrors('answer')}" th:errors="*{answer}"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="explanation">해설 (선택)</label>
+                <textarea id="explanation" th:field="*{explanation}" rows="6"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="source">출처 (선택)</label>
+                <input type="text" id="source" th:field="*{source}" th:errorclass="input-error"
+                       placeholder="예: 2024 ○○대 편입 기출 12번">
+                <p class="error" th:if="${#fields.hasErrors('source')}" th:errors="*{source}"></p>
+            </div>
+
+            <div class="button-row">
+                <a th:href="${problemId} ? @{/admin/problems/{id}(id=${problemId})} : @{/admin/problems}"
+                   class="btn btn-secondary">취소</a>
+                <button type="submit" class="btn" th:text="${problemId} ? '수정하기' : '등록하기'">등록하기</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

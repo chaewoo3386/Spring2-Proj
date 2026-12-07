@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>문제 풀기 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <div class="page-header">
+            <h1>문제 풀기</h1>
+        </div>
+
+        <!-- 과목 선택 (selectedSubject 가 null 이면 "전체") -->
+        <nav class="subject-tabs">
+            <a th:href="@{/problems}" th:classappend="${selectedSubject == null} ? 'active'">전체</a>
+            <a th:each="s : ${subjects}"
+               th:href="@{/problems(subject=${s})}"
+               th:text="${s.label}"
+               th:classappend="${s == selectedSubject} ? 'active'">미적분</a>
+        </nav>
+
+        <!-- 과목을 고르면 "미적분 100문제", 고르지 않으면 "전체 400문제" -->
+        <p class="list-summary">
+            <span th:text="${selectedSubject} ? ${selectedSubject.label} : '전체'">전체</span>
+            <strong th:text="${problemPage.totalElements}">0</strong>문제
+        </p>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>번호</th>
+                    <th>제목</th>
+                    <th>과목</th>
+                    <th>난이도</th>
+                    <th>유형</th>
+                    <th>최근 결과</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${problemPage.empty}">
+                    <td colspan="6" class="empty">문제가 없습니다.</td>
+                </tr>
+                <tr th:each="problem : ${problemPage.content}">
+                    <td th:text="${problem.id}">1</td>
+                    <td class="title">
+                        <a th:href="@{/problems/{id}(id=${problem.id})}" th:text="${problem.title}">문제 제목</a>
+                    </td>
+                    <td th:text="${problem.subject.label}">미적분</td>
+                    <td th:text="${problem.difficulty.label}">중</td>
+                    <td th:text="${problem.type.label}">객관식</td>
+                    <!-- results : 문제 번호 → 가장 최근 풀이의 정답 여부 (푼 적 없으면 null) -->
+                    <td th:with="result=${results.get(problem.id)}">
+                        <span th:if="${result == null}" class="status">-</span>
+                        <span th:if="${result == true}" class="status status-correct">정답</span>
+                        <span th:if="${result == false}" class="status status-wrong">오답</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 페이지 번호 (선택한 과목을 유지한 채로 이동)
+             10개씩 묶어서 보여준다 (1~10, 11~20, ...). 이전/다음은 앞뒤 묶음으로 이동한다.
+             current: 지금 페이지 (범위를 넘는 page 값이 오면 마지막 페이지로 본다)
+             blockStart, blockEnd: 지금 묶음의 첫 페이지와 끝 페이지 (page 값처럼 0부터 센다) -->
+        <nav class="pagination" th:if="${problemPage.totalPages > 1}"
+             th:with="current=${problemPage.number < problemPage.totalPages ? problemPage.number : problemPage.totalPages - 1},
+                      blockStart=${current / 10 * 10},
+                      blockEnd=${blockStart + 9 < problemPage.totalPages - 1 ? blockStart + 9 : problemPage.totalPages - 1}">
+            <a th:if="${blockStart > 0}"
+               th:href="@{/problems(subject=${selectedSubject}, page=${blockStart - 1})}">이전</a>
+            <a th:each="i : ${#numbers.sequence(blockStart, blockEnd)}"
+               th:href="@{/problems(subject=${selectedSubject}, page=${i})}"
+               th:text="${i + 1}"
+               th:classappend="${i == problemPage.number} ? 'active'">1</a>
+            <a th:if="${blockEnd < problemPage.totalPages - 1}"
+               th:href="@{/problems(subject=${selectedSubject}, page=${blockEnd + 1})}">다음</a>
+        </nav>
+
+        <p class="form-footer"><a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>

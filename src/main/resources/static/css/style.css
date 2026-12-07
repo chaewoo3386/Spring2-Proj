@@ -1,0 +1,1180 @@
+/* 공통 스타일 */
+body {
+    margin: 0;
+    font-family: "Malgun Gothic", sans-serif;
+    background-color: #f5f6f8;
+    color: #222;
+}
+
+.container {
+    max-width: 720px;
+    margin: 80px auto;
+    padding: 0 16px;
+    text-align: center;
+}
+
+/* 메인 화면: 관리자 페이지 버튼까지 메뉴 버튼이 한 줄에 들어가도록 조금 넓게 쓴다 */
+.container-wide {
+    max-width: 800px;
+}
+
+.menu {
+    margin-top: 32px;
+}
+
+/* 버튼 */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2f6fed;
+    color: #fff;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #1f57c8;
+}
+
+.btn-secondary {
+    background-color: #6b7280;
+}
+
+.btn-secondary:hover {
+    background-color: #4b5563;
+}
+
+/* 버튼을 다른 버튼과 한 줄에 놓기 위한 폼 (로그아웃 등) */
+.inline-form {
+    display: inline;
+}
+
+/* 메인 화면의 로그아웃 버튼: 메뉴 버튼 아래에 따로 놓는다 */
+.logout-form {
+    margin-top: 12px;
+}
+
+.button-row {
+    margin-top: 24px;
+    text-align: center;
+}
+
+/* 안내 메시지 */
+.notice {
+    padding: 12px 16px;
+    border-radius: 6px;
+    background-color: #e8f0fe;
+    color: #1a4fb5;
+}
+
+/* 내 정보 표 */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-table th,
+.info-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+/* 긴 답이나 이메일이 표 밖으로 넘치지 않게 줄바꿈 */
+.info-table td {
+    overflow-wrap: anywhere;
+}
+
+.info-table th {
+    width: 30%;
+    color: #555;
+}
+
+/* 처리 완료 메시지 */
+.alert-success {
+    padding: 12px 16px;
+    border-radius: 6px;
+    background-color: #e6f4ea;
+    color: #1e6b34;
+}
+
+/* 입력 폼 (회원가입 등) */
+.form-container {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 32px 24px;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h1 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group .input-error {
+    border-color: #d93025;
+}
+
+.error {
+    margin: 6px 0 0;
+    color: #d93025;
+    font-size: 13px;
+}
+
+/* 폼 전체 오류 (로그인 실패 등) */
+.error-box {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background-color: #fce8e6;
+    font-size: 14px;
+}
+
+/* 회원가입/로그인 폼의 제출 버튼만 가로 전체 너비 (내 정보 화면의 버튼 줄에는 적용하지 않음) */
+.form-container > form > .btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.form-footer {
+    text-align: center;
+}
+
+/* 회원 탈퇴 */
+.danger-link {
+    color: #d93025;
+    font-size: 14px;
+}
+
+.notice ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.withdraw-form {
+    margin-top: 20px;
+}
+
+/* ===== 관리자 화면 (문제 관리 등) ===== */
+.page-container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 32px;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 화면 제목: page-header 로 감쌌는지와 상관없이 모든 화면에서 같은 위치, 같은 아래 간격(16px) */
+.page-container h1 {
+    margin: 0 0 16px;
+    overflow-wrap: anywhere; /* 긴 아이디가 들어간 제목도 화면 밖으로 넘치지 않게 */
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.page-header h1 {
+    margin: 0;
+}
+
+.btn-danger {
+    background-color: #d93025;
+}
+
+.btn-danger:hover {
+    background-color: #b3261e;
+}
+
+.alert-error {
+    padding: 12px 16px;
+    border-radius: 6px;
+    background-color: #fce8e6;
+    color: #b3261e;
+}
+
+.empty {
+    color: #888;
+    text-align: center;
+}
+
+/* 목록 표 */
+.list-summary {
+    color: #555;
+}
+
+.list-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.list-table th,
+.list-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+    word-break: keep-all; /* 짧은 값(번호, 과목, 난이도 등)은 화면이 좁아도 글자 중간에서 줄이 바뀌지 않게 */
+}
+
+/* 제목, 이름, 이메일, 학생이 입력한 답처럼 길어질 수 있는 칸만 아무 곳에서나 줄바꿈
+   (긴 값이 좁은 화면에서 표 밖으로 넘치지 않게) */
+.list-table td.title,
+.list-table td.long-text {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* 날짜(2026-10-06 14:56)는 좁은 화면에서도 "2026-" / "10-06" 처럼 나뉘지 않게 한 줄로 */
+.date {
+    white-space: nowrap;
+}
+
+.list-table th {
+    background-color: #f8f9fb;
+    color: #555;
+}
+
+.list-table td.title {
+    text-align: left;
+}
+
+/* 페이지 번호 */
+.pagination {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.pagination a {
+    display: inline-block;
+    min-width: 32px;
+    padding: 6px 8px;
+    margin: 0 2px 4px; /* 좁은 화면에서 두 줄이 되어도 위아래가 붙지 않게 */
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #333;
+    text-decoration: none;
+}
+
+.pagination a.active {
+    border-color: #2f6fed;
+    background-color: #2f6fed;
+    color: #fff;
+}
+
+/* 문제 등록/수정 폼 */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.choices {
+    margin: 0 0 16px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.choices legend {
+    padding: 0 6px;
+    font-weight: bold;
+}
+
+.form-group.choice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.form-group.choice label {
+    width: 40px;
+    margin: 0;
+}
+
+.form-group.choice input {
+    flex: 1;
+    width: auto;
+}
+
+.form-group.choice .error {
+    width: 100%;
+    padding-left: 48px;
+}
+
+/* 라디오 선택지 (오류 신고 종류, 신고 처리 결과): 한 줄에 이어 놓고, 자리가 모자라면 다음 줄로 넘긴다 */
+.radio-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+}
+
+.radio-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.radio-options input[type="radio"] {
+    margin: 0;
+}
+
+.hint {
+    margin: 6px 0 0;
+    color: #777;
+    font-size: 13px;
+}
+
+code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background-color: #f1f3f4;
+}
+
+/* 문제 상세 */
+.tags {
+    margin: 0 0 16px;
+}
+
+.tag {
+    display: inline-block;
+    max-width: 100%; /* 긴 출처(주소 등)도 화면 밖으로 넘치지 않게 */
+    padding: 4px 10px;
+    margin-right: 4px;
+    border-radius: 999px;
+    background-color: #eef2ff;
+    color: #3949ab;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.detail-section {
+    padding: 16px 0;
+    border-top: 1px solid #eee;
+}
+
+.detail-section h2 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #555;
+}
+
+/* 줄바꿈을 입력한 그대로 보여준다.
+   띄어쓰기 없이 긴 글자(긴 수식 원문, 주소 등)는 아무 곳에서나 줄을 바꿔 페이지가 옆으로 밀리지 않게 한다 */
+.problem-content {
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.choice-list li {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+/* 해설 화면에서 정답인 보기 */
+.choice-list li.correct-choice {
+    color: #1e6b34;
+    font-weight: bold;
+}
+
+.choice-list li.correct-choice::after {
+    content: " (정답)";
+    font-size: 13px;
+}
+
+.answer {
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere; /* 주관식 정답이 긴 식이어도 줄바꿈 */
+}
+
+.meta {
+    color: #888;
+    font-size: 13px;
+}
+
+/* ===== 학생 문제풀이 ===== */
+
+/* 과목 선택 탭 */
+.subject-tabs {
+    margin: 8px 0 16px;
+}
+
+.subject-tabs a {
+    display: inline-block;
+    padding: 6px 14px;
+    margin: 0 4px 4px 0;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    color: #333;
+    text-decoration: none;
+}
+
+.subject-tabs a.active {
+    border-color: #2f6fed;
+    background-color: #2f6fed;
+    color: #fff;
+}
+
+/* 풀이 결과 표시 (정답/오답) */
+.status {
+    color: #999;
+}
+
+.status-correct {
+    color: #1e6b34;
+    font-weight: bold;
+}
+
+.status-wrong {
+    color: #d93025;
+    font-weight: bold;
+}
+
+/* 객관식 보기 선택 */
+.choice-options {
+    margin-bottom: 8px;
+}
+
+.choice-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.choice-option:hover {
+    background-color: #f8f9fb;
+}
+
+.choice-number {
+    font-weight: bold;
+}
+
+/* 보기 글자: 긴 보기도 상자 안에서 줄바꿈 (flex 안의 글자는 min-width: 0 이어야 상자 폭에 맞춰 줄어든다) */
+.choice-option span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 채점 결과 */
+.result-banner {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.result-correct {
+    background-color: #e6f4ea;
+    color: #1e6b34;
+}
+
+.result-wrong {
+    background-color: #fce8e6;
+    color: #b3261e;
+}
+
+/* 풀이 기록 표에서 이번 풀이 강조 */
+.current-row {
+    background-color: #fffbe6;
+}
+
+/* 제출 버튼 비활성화 (중복 제출 방지) */
+.btn:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* ===== 오답노트 ===== */
+.memo-preview {
+    color: #555;
+    font-size: 14px;
+}
+
+/* 접었다 펼치는 정답/해설 */
+.answer-box summary {
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: #f1f3f4;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.answer-box[open] summary {
+    margin-bottom: 12px;
+}
+
+/* ===== 출석체크 ===== */
+.attendance-today {
+    margin: 16px 0 24px;
+    text-align: center;
+}
+
+.attendance-done {
+    color: #1e6b34;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 출석 통계 (연속 / 이번 달 / 총) */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    flex: 1 1 140px; /* 좁은 화면에서는 한 줄에 2개씩 */
+    padding: 16px 8px;
+    border-radius: 8px;
+    background-color: #f8f9fb;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    color: #2f6fed;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.stat-label {
+    color: #555;
+    font-size: 14px;
+}
+
+/* 달력 */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.calendar-header a {
+    color: #333;
+    text-decoration: none;
+}
+
+.calendar {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* 7칸 너비를 똑같이 */
+}
+
+.calendar th,
+.calendar td {
+    border: 1px solid #eee;
+    text-align: center;
+}
+
+.calendar th {
+    padding: 8px 0;
+    background-color: #f8f9fb;
+    color: #555;
+}
+
+.calendar td {
+    height: 64px;
+    padding: 6px 0;
+    vertical-align: top;
+}
+
+.calendar .sunday {
+    color: #d93025;
+}
+
+.calendar .saturday {
+    color: #2f6fed;
+}
+
+.calendar td.attended {
+    background-color: #e6f4ea;
+}
+
+.day-number {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    line-height: 26px;
+}
+
+/* 오늘 날짜는 파란 동그라미 */
+.day-number.today {
+    background-color: #2f6fed;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* 출석한 날 표시 */
+.stamp {
+    display: block;
+    margin-top: 4px;
+    color: #1e6b34;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ===== 모의고사 ===== */
+
+/* 관리자 등록 폼: 문항 번호/배점 입력 칸 */
+/* 폼 중간의 소제목 (글자 크기와 색은 .detail-section h2 와 같게) */
+.section-title {
+    margin: 32px 0 8px;
+    font-size: 17px;
+    color: #555;
+}
+
+.list-table th.col-input {
+    width: 90px;
+}
+
+.small-input {
+    width: 70px;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.error-box .error {
+    margin: 0 0 4px;
+}
+
+/* 응시 안내 */
+.rules {
+    margin: 0 0 8px;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+/* 모의고사 안내의 "시험 규칙" 제목 */
+.rules-title {
+    margin: 16px 0 4px;
+    font-size: 16px;
+}
+
+/* 시험 화면: 위에 고정되는 제목과 남은 시간 */
+.exam-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.exam-title {
+    overflow: hidden;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.timer-box {
+    white-space: nowrap; /* "남은 시간"과 숫자가 다른 줄로 나뉘지 않게 */
+}
+
+.timer {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums; /* 숫자 폭을 같게 해서 1초마다 글자가 흔들리지 않게 */
+}
+
+.timer-warning {
+    color: #d93025;
+}
+
+/* 남은 시간과 이탈 횟수를 한 줄에 */
+.exam-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+}
+
+.leave-box {
+    color: #555;
+}
+
+/* 답 자동 저장 상태 ("답 저장됨") */
+.save-status {
+    color: #888;
+    font-size: 13px;
+}
+
+/* 제목은 남은 폭만 쓰고 길면 ... 으로 줄여서, 좁은 화면에서도 제목과 남은 시간이 한 줄에 남게 한다 */
+.exam-header .exam-title {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* 이탈 안내 창: 다른 화면으로 이동하는 순간 화면 가운데에 뜬다 */
+.leave-dialog {
+    width: calc(100% - 80px); /* 좁은 화면: 양옆에 16px 씩 여백 (안쪽 여백 24px 씩 포함) */
+    max-width: 360px;
+    padding: 28px 24px 24px;
+    border: none;
+    border-radius: 12px;
+    text-align: center;
+    word-break: keep-all; /* 줄이 바뀔 때 단어 중간에서 끊지 않는다 */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* 창 뒤의 시험 화면은 완전히 가린다 (떠나 있는 동안 다른 모니터 등에서 문제를 보지 못하게) */
+.leave-dialog::backdrop {
+    background-color: #1f2937;
+}
+
+.leave-dialog-title {
+    margin: 0 0 12px;
+    color: #b3261e;
+    font-size: 20px;
+}
+
+.leave-dialog p {
+    margin: 0 0 20px;
+    line-height: 1.6;
+}
+
+/* 이탈 3회로 자동 제출 중에는 [시험으로 돌아가기] 를 숨긴다 (.btn 의 display 가 hidden 속성보다 우선하므로 따로 지정) */
+.leave-dialog .btn[hidden] {
+    display: none;
+}
+
+/* 화면 캡처 막기: Windows 키(Mac 은 Command 키)를 누르는 동안 문제를 가린다 (exam.html 스크립트가 capture-guard 를 붙인다) */
+.capture-guard .page-container {
+    visibility: hidden;
+}
+
+/* 시험 화면 복사·인쇄 제한: 문제·보기 글자를 선택(드래그)할 수 없게 한다. 주관식 답 입력칸은 그대로 */
+.exam-page {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.exam-page input[type="text"] {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* 인쇄 안내는 화면에서는 숨기고, 인쇄할 때만 보인다 */
+.print-notice {
+    display: none;
+}
+
+@media print {
+    /* 인쇄(Ctrl+P, 브라우저 메뉴)하면 시험 내용 대신 안내 문구만 나온다 */
+    .exam-page .exam-header,
+    .exam-page .page-container,
+    .exam-page .leave-dialog {
+        display: none !important;
+    }
+
+    .exam-page .print-notice {
+        display: block;
+        margin: 80px 0;
+        font-size: 22px;
+        text-align: center;
+    }
+}
+
+/* 문항 하나 */
+.exam-item {
+    padding: 20px 0;
+    border-top: 1px solid #eee;
+}
+
+/* 시험 화면의 첫 문항은 위 구분선 없이 */
+.exam-item:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.item-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.points {
+    color: #777;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+/* 결과 화면 점수 */
+.score-banner {
+    background-color: #e8f0fe;
+    color: #1a4fb5;
+    font-size: 28px;
+}
+
+.score-summary {
+    color: #555;
+    text-align: center;
+}
+
+/* ===== 관리자 페이지 ===== */
+
+/* 상단 관리자 메뉴 (fragments/admin-nav.html) */
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 10px 24px;
+    background-color: #1f2937;
+}
+
+.admin-nav-title {
+    margin-right: 12px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.admin-nav a {
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: #d1d5db;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.admin-nav a:hover {
+    background-color: #374151;
+    color: #fff;
+}
+
+.admin-nav a.active {
+    background-color: #2f6fed;
+    color: #fff;
+}
+
+.admin-nav-home {
+    margin-left: auto; /* 오른쪽 끝으로 */
+}
+
+/* 대시보드: 누르면 해당 관리 화면으로 이동하는 숫자 카드 */
+a.stat-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+a.stat-link:hover {
+    background-color: #eef2ff;
+}
+
+/* 회원 검색 */
+.search-form {
+    display: flex;
+    gap: 8px;
+    margin: 8px 0 16px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0; /* 좁은 화면에서는 입력칸이 줄어들어서 옆 버튼이 화면 밖으로 밀리지 않게 */
+    max-width: 320px;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* 표 안의 작은 버튼 (권한 변경) */
+.btn-small {
+    margin-left: 8px;
+    padding: 4px 10px;
+    font-size: 13px;
+}
+
+/* ===== 회원 관리: 검색 조건 (검색어 + 권한·접속 상태·정렬·개수) ===== */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap; /* 좁은 화면에서는 여러 줄로 */
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.filter-form input,
+.filter-form select,
+.move-row select,
+.rename-form input {
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #fff;
+}
+
+.filter-form input {
+    flex: 1 1 200px;
+    min-width: 0;
+    max-width: 320px;
+}
+
+/* 검색 결과 수 + CSV 내려받기 */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-row .btn-small {
+    margin-left: 0;
+}
+
+/* ===== 오답노트: 과목 탭 아래의 복습할 문제 / 모든 문제 ===== */
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin: -6px 0 12px;
+}
+
+.filter-tabs a {
+    padding: 3px 10px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.filter-tabs a.active {
+    border-color: #2f6fed;
+    background-color: #e8f0fe;
+    color: #1a4fb5;
+}
+
+/* ===== 문제 오류 신고 ===== */
+.report-link {
+    margin-top: 24px;
+    color: #777;
+    font-size: 14px;
+    text-align: right;
+}
+
+/* 학생이 쓴 내용, 관리자 답변 (입력한 줄바꿈 유지. 답변 상자는 글자 부분에만 적용해서 HTML 들여쓰기가 빈 줄로 보이지 않게) */
+.report-content,
+.report-reply span {
+    white-space: pre-wrap;
+}
+
+.report-content,
+.report-reply {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.report-reply {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: #f3f6fa;
+}
+
+.report-reply strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #1a4fb5;
+    font-size: 13px;
+}
+
+/* 내 신고 내역: 아래 줄(내용·답변)은 위 줄과 한 덩어리로 보이게 */
+.list-table .report-item tr:first-child td {
+    border-bottom: none;
+}
+
+.list-table .report-detail td {
+    padding-top: 0;
+    color: #444;
+    font-size: 14px;
+}
+
+/* ===== 주간 리포트 (학생 주간 리포트, 관리자 회원 상세) ===== */
+
+/* 학생 주간 리포트 화면의 설명과 주 이동 줄 사이 */
+.report-intro {
+    margin-bottom: 16px;
+}
+
+/* [이전 주] [다음 주]를 눌러 #weekly-report 로 이동했을 때 위에 조금 여유를 둔다 */
+.weekly-report {
+    scroll-margin-top: 16px;
+}
+
+.week-period {
+    font-size: 18px;
+}
+
+/* 요약 카드 아래 "지난주 N회 ▲ 3회" */
+.stat-change {
+    display: block;
+    margin-top: 6px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* 지난주 대비: 늘어나면 초록, 줄어들면 빨강, 같으면 회색 (좁은 화면에서도 "▼ 1회"가 두 줄로 나뉘지 않게) */
+.change-up,
+.change-down {
+    white-space: nowrap;
+}
+
+.change-up {
+    color: #1e6b34;
+    font-weight: bold;
+}
+
+.change-down {
+    color: #d93025;
+    font-weight: bold;
+}
+
+.change-same {
+    color: #999;
+}
+
+/* ===== 공통 마무리 ===== */
+
+/* 화면보다 긴 수식($$ ... $$)은 페이지 전체가 옆으로 밀리지 않고 수식 칸 안에서만 가로로 스크롤 */
+mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 0; /* 적분 기호, 분수처럼 키가 큰 수식의 위아래가 잘리지 않게 */
+}
+
+/* 좁은 화면(휴대폰)에서는 카드 바깥/안쪽 여백을 줄여서 표와 수식이 들어갈 자리를 넓힌다 */
+@media (max-width: 600px) {
+    .page-container {
+        margin: 16px auto;
+        padding: 20px 16px;
+    }
+
+    .list-table th,
+    .list-table td {
+        padding: 8px 4px;
+        font-size: 14px;
+    }
+
+    /* 휴대폰에서 숨길 표 칸 (예: 회원 목록의 이메일. 칸이 많으면 이름/아이디가 글자 중간에서 끊기므로) */
+    .hide-on-mobile {
+        display: none;
+    }
+
+    /* 시험 화면 위 고정 줄: 휴대폰에서는 제목을 첫 줄 전체에, 답 저장 상태·이탈 횟수·남은 시간을 둘째 줄에 놓는다
+       (한 줄에 모두 놓으면 "답 저장됨"이 나올 때 제목이 한 글자만 남는다) */
+    .exam-header {
+        flex-wrap: wrap;
+        row-gap: 4px;
+    }
+
+    .exam-header .exam-title {
+        flex-basis: 100%;
+    }
+
+    .exam-status {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    /* 모의고사 등록 폼의 문항 번호/배점 입력 칸 */
+    .list-table th.col-input {
+        width: 48px;
+    }
+
+    .small-input {
+        width: 44px;
+        padding: 6px 2px;
+    }
+}
+
+/* 아주 작은 화면(폭 360px 미만, 예: 아이폰 SE 1세대)에서는 날짜를 한 줄로 고정하면 표가 화면 밖으로 넘치므로
+   이때만 날짜도 줄바꿈을 허용하고, 표 칸의 여백과 글자를 조금 더 줄인다 */
+@media (max-width: 359px) {
+    .date {
+        white-space: normal;
+    }
+
+    .list-table th,
+    .list-table td {
+        padding: 6px 2px;
+        font-size: 13px;
+    }
+
+    .list-table th.col-input {
+        width: 40px;
+    }
+
+    .small-input {
+        width: 36px;
+    }
+}

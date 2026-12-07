@@ -1,0 +1,2548 @@
+# 선형대수 (LINEAR_ALGEBRA) 150문항 (객관식 140, 주관식 10) : 하 43, 중 60, 상 47
+#   LA-01 ~ LA-25   : 처음 등록한 객관식 25문항 (하 7, 중 10, 상 8)
+#   LA-26 ~ LA-100  : 추가한 객관식 75문항 (하 21, 중 30, 상 24)
+#   LA-101 ~ LA-140 : 추가한 객관식 40문항 (하 12, 중 16, 상 12)
+#   LA-141 ~ LA-150 : 주관식(단답형) 10문항 (하 3, 중 4, 상 3). 블록에 "유형: SHORT_ANSWER" 줄이 있다
+# 형식은 seed/README.md 참고
+
+=== LA-01
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 3차 행렬식의 계산
+문제:
+다음 행렬 $A$ 의 행렬식 $\det A$ 의 값은?
+$$A = \begin{pmatrix} 2 & 0 & 1 \\ 1 & 3 & 2 \\ 1 & 1 & 2 \end{pmatrix}$$
+보기1: $-6$
+보기2: $2$
+보기3: $4$
+보기4: $6$
+보기5: $10$
+정답: 4
+해설:
+첫째 행에 대하여 여인수 전개하면
+$$\det A = 2\begin{vmatrix} 3 & 2 \\ 1 & 2 \end{vmatrix} - 0 + 1\begin{vmatrix} 1 & 3 \\ 1 & 1 \end{vmatrix} = 2(6 - 2) + (1 - 3) = 6$$
+
+=== LA-02
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬의 곱
+문제:
+두 행렬 $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, $B = \begin{pmatrix} 2 & 0 \\ 1 & -1 \end{pmatrix}$ 에 대하여 $AB$ 는?
+보기1: $\begin{pmatrix} 2 & 4 \\ -2 & -2 \end{pmatrix}$
+보기2: $\begin{pmatrix} 4 & -2 \\ 10 & -4 \end{pmatrix}$
+보기3: $\begin{pmatrix} 2 & 0 \\ 3 & -4 \end{pmatrix}$
+보기4: $\begin{pmatrix} 4 & -2 \\ 10 & 4 \end{pmatrix}$
+보기5: $\begin{pmatrix} 4 & 2 \\ 10 & -4 \end{pmatrix}$
+정답: 2
+해설:
+$$AB = \begin{pmatrix} 1 \cdot 2 + 2 \cdot 1 & 1 \cdot 0 + 2 \cdot (-1) \\ 3 \cdot 2 + 4 \cdot 1 & 3 \cdot 0 + 4 \cdot (-1) \end{pmatrix} = \begin{pmatrix} 4 & -2 \\ 10 & -4 \end{pmatrix}$$
+(①은 $BA$, ③은 같은 위치의 성분끼리 곱한 것이다.)
+
+=== LA-03
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 2차 정사각행렬의 역행렬
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$ 의 역행렬 $A^{-1}$ 은?
+보기1: $\begin{pmatrix} 3 & 1 \\ 5 & 2 \end{pmatrix}$
+보기2: $\begin{pmatrix} -3 & 1 \\ 5 & -2 \end{pmatrix}$
+보기3: $\begin{pmatrix} 2 & -1 \\ -5 & 3 \end{pmatrix}$
+보기4: $\begin{pmatrix} 3 & -5 \\ -1 & 2 \end{pmatrix}$
+보기5: $\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$
+정답: 5
+해설:
+$\det A = 6 - 5 = 1$ 이므로
+$$A^{-1} = \frac{1}{\det A}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$$
+(확인: $AA^{-1} = I$)
+
+=== LA-04
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 2차 정사각행렬의 고윳값
+문제:
+행렬 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$ 의 고윳값을 모두 구한 것은?
+보기1: $1,\ 6$
+보기2: $-2,\ -5$
+보기3: $2,\ 5$
+보기4: $3,\ 4$
+보기5: $-1,\ 6$
+정답: 3
+해설:
+특성방정식 $\det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = 0$ 에서
+$(\lambda - 2)(\lambda - 5) = 0$ 이므로 $\lambda = 2,\ 5$
+(확인: 고윳값의 합 $7 = \operatorname{tr} A$, 곱 $10 = \det A$)
+
+=== LA-05
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 두 벡터가 수직일 조건
+문제:
+두 벡터 $\mathbf{u} = (1,\,k,\,2)$, $\mathbf{v} = (3,\,-1,\,k)$ 가 서로 수직일 때 상수 $k$ 의 값은?
+보기1: $-3$
+보기2: $-1$
+보기3: $0$
+보기4: $1$
+보기5: $3$
+정답: 1
+해설:
+두 벡터가 수직이면 내적이 $0$ 이므로
+$\mathbf{u} \cdot \mathbf{v} = 3 - k + 2k = 3 + k = 0$ 에서 $k = -3$
+
+=== LA-06
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬식의 성질
+문제:
+$3 \times 3$ 행렬 $A$ 에 대하여 $\det A = 5$ 일 때 $\det(-2A^T)$ 의 값은?
+보기1: $-40$
+보기2: $-10$
+보기3: $10$
+보기4: $40$
+보기5: $80$
+정답: 1
+해설:
+$n \times n$ 행렬에서 $\det(cA) = c^n \det A$, $\det(A^T) = \det A$ 이므로
+$$\det(-2A^T) = (-2)^3 \det A = -8 \cdot 5 = -40$$
+
+=== LA-07
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 연립일차방정식의 해
+문제:
+다음 연립방정식의 해 $(x,\,y,\,z)$ 는?
+$$\begin{cases} x + y + z = 6 \\ x - y + 2z = 5 \\ 2x + y - z = 1 \end{cases}$$
+보기1: $(3,\,2,\,1)$
+보기2: $(2,\,1,\,3)$
+보기3: $(1,\,2,\,3)$
+보기4: $(1,\,3,\,2)$
+보기5: $(2,\,3,\,1)$
+정답: 3
+해설:
+첫째 식과 셋째 식을 더하면 $3x + 2y = 7$, 첫째 식의 $2$배에서 둘째 식을 빼면 $x + 3y = 7$
+두 식을 연립하면 $x = 1,\ y = 2$ 이고, 첫째 식에서 $z = 3$
+(계수행렬의 행렬식이 $7 \ne 0$ 이므로 해는 하나뿐이다.)
+
+=== LA-08
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 선형변환의 표준행렬
+문제:
+평면 위의 점을 원점을 중심으로 시계 반대 방향으로 $90^\circ$ 회전한 다음, $x$축에 대하여 대칭이동하는 선형변환 $T : \mathbb{R}^2 \to \mathbb{R}^2$ 의 표준행렬은?
+보기1: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+보기2: $\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$
+보기3: $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+보기4: $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$
+보기5: $\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$
+정답: 2
+해설:
+$90^\circ$ 회전은 $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, $x$축 대칭은 $S = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ 이다.
+먼저 회전하고 나중에 대칭이동하므로
+$$[T] = SR = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$$
+(순서를 바꾼 $RS$ 는 ①이 되어 틀린다.)
+
+=== LA-09
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 해가 존재하지 않을 조건
+문제:
+다음 연립방정식의 해가 존재하지 않도록 하는 상수 $a$ 의 값은?
+$$\begin{cases} x + y + z = 2 \\ x + 2y + 3z = 5 \\ 2x + 3y + az = 8 \end{cases}$$
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $5$
+정답: 4
+해설:
+첨가행렬을 행 줄임하면
+$$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 1 & 2 & 3 & 5 \\ 2 & 3 & a & 8 \end{array}\right) \to \left(\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & 1 & 2 & 3 \\ 0 & 1 & a - 2 & 4 \end{array}\right) \to \left(\begin{array}{ccc|c} 1 & 1 & 1 & 2 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & a - 4 & 1 \end{array}\right)$$
+$a = 4$ 이면 마지막 행이 $0 = 1$ 이 되어 해가 없다. ($a \ne 4$ 이면 해가 하나뿐이다.)
+
+=== LA-10
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 수반행렬의 행렬식
+문제:
+$3 \times 3$ 행렬 $A$ 에 대하여 $\det A = 3$ 일 때, $A$ 의 수반행렬 $\operatorname{adj} A$ 의 행렬식의 값은?
+보기1: $\frac{1}{3}$
+보기2: $1$
+보기3: $3$
+보기4: $6$
+보기5: $9$
+정답: 5
+해설:
+$A \cdot \operatorname{adj} A = (\det A)\,I$ 의 양변에 행렬식을 취하면
+$\det A \cdot \det(\operatorname{adj} A) = (\det A)^3$ 이므로
+$$\det(\operatorname{adj} A) = (\det A)^{2} = 9$$
+(일반적으로 $n \times n$ 행렬이면 $\det(\operatorname{adj} A) = (\det A)^{n-1}$)
+
+=== LA-11
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 고유벡터 구하기
+문제:
+행렬 $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$ 의 고윳값 $3$ 에 대응하는 고유벡터는?
+보기1: $\begin{pmatrix} 1 \\ -1 \end{pmatrix}$
+보기2: $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$
+보기3: $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+보기4: $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$
+보기5: $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$
+정답: 5
+해설:
+$$(A - 3I)\mathbf{x} = \begin{pmatrix} 1 & -2 \\ 1 & -2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \mathbf{0}$$
+에서 $x = 2y$ 이므로 고유벡터는 $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ 의 $0$ 이 아닌 상수배이다.
+(③은 고윳값 $2$ 에 대응하는 고유벡터이다.)
+
+=== LA-12
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 그람-슈미트 직교화
+문제:
+벡터 $\mathbf{v}_1 = (1,\,1,\,0)$, $\mathbf{v}_2 = (1,\,0,\,1)$ 에 그람-슈미트 과정을 적용한다. $\mathbf{u}_1 = \mathbf{v}_1$ 일 때 다음 $\mathbf{u}_2$ 는?
+$$\mathbf{u}_2 = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1}\,\mathbf{u}_1$$
+보기1: $(1,\,-1,\,1)$
+보기2: $\left(\frac{1}{2},\,\frac{1}{2},\,1\right)$
+보기3: $(0,\,-1,\,1)$
+보기4: $\left(\frac{1}{2},\,-\frac{1}{2},\,1\right)$
+보기5: $\left(-\frac{1}{2},\,\frac{1}{2},\,1\right)$
+정답: 4
+해설:
+$\mathbf{v}_2 \cdot \mathbf{u}_1 = 1$, $\mathbf{u}_1 \cdot \mathbf{u}_1 = 2$ 이므로
+$$\mathbf{u}_2 = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \left(\frac{1}{2},\,-\frac{1}{2},\,1\right)$$
+(확인: $\mathbf{u}_1 \cdot \mathbf{u}_2 = \frac{1}{2} - \frac{1}{2} + 0 = 0$)
+
+=== LA-13
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 벡터의 정사영
+문제:
+벡터 $\mathbf{b} = (1,\,2,\,3)$ 의 벡터 $\mathbf{a} = (1,\,0,\,1)$ 위로의 정사영 $\operatorname{proj}_{\mathbf{a}} \mathbf{b}$ 는?
+보기1: $(2,\,0,\,2)$
+보기2: $(4,\,0,\,4)$
+보기3: $(1,\,0,\,1)$
+보기4: $(-1,\,2,\,1)$
+보기5: $(2,\,2,\,2)$
+정답: 1
+해설:
+$$\operatorname{proj}_{\mathbf{a}} \mathbf{b} = \frac{\mathbf{b} \cdot \mathbf{a}}{\mathbf{a} \cdot \mathbf{a}}\,\mathbf{a} = \frac{4}{2}(1, 0, 1) = (2,\,0,\,2)$$
+(④는 $\mathbf{b} - \operatorname{proj}_{\mathbf{a}} \mathbf{b}$, 즉 $\mathbf{a}$ 에 수직인 성분이다.)
+
+=== LA-14
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 생성된 부분공간의 차원
+문제:
+$\mathbb{R}^4$ 의 네 벡터
+$\mathbf{v}_1 = (1, 2, 1, 0)$, $\mathbf{v}_2 = (2, 4, 2, 0)$, $\mathbf{v}_3 = (0, 1, 1, 1)$, $\mathbf{v}_4 = (1, 3, 2, 1)$
+로 생성되는 부분공간 $W = \operatorname{span}\{\mathbf{v}_1, \mathbf{v}_2, \mathbf{v}_3, \mathbf{v}_4\}$ 의 차원은?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 3
+해설:
+$\mathbf{v}_2 = 2\mathbf{v}_1$, $\mathbf{v}_4 = \mathbf{v}_1 + \mathbf{v}_3$ 이고, $\mathbf{v}_1$ 과 $\mathbf{v}_3$ 은 서로 상수배가 아니므로 일차독립이다.
+따라서 $\{\mathbf{v}_1, \mathbf{v}_3\}$ 이 $W$ 의 기저이고 $\dim W = 2$
+
+=== LA-15
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 케일리-해밀턴 정리
+문제:
+행렬 $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ 가 $A^2 - 5A + kI = O$ 를 만족시킬 때 상수 $k$ 의 값은?
+보기1: $-5$
+보기2: $-2$
+보기3: $2$
+보기4: $4$
+보기5: $5$
+정답: 2
+해설:
+$A$ 의 특성다항식은 $\lambda^2 - (\operatorname{tr} A)\lambda + \det A = \lambda^2 - 5\lambda - 2$ 이다.
+케일리-해밀턴 정리에 의해 $A^2 - 5A - 2I = O$ 이므로 $k = -2$
+(직접 계산: $A^2 = \begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix}$ 이므로 $A^2 - 5A = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = 2I$)
+
+=== LA-16
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 영공간의 차원
+문제:
+다음 행렬 $A$ 의 영공간 $N(A)$ 의 차원은?
+$$A = \begin{pmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \\ 3 & 6 & 1 & 4 \end{pmatrix}$$
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 3
+해설:
+셋째 행은 첫째 행과 둘째 행의 합이고, 첫째 행과 둘째 행은 일차독립이므로 $\operatorname{rank} A = 2$
+차원 정리에 의해 $\dim N(A) = (\text{열의 개수}) - \operatorname{rank} A = 4 - 2 = 2$
+
+=== LA-17
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 3차 대칭행렬의 고윳값
+문제:
+행렬 $A = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 2 & 1 \end{pmatrix}$ 의 고윳값을 모두 구한 것은?
+보기1: $-1,\ 2,\ 3$
+보기2: $1,\ 2,\ 3$
+보기3: $-3,\ 1,\ 2$
+보기4: $-1,\ 1,\ 2$
+보기5: $2,\ 2,\ 3$
+정답: 1
+해설:
+$$\det(A - \lambda I) = (2 - \lambda)\left[(1 - \lambda)^2 - 4\right] = (2 - \lambda)(\lambda - 3)(\lambda + 1)$$
+이므로 고윳값은 $-1,\ 2,\ 3$
+(확인: 합 $4 = \operatorname{tr} A$, 곱 $-6 = \det A$)
+
+=== LA-18
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 최소다항식
+문제:
+다음 행렬 $A$ 의 최소다항식은?
+$$A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{pmatrix}$$
+보기1: $(x - 2)(x - 3)$
+보기2: $(x - 2)(x - 3)^2$
+보기3: $(x - 2)^3$
+보기4: $(x - 2)^2(x - 3)$
+보기5: $(x - 2)^2(x - 3)^2$
+정답: 4
+해설:
+특성다항식은 $(x - 2)^2(x - 3)$ 이고, 최소다항식은 특성다항식의 약수이면서 모든 고윳값을 근으로 갖는다.
+$$(A - 2I)(A - 3I) = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}\begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} \ne O$$
+이므로 $(x - 2)(x - 3)$ 은 최소다항식이 아니고, 최소다항식은 $(x - 2)^2(x - 3)$ 이다.
+(그래서 $A$ 는 대각화할 수 없다.)
+
+=== LA-19
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대각화 가능한 행렬
+문제:
+다음 행렬 중 대각화 가능한 것은?
+보기1: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+보기2: $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$
+보기3: $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$
+보기4: $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$
+보기5: $\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+정답: 2
+해설:
+② 고윳값이 $1,\ 2$ 로 서로 다르므로 일차독립인 고유벡터가 2개 있어 대각화 가능하다.
+①, ③, ④는 고윳값이 하나(중복도 2)인데 $A - \lambda I$ 의 계수(rank)가 $1$ 이라 고유공간이 1차원이므로 대각화할 수 없다.
+⑤는 고윳값 $1$ (중복도 2)의 고유공간이 1차원이므로 대각화할 수 없다.
+
+=== LA-20
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대각화를 이용한 거듭제곱
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 에 대하여 $A^5$ 의 $(1,\,2)$ 성분은?
+보기1: $40$
+보기2: $41$
+보기3: $81$
+보기4: $120$
+보기5: $121$
+정답: 5
+해설:
+$A$ 의 고윳값은 $3,\ 1$ 이고 대응하는 고유벡터는 각각 $(1, 1)$, $(1, -1)$ 이다. 대각화하여 계산하면
+$$A^n = \frac{1}{2}\begin{pmatrix} 3^n + 1 & 3^n - 1 \\ 3^n - 1 & 3^n + 1 \end{pmatrix}$$
+따라서 $A^5$ 의 $(1, 2)$ 성분은 $\frac{3^5 - 1}{2} = \frac{242}{2} = 121$
+(참고: $A^4$ 의 $(1, 2)$ 성분은 $40$, $(1, 1)$ 성분은 $41$)
+
+=== LA-21
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 행렬다항식의 행렬식
+문제:
+$3 \times 3$ 행렬 $A$ 의 고윳값이 $1,\ 2,\ 3$ 일 때, 행렬 $B = A^2 - 2A + 3I$ 의 행렬식의 값은?
+보기1: $11$
+보기2: $36$
+보기3: $54$
+보기4: $72$
+보기5: $108$
+정답: 2
+해설:
+$A$ 의 고윳값이 $\lambda$ 이면 $B$ 의 고윳값은 $\lambda^2 - 2\lambda + 3$ 이다.
+$\lambda = 1,\ 2,\ 3$ 을 대입하면 $B$ 의 고윳값은 $2,\ 3,\ 6$ 이므로
+$$\det B = 2 \cdot 3 \cdot 6 = 36$$
+(①의 $11$ 은 고윳값의 합인 $\operatorname{tr} B$ 이다.)
+
+=== LA-22
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 이차형식의 최댓값
+문제:
+$x^2 + y^2 = 1$ 일 때 이차형식 $Q(x, y) = 5x^2 + 4xy + 2y^2$ 의 최댓값은?
+보기1: $1$
+보기2: $2$
+보기3: $2\sqrt{6}$
+보기4: $5$
+보기5: $6$
+정답: 5
+해설:
+$Q(\mathbf{x}) = \mathbf{x}^T A\,\mathbf{x}$, $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ 이다. ($xy$ 의 계수 $4$ 를 반씩 나누어 넣는다.)
+$A$ 의 고윳값은 $\lambda^2 - 7\lambda + 6 = 0$ 에서 $1,\ 6$ 이다.
+단위원 위에서 $Q$ 의 최댓값은 가장 큰 고윳값 $6$, 최솟값은 가장 작은 고윳값 $1$ 이다.
+
+=== LA-23
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 다항식 공간의 부분공간
+문제:
+차수가 $3$ 이하인 실계수 다항식 전체의 벡터공간 $P_3$ 에서 다음 부분공간 $W$ 의 차원은?
+$$W = \{\, p(x) \in P_3 \mid p(1) = 0,\ p'(1) = 0 \,\}$$
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 3
+해설:
+$p(1) = p'(1) = 0$ 이면 $p(x)$ 는 $(x - 1)^2$ 으로 나누어떨어지므로 $p(x) = (x - 1)^2(ax + b)$ 꼴이다.
+따라서 $W = \operatorname{span}\{(x - 1)^2,\ x(x - 1)^2\}$ 이고 $\dim W = 2$
+($\dim P_3 = 4$ 에서 서로 독립인 조건 2개를 빼서 $4 - 2 = 2$ 로 구해도 된다.)
+
+=== LA-24
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 최소제곱 근사
+문제:
+내적 $\langle f, g \rangle = \int_0^1 f(x)g(x)\,dx$ 에 대하여, $x^2$ 에 가장 가까운 일차 이하의 다항식 $a + bx$ 는?
+(즉, $\int_0^1 \left(x^2 - a - bx\right)^2 dx$ 를 최소로 하는 함수)
+보기1: $x - \frac{1}{6}$
+보기2: $x - \frac{1}{3}$
+보기3: $x + \frac{1}{6}$
+보기4: $\frac{x}{2}$
+보기5: $x - \frac{1}{2}$
+정답: 1
+해설:
+오차 $x^2 - a - bx$ 가 $1$ 과 $x$ 에 모두 직교해야 하므로 (정규방정식)
+$$\int_0^1 (x^2 - a - bx)\,dx = \frac{1}{3} - a - \frac{b}{2} = 0, \qquad \int_0^1 (x^2 - a - bx)\,x\,dx = \frac{1}{4} - \frac{a}{2} - \frac{b}{3} = 0$$
+두 식을 연립하면 $b = 1$, $a = -\frac{1}{6}$ 이므로 구하는 다항식은 $x - \frac{1}{6}$
+
+=== LA-25
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 멱등행렬의 대각합
+문제:
+$4 \times 4$ 행렬 $A$ 가 $A^2 = A$ 를 만족시키고 $\operatorname{rank} A = 3$ 일 때 $\operatorname{tr} A$ 의 값은?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 4
+해설:
+$A^2 = A$ 이면 고윳값 $\lambda$ 는 $\lambda^2 = \lambda$ 를 만족시키므로 $0$ 또는 $1$ 이다.
+최소다항식이 $x(x - 1)$ 의 약수로 중근이 없으므로 $A$ 는 대각화 가능하고, 고윳값 $1$ 의 개수는 $\operatorname{rank} A = 3$ 과 같다.
+따라서 $\operatorname{tr} A = (\text{고윳값의 합}) = 1 + 1 + 1 + 0 = 3$
+
+=== LA-26
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬의 곱의 대각합
+문제:
+두 행렬 $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, $B = \begin{pmatrix} 1 & -1 \\ 2 & 1 \end{pmatrix}$ 에 대하여 $\operatorname{tr}(AB)$ 의 값은?
+보기1: $2$
+보기2: $4$
+보기3: $6$
+보기4: $7$
+보기5: $10$
+정답: 3
+해설:
+$$AB = \begin{pmatrix} 1 \cdot 1 + 2 \cdot 2 & 1 \cdot (-1) + 2 \cdot 1 \\ 3 \cdot 1 + 4 \cdot 2 & 3 \cdot (-1) + 4 \cdot 1 \end{pmatrix} = \begin{pmatrix} 5 & 1 \\ 11 & 1 \end{pmatrix}$$
+이므로 $\operatorname{tr}(AB) = 5 + 1 = 6$
+($\operatorname{tr}(AB) \ne \operatorname{tr}A \cdot \operatorname{tr}B = 10$, $\operatorname{tr}(AB) \ne \operatorname{tr}A + \operatorname{tr}B = 7$ 에 주의)
+
+=== LA-27
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 삼각행렬의 행렬식
+문제:
+다음 행렬 $A$ 의 행렬식의 값은?
+$$A = \begin{pmatrix} 2 & 1 & 0 & 0 \\ 0 & 3 & 5 & 1 \\ 0 & 0 & 1 & 7 \\ 0 & 0 & 0 & 4 \end{pmatrix}$$
+보기1: $6$
+보기2: $10$
+보기3: $12$
+보기4: $18$
+보기5: $24$
+정답: 5
+해설:
+삼각행렬의 행렬식은 주대각성분의 곱이므로
+$$\det A = 2 \cdot 3 \cdot 1 \cdot 4 = 24$$
+(②의 $10$ 은 주대각성분의 합, 즉 $\operatorname{tr}A$ 이다.)
+
+=== LA-28
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 곱의 전치행렬
+문제:
+두 행렬 $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 3 & 0 \\ 1 & 2 \end{pmatrix}$ 에 대하여 $(AB)^T$ 의 $(1,\,2)$ 성분은?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $4$
+보기5: $5$
+정답: 2
+해설:
+$$AB = \begin{pmatrix} 1 \cdot 3 + 2 \cdot 1 & 1 \cdot 0 + 2 \cdot 2 \\ 0 \cdot 3 + 1 \cdot 1 & 0 \cdot 0 + 1 \cdot 2 \end{pmatrix} = \begin{pmatrix} 5 & 4 \\ 1 & 2 \end{pmatrix}, \qquad (AB)^T = \begin{pmatrix} 5 & 1 \\ 4 & 2 \end{pmatrix}$$
+따라서 $(AB)^T$ 의 $(1, 2)$ 성분은 $1$ ($= AB$ 의 $(2, 1)$ 성분)
+(④의 $4$ 는 $AB$ 의 $(1, 2)$ 성분이다. 참고: $(AB)^T = B^T A^T$)
+
+=== LA-29
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 대각행렬의 역행렬
+문제:
+행렬 $A = \begin{pmatrix} 2 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 4 \end{pmatrix}$ 의 역행렬 $A^{-1}$ 은?
+보기1: $\begin{pmatrix} \frac{1}{2} & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & \frac{1}{4} \end{pmatrix}$
+보기2: $\begin{pmatrix} \frac{1}{2} & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & \frac{1}{4} \end{pmatrix}$
+보기3: $\begin{pmatrix} -2 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -4 \end{pmatrix}$
+보기4: $\begin{pmatrix} 4 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+보기5: $\begin{pmatrix} -\frac{1}{2} & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -\frac{1}{4} \end{pmatrix}$
+정답: 1
+해설:
+대각성분이 모두 $0$ 이 아닌 대각행렬의 역행렬은 각 대각성분의 역수를 대각성분으로 갖는 대각행렬이다.
+$$A^{-1} = \begin{pmatrix} \frac{1}{2} & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & \frac{1}{4} \end{pmatrix}$$
+(확인: $AA^{-1} = I$. $-1$ 의 역수는 $-1$ 이다.)
+
+=== LA-30
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 벡터의 크기
+문제:
+두 벡터 $\mathbf{u} = (1,\,0,\,2)$, $\mathbf{v} = (0,\,2,\,1)$ 에 대하여 $\|2\mathbf{u} - \mathbf{v}\|$ 의 값은?
+보기1: $3$
+보기2: $\sqrt{13}$
+보기3: $4$
+보기4: $\sqrt{17}$
+보기5: $5$
+정답: 4
+해설:
+$2\mathbf{u} - \mathbf{v} = (2,\,0,\,4) - (0,\,2,\,1) = (2,\,-2,\,3)$ 이므로
+$$\|2\mathbf{u} - \mathbf{v}\| = \sqrt{4 + 4 + 9} = \sqrt{17}$$
+
+=== LA-31
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 역행렬이 존재하지 않을 조건
+문제:
+행렬 $A = \begin{pmatrix} k & 2 \\ 3 & k + 1 \end{pmatrix}$ 가 역행렬을 갖지 않도록 하는 모든 실수 $k$ 의 값의 합은?
+보기1: $-6$
+보기2: $-5$
+보기3: $-3$
+보기4: $-1$
+보기5: $1$
+정답: 4
+해설:
+역행렬이 존재하지 않을 조건은 $\det A = 0$ 이다.
+$$\det A = k(k + 1) - 6 = k^2 + k - 6 = (k + 3)(k - 2) = 0$$
+에서 $k = -3,\ 2$ 이므로 합은 $-1$ (①의 $-6$ 은 두 값의 곱이다.)
+
+=== LA-32
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 일차결합으로 나타내기
+문제:
+벡터 $(3,\,5)$ 를 $a(1,\,1) + b(1,\,2)$ 로 나타낼 때 $a + b$ 의 값은?
+보기1: $2$
+보기2: $3$
+보기3: $4$
+보기4: $5$
+보기5: $8$
+정답: 2
+해설:
+성분을 비교하면 $a + b = 3$, $a + 2b = 5$ 이므로 $b = 2$, $a = 1$ 이다.
+따라서 $a + b = 3$
+(첫째 식에서 바로 $a + b = 3$ 을 읽을 수도 있다.)
+
+=== LA-33
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 상삼각행렬의 거듭제곱
+문제:
+행렬 $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ 에 대하여 $A^{10}$ 의 $(1,\,2)$ 성분은?
+보기1: $1$
+보기2: $2$
+보기3: $5$
+보기4: $8$
+보기5: $10$
+정답: 5
+해설:
+$A^2 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, $A^3 = \begin{pmatrix} 1 & 3 \\ 0 & 1 \end{pmatrix}$ 이므로 수학적 귀납법으로 $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$ 임을 알 수 있다.
+따라서 $A^{10}$ 의 $(1, 2)$ 성분은 $10$
+
+=== LA-34
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 역행렬의 행렬식
+문제:
+가역행렬 $A$ 에 대하여 $\det A = 4$ 일 때 $\det(A^{-1})$ 의 값은?
+보기1: $\frac{1}{4}$
+보기2: $\frac{1}{2}$
+보기3: $2$
+보기4: $4$
+보기5: $16$
+정답: 1
+해설:
+$AA^{-1} = I$ 의 양변에 행렬식을 취하면 $\det A \cdot \det(A^{-1}) = \det I = 1$ 이므로
+$$\det(A^{-1}) = \frac{1}{\det A} = \frac{1}{4}$$
+
+=== LA-35
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 기본 행 연산과 행렬식
+문제:
+$3 \times 3$ 행렬 $A$ 의 행렬식이 $4$ 이다. $A$ 의 첫째 행과 둘째 행을 바꾸고, 셋째 행에 $3$ 을 곱하여 얻은 행렬을 $B$ 라 할 때 $\det B$ 의 값은?
+보기1: $-108$
+보기2: $-36$
+보기3: $-12$
+보기4: $12$
+보기5: $108$
+정답: 3
+해설:
+- 두 행을 바꾸면 행렬식의 부호가 바뀐다: $4 \to -4$
+- 한 행에 $3$ 을 곱하면 행렬식도 $3$ 배가 된다: $-4 \to -12$
+따라서 $\det B = -12$
+(⑤처럼 $27$ 배가 되는 것은 행렬 전체에 $3$ 을 곱한 경우 $\det(3A) = 3^3\det A$ 이다.)
+
+=== LA-36
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 삼각행렬의 고윳값의 곱
+문제:
+행렬 $A = \begin{pmatrix} 2 & 5 & 1 \\ 0 & -1 & 3 \\ 0 & 0 & 4 \end{pmatrix}$ 의 모든 고윳값의 곱은?
+보기1: $-16$
+보기2: $-8$
+보기3: $5$
+보기4: $8$
+보기5: $16$
+정답: 2
+해설:
+삼각행렬의 고윳값은 주대각성분 $2,\ -1,\ 4$ 이므로 곱은 $2 \cdot (-1) \cdot 4 = -8$ 이다.
+(고윳값의 곱은 항상 $\det A$ 와 같다. ③의 $5$ 는 고윳값의 합 $\operatorname{tr}A$ 이다.)
+
+=== LA-37
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 전치행렬과의 곱의 대각합
+문제:
+행렬 $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ 에 대하여 $\operatorname{tr}(A^T A)$ 의 값은?
+보기1: $5$
+보기2: $10$
+보기3: $25$
+보기4: $30$
+보기5: $100$
+정답: 4
+해설:
+$\operatorname{tr}(A^T A) = \sum_{i,\,j} a_{ij}^2$ (모든 성분의 제곱의 합)이므로
+$$\operatorname{tr}(A^T A) = 1 + 4 + 9 + 16 = 30$$
+(직접 계산: $A^T A = \begin{pmatrix} 10 & 14 \\ 14 & 20 \end{pmatrix}$ 이므로 대각합은 $30$)
+
+=== LA-38
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 일차종속이 되는 조건
+문제:
+세 벡터 $(1,\,2,\,3)$, $(2,\,k,\,6)$, $(0,\,1,\,1)$ 이 일차종속이 되도록 하는 상수 $k$ 의 값은?
+보기1: $2$
+보기2: $3$
+보기3: $4$
+보기4: $5$
+보기5: $6$
+정답: 3
+해설:
+세 벡터를 행으로 하는 행렬의 행렬식이 $0$ 이면 일차종속이다.
+$$\begin{vmatrix} 1 & 2 & 3 \\ 2 & k & 6 \\ 0 & 1 & 1 \end{vmatrix} = 1(k - 6) - 2(2 - 0) + 3(2 - 0) = k - 4 = 0$$
+이므로 $k = 4$ (이때 $(2, 4, 6) = 2(1, 2, 3)$ 이다.)
+
+=== LA-39
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬공간의 차원
+문제:
+실수를 성분으로 하는 $3 \times 3$ 행렬 전체의 벡터공간 $M_{3 \times 3}$ 의 차원은?
+보기1: $3$
+보기2: $4$
+보기3: $6$
+보기4: $8$
+보기5: $9$
+정답: 5
+해설:
+$(i, j)$ 성분만 $1$ 이고 나머지는 $0$ 인 행렬 $E_{ij}$ $(1 \le i, j \le 3)$ 9개가 기저를 이루므로 $\dim M_{3 \times 3} = 9$ 이다.
+(③의 $6$ 은 $3 \times 3$ 대칭행렬 전체의 부분공간의 차원이다.)
+
+=== LA-40
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 선형변환의 핵
+문제:
+선형변환 $T : \mathbb{R}^3 \to \mathbb{R}^2$, $T(x, y, z) = (x + y,\ y + z)$ 의 핵(kernel)에 속하는 영벡터가 아닌 벡터는?
+보기1: $(1,\,-1,\,1)$
+보기2: $(1,\,1,\,1)$
+보기3: $(1,\,-1,\,-1)$
+보기4: $(1,\,0,\,-1)$
+보기5: $(0,\,1,\,-1)$
+정답: 1
+해설:
+$T(x, y, z) = (0, 0)$ 이면 $x + y = 0$, $y + z = 0$ 이므로 $y = -x$, $z = x$ 이다.
+즉 $\ker T = \{t(1,\,-1,\,1) \mid t \in \mathbb{R}\}$ 이고 ①이 답이다.
+(확인: $T(1, -1, 1) = (0, 0)$. ④는 $T(1, 0, -1) = (1, -1) \ne \mathbf{0}$)
+
+=== LA-41
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 직교행렬
+문제:
+다음 중 직교행렬($Q^T Q = I$ 를 만족시키는 행렬)은?
+보기1: $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$
+보기2: $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+보기3: $\begin{pmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \end{pmatrix}$
+보기4: $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$
+보기5: $\begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$
+정답: 3
+해설:
+직교행렬의 열벡터들은 서로 수직인 단위벡터이다.
+③의 두 열 $\frac{1}{\sqrt{2}}(1, 1)$, $\frac{1}{\sqrt{2}}(1, -1)$ 은 크기가 $1$ 이고 내적이 $\frac{1}{2} - \frac{1}{2} = 0$ 이므로 직교행렬이다.
+①은 열벡터끼리 수직이지만 크기가 $\sqrt{2}$ 라서 $Q^T Q = 2I$ 가 되어 직교행렬이 아니다.
+
+=== LA-42
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 기저에 대한 좌표벡터
+문제:
+$\mathbb{R}^2$ 의 기저 $B = \{(1,\,1),\ (1,\,-1)\}$ 에 대한 벡터 $\mathbf{v} = (5,\,3)$ 의 좌표벡터 $[\mathbf{v}]_B$ 는?
+보기1: $(4,\,1)$
+보기2: $(1,\,4)$
+보기3: $(5,\,3)$
+보기4: $(8,\,2)$
+보기5: $(3,\,2)$
+정답: 1
+해설:
+$\mathbf{v} = a(1, 1) + b(1, -1)$ 이라 하면 $a + b = 5$, $a - b = 3$ 이므로 $a = 4$, $b = 1$ 이다.
+따라서 $[\mathbf{v}]_B = (4,\,1)$
+(확인: $4(1, 1) + 1(1, -1) = (5, 3)$)
+
+=== LA-43
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 고윳값의 합과 대각합
+문제:
+행렬 $A = \begin{pmatrix} 3 & 1 & 2 \\ 0 & 4 & 1 \\ 1 & 1 & -2 \end{pmatrix}$ 의 모든 고윳값의 합은? (중복된 고윳값은 중복된 횟수만큼 더한다.)
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $5$
+보기5: $11$
+정답: 4
+해설:
+고윳값의 합은 대각합(주대각성분의 합)과 같으므로
+$$\operatorname{tr}A = 3 + 4 + (-2) = 5$$
+(⑤의 $11$ 은 모든 성분의 합이다.)
+
+=== LA-44
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 차원 정리
+문제:
+$5 \times 7$ 행렬 $A$ 의 계수(rank)가 $3$ 일 때, 영공간 $N(A) = \{\mathbf{x} \in \mathbb{R}^7 \mid A\mathbf{x} = \mathbf{0}\}$ 의 차원은?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 5
+해설:
+차원 정리(rank-nullity 정리)에 의해 $\operatorname{rank} A + \dim N(A) = (\text{열의 개수}) = 7$ 이므로
+$$\dim N(A) = 7 - 3 = 4$$
+(행의 개수 $5$ 에서 빼면 ③이 되어 틀린다.)
+
+=== LA-45
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 스칼라 정사영
+문제:
+벡터 $\mathbf{b} = (3,\,0,\,6)$ 의 벡터 $\mathbf{a} = (1,\,2,\,2)$ 방향으로의 스칼라 정사영 $\operatorname{comp}_{\mathbf{a}}\mathbf{b} = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\|}$ 의 값은?
+보기1: $3$
+보기2: $5$
+보기3: $9$
+보기4: $15$
+보기5: $45$
+정답: 2
+해설:
+$\mathbf{a} \cdot \mathbf{b} = 3 + 0 + 12 = 15$, $\|\mathbf{a}\| = \sqrt{1 + 4 + 4} = 3$ 이므로
+$$\operatorname{comp}_{\mathbf{a}}\mathbf{b} = \frac{15}{3} = 5$$
+(④의 $15$ 는 내적의 값이다.)
+
+=== LA-46
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬의 곱의 행렬식
+문제:
+두 행렬 $A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 4 \\ 2 & 3 \end{pmatrix}$ 에 대하여 $\det(AB)$ 의 값은?
+보기1: $-25$
+보기2: $-10$
+보기3: $0$
+보기4: $10$
+보기5: $25$
+정답: 1
+해설:
+$\det(AB) = \det A \cdot \det B$ 이고 $\det A = 6 - 1 = 5$, $\det B = 3 - 8 = -5$ 이므로
+$$\det(AB) = 5 \cdot (-5) = -25$$
+($AB$ 를 직접 계산하면 $\begin{pmatrix} 4 & 11 \\ 7 & 13 \end{pmatrix}$ 이고 $52 - 77 = -25$)
+
+=== LA-47
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 3차 정사각행렬의 역행렬의 성분
+문제:
+행렬 $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}$ 의 역행렬 $A^{-1}$ 의 $(1,\,3)$ 성분은?
+보기1: $4$
+보기2: $5$
+보기3: $18$
+보기4: $20$
+보기5: $24$
+정답: 2
+해설:
+$\det A = 1(0 - 24) - 2(0 - 20) + 3(0 - 5) = 1$ 이다.
+$A^{-1} = \frac{1}{\det A}\operatorname{adj}A$ 이고, $\operatorname{adj}A$ 의 $(1, 3)$ 성분은 $A$ 의 $(3, 1)$ 여인수이다.
+$$C_{31} = (-1)^{3+1}\begin{vmatrix} 2 & 3 \\ 1 & 4 \end{vmatrix} = 8 - 3 = 5$$
+따라서 $A^{-1}$ 의 $(1, 3)$ 성분은 $\frac{5}{1} = 5$
+(참고: $A^{-1} = \begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}$)
+
+=== LA-48
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 동반행렬의 고윳값
+문제:
+행렬 $A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 6 & -11 & 6 \end{pmatrix}$ 의 고윳값을 모두 구한 것은?
+보기1: $-1,\ -2,\ -3$
+보기2: $0,\ 1,\ 6$
+보기3: $1,\ 1,\ 6$
+보기4: $-1,\ 2,\ 3$
+보기5: $1,\ 2,\ 3$
+정답: 5
+해설:
+$$\det(\lambda I - A) = \begin{vmatrix} \lambda & -1 & 0 \\ 0 & \lambda & -1 \\ -6 & 11 & \lambda - 6 \end{vmatrix} = \lambda^3 - 6\lambda^2 + 11\lambda - 6 = (\lambda - 1)(\lambda - 2)(\lambda - 3)$$
+이므로 고윳값은 $1,\ 2,\ 3$
+(확인: 합 $6 = \operatorname{tr}A$, 곱 $6 = \det A$)
+
+=== LA-49
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 4차 행렬식의 계산
+문제:
+다음 행렬 $A$ 의 행렬식의 값은?
+$$A = \begin{pmatrix} 1 & 0 & 2 & 0 \\ 0 & 3 & 0 & 1 \\ 2 & 0 & 1 & 0 \\ 0 & 1 & 0 & 2 \end{pmatrix}$$
+보기1: $-30$
+보기2: $-21$
+보기3: $-15$
+보기4: $6$
+보기5: $15$
+정답: 3
+해설:
+둘째 행과 셋째 행을 바꾸고, 둘째 열과 셋째 열을 바꾸면 (부호가 두 번 바뀌므로 행렬식은 그대로)
+$$\det A = \begin{vmatrix} 1 & 2 & 0 & 0 \\ 2 & 1 & 0 & 0 \\ 0 & 0 & 3 & 1 \\ 0 & 0 & 1 & 2 \end{vmatrix} = \begin{vmatrix} 1 & 2 \\ 2 & 1 \end{vmatrix} \cdot \begin{vmatrix} 3 & 1 \\ 1 & 2 \end{vmatrix} = (1 - 4)(6 - 1) = -15$$
+(블록 대각행렬의 행렬식은 각 블록의 행렬식의 곱이다.)
+
+=== LA-50
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 계수가 2가 되는 조건
+문제:
+행렬 $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & a \end{pmatrix}$ 의 계수(rank)가 $2$ 가 되도록 하는 상수 $a$ 의 값은?
+보기1: $2$
+보기2: $3$
+보기3: $4$
+보기4: $5$
+보기5: $6$
+정답: 4
+해설:
+행 줄임을 하면
+$$\begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 3 & a \end{pmatrix} \to \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 2 & a - 1 \end{pmatrix} \to \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & a - 5 \end{pmatrix}$$
+$a = 5$ 이면 마지막 행이 영벡터가 되어 계수가 $2$ 이다. ($a \ne 5$ 이면 계수는 $3$)
+(또는 $\det A = a - 5 = 0$ 에서 구해도 된다.)
+
+=== LA-51
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 평면 위로의 정사영
+문제:
+벡터 $\mathbf{v} = (1,\,2,\,3)$ 의 평면 $W : x + y + z = 0$ 위로의 정사영 $\operatorname{proj}_W \mathbf{v}$ 는?
+보기1: $(2,\,2,\,2)$
+보기2: $(0,\,1,\,2)$
+보기3: $(1,\,0,\,-1)$
+보기4: $(-2,\,0,\,2)$
+보기5: $(-1,\,0,\,1)$
+정답: 5
+해설:
+$W$ 의 법선벡터는 $\mathbf{n} = (1,\,1,\,1)$ 이다. $\mathbf{v}$ 에서 법선 방향 성분을 빼면 되므로
+$$\operatorname{proj}_W \mathbf{v} = \mathbf{v} - \frac{\mathbf{v} \cdot \mathbf{n}}{\mathbf{n} \cdot \mathbf{n}}\,\mathbf{n} = (1,\,2,\,3) - \frac{6}{3}(1,\,1,\,1) = (-1,\,0,\,1)$$
+(확인: $-1 + 0 + 1 = 0$ 이므로 $W$ 위의 벡터이다. ①은 법선 방향 성분이다.)
+
+=== LA-52
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 최소제곱 직선의 기울기
+문제:
+세 점 $(0,\,1)$, $(1,\,3)$, $(2,\,4)$ 에 대한 최소제곱 직선 $y = a + bx$ 의 기울기 $b$ 는?
+보기1: $1$
+보기2: $\frac{7}{6}$
+보기3: $\frac{4}{3}$
+보기4: $\frac{3}{2}$
+보기5: $2$
+정답: 4
+해설:
+$A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$, $\mathbf{y} = \begin{pmatrix} 1 \\ 3 \\ 4 \end{pmatrix}$ 라 하면 정규방정식 $A^T A \begin{pmatrix} a \\ b \end{pmatrix} = A^T \mathbf{y}$ 는
+$$\begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 8 \\ 11 \end{pmatrix}$$
+이를 풀면 $b = \frac{3 \cdot 11 - 3 \cdot 8}{3 \cdot 5 - 3 \cdot 3} = \frac{9}{6} = \frac{3}{2}$, $a = \frac{7}{6}$ 이다.
+(②의 $\frac{7}{6}$ 은 $y$절편 $a$ 이다.)
+
+=== LA-53
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 그람-슈미트 과정에서 얻는 벡터의 크기
+문제:
+벡터 $\mathbf{v}_1 = (1,\,1,\,1)$, $\mathbf{v}_2 = (1,\,2,\,3)$ 에 그람-슈미트 과정을 적용하여
+$$\mathbf{u}_1 = \mathbf{v}_1, \qquad \mathbf{u}_2 = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{u}_1}{\mathbf{u}_1 \cdot \mathbf{u}_1}\,\mathbf{u}_1$$
+을 얻었다. $\|\mathbf{u}_2\|$ 의 값은?
+보기1: $1$
+보기2: $\sqrt{\frac{3}{2}}$
+보기3: $\sqrt{2}$
+보기4: $\sqrt{3}$
+보기5: $2$
+정답: 3
+해설:
+$\mathbf{v}_2 \cdot \mathbf{u}_1 = 6$, $\mathbf{u}_1 \cdot \mathbf{u}_1 = 3$ 이므로
+$$\mathbf{u}_2 = (1,\,2,\,3) - 2(1,\,1,\,1) = (-1,\,0,\,1), \qquad \|\mathbf{u}_2\| = \sqrt{2}$$
+(확인: $\mathbf{u}_1 \cdot \mathbf{u}_2 = -1 + 0 + 1 = 0$)
+
+=== LA-54
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 고윳값과 고유벡터로 행렬 구하기
+문제:
+$2 \times 2$ 행렬 $A$ 가 고윳값 $1$ 에 대응하는 고유벡터 $(1,\,1)$ 과 고윳값 $3$ 에 대응하는 고유벡터 $(1,\,-1)$ 을 가질 때 $A$ 는?
+보기1: $\begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$
+보기2: $\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$
+보기3: $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$
+보기4: $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$
+보기5: $\begin{pmatrix} 3 & 0 \\ 0 & 1 \end{pmatrix}$
+정답: 2
+해설:
+$P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, $D = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$ 이라 하면 $A = PDP^{-1}$ 이고 $P^{-1} = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ 이므로
+$$A = \begin{pmatrix} 1 & 3 \\ 1 & -3 \end{pmatrix} \cdot \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix} = \begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$$
+(확인: $A(1, 1)^T = (1, 1)^T$, $A(1, -1)^T = (3, -3)^T$. ③은 고윳값 $1$ 과 $3$ 의 고유벡터가 서로 바뀐 경우이다.)
+
+=== LA-55
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 역행렬과 고윳값
+문제:
+$3 \times 3$ 행렬 $A$ 의 고윳값이 $1,\ 2,\ 3$ 일 때 $\det(A^{-1} + I)$ 의 값은?
+보기1: $4$
+보기2: $6$
+보기3: $8$
+보기4: $12$
+보기5: $24$
+정답: 1
+해설:
+$A$ 의 고윳값이 $\lambda$ 이면 $A^{-1} + I$ 의 고윳값은 $\frac{1}{\lambda} + 1$ 이다. 따라서 $A^{-1} + I$ 의 고윳값은 $2,\ \frac{3}{2},\ \frac{4}{3}$ 이고
+$$\det(A^{-1} + I) = 2 \cdot \frac{3}{2} \cdot \frac{4}{3} = 4$$
+(⑤의 $24$ 는 $\det(A + I) = 2 \cdot 3 \cdot 4$ 이다.)
+
+=== LA-56
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 다항식 공간의 선형변환의 행렬식
+문제:
+차수가 $3$ 이하인 다항식 전체의 공간 $P_3$ 에서 선형변환 $T(p(x)) = x\,p'(x)$ 를 생각하자. 기저 $\{1,\ x,\ x^2,\ x^3\}$ 에 대한 $T$ 의 행렬을 $[T]$ 라 할 때 $\det [T]$ 의 값은?
+보기1: $0$
+보기2: $1$
+보기3: $3$
+보기4: $6$
+보기5: $24$
+정답: 1
+해설:
+$T(1) = 0$, $T(x) = x$, $T(x^2) = 2x^2$, $T(x^3) = 3x^3$ 이므로
+$$[T] = \begin{pmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}, \qquad \det [T] = 0 \cdot 1 \cdot 2 \cdot 3 = 0$$
+(상수함수는 $T$ 에 의해 $0$ 이 되므로 $T$ 는 가역이 아니다. ④의 $6$ 은 대각합이다.)
+
+=== LA-57
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 함수공간에서 두 함수가 이루는 각
+문제:
+구간 $[0,\,1]$ 에서 연속인 함수 전체의 공간에 내적 $\langle f, g \rangle = \int_0^1 f(x)g(x)\,dx$ 가 주어져 있다. 두 함수 $f(x) = 1$, $g(x) = x$ 가 이루는 각 $\theta$ $(0 \le \theta \le \pi)$ 는?
+보기1: $0$
+보기2: $\frac{\pi}{12}$
+보기3: $\frac{\pi}{8}$
+보기4: $\frac{\pi}{6}$
+보기5: $\frac{\pi}{3}$
+정답: 4
+해설:
+$\langle f, g \rangle = \int_0^1 x\,dx = \frac{1}{2}$, $\|f\| = \sqrt{\int_0^1 1\,dx} = 1$, $\|g\| = \sqrt{\int_0^1 x^2\,dx} = \frac{1}{\sqrt{3}}$ 이므로
+$$\cos\theta = \frac{\langle f, g \rangle}{\|f\|\,\|g\|} = \frac{1/2}{1/\sqrt{3}} = \frac{\sqrt{3}}{2}$$
+따라서 $\theta = \frac{\pi}{6}$
+
+=== LA-58
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 점과 직선 사이의 거리와 정사영
+문제:
+$\mathbb{R}^3$ 에서 점 $(1,\,2,\,3)$ 과 원점을 지나고 방향벡터가 $(1,\,1,\,1)$ 인 직선 사이의 거리는?
+보기1: $0$
+보기2: $\frac{\sqrt{2}}{2}$
+보기3: $1$
+보기4: $\sqrt{\frac{3}{2}}$
+보기5: $\sqrt{2}$
+정답: 5
+해설:
+$\mathbf{v} = (1, 2, 3)$ 의 직선 위로의 정사영은 $\frac{\mathbf{v} \cdot \mathbf{a}}{\mathbf{a} \cdot \mathbf{a}}\,\mathbf{a} = \frac{6}{3}(1, 1, 1) = (2,\,2,\,2)$ 이다.
+거리는 수직 성분의 크기이므로
+$$\|(1,\,2,\,3) - (2,\,2,\,2)\| = \|(-1,\,0,\,1)\| = \sqrt{2}$$
+
+=== LA-59
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 직교여공간의 차원
+문제:
+$\mathbb{R}^4$ 의 부분공간 $W = \operatorname{span}\{(1,\,1,\,0,\,0),\ (0,\,1,\,1,\,0)\}$ 의 직교여공간 $W^{\perp}$ 의 차원은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $8$
+정답: 2
+해설:
+두 벡터는 서로 상수배가 아니므로 일차독립이고 $\dim W = 2$ 이다.
+$\dim W + \dim W^{\perp} = 4$ 이므로 $\dim W^{\perp} = 2$
+(직접 구하면 $W^{\perp} = \operatorname{span}\{(1,\,-1,\,1,\,0),\ (0,\,0,\,0,\,1)\}$ 이다.)
+
+=== LA-60
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 양의 정부호 행렬의 조건
+문제:
+행렬 $A = \begin{pmatrix} 2 & k \\ k & 8 \end{pmatrix}$ 가 양의 정부호(positive definite)가 되도록 하는 정수 $k$ 의 최댓값은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $8$
+정답: 3
+해설:
+대칭행렬이 양의 정부호일 필요충분조건은 모든 선행 주소행렬식이 양수인 것이다.
+$$2 > 0, \qquad \det A = 16 - k^2 > 0$$
+에서 $-4 < k < 4$ 이므로 정수 $k$ 의 최댓값은 $3$
+($k = 4$ 이면 $\det A = 0$ 이 되어 양의 준정부호일 뿐 양의 정부호가 아니다.)
+
+=== LA-61
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 이차형식의 최솟값
+문제:
+$x^2 + y^2 = 1$ 일 때 이차형식 $Q(x, y) = x^2 + 4xy + y^2$ 의 최솟값은?
+보기1: $-3$
+보기2: $-2$
+보기3: $-1$
+보기4: $0$
+보기5: $1$
+정답: 3
+해설:
+$Q(\mathbf{x}) = \mathbf{x}^T A\,\mathbf{x}$, $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ 이고 $A$ 의 고윳값은 $(1 - \lambda)^2 - 4 = 0$ 에서 $3,\ -1$ 이다.
+단위원 위에서 $Q$ 의 최솟값은 가장 작은 고윳값 $-1$ 이다. (고유벡터 $\frac{1}{\sqrt{2}}(1, -1)$ 에서)
+(고윳값의 부호가 다르므로 $Q$ 는 부정부호이다.)
+
+=== LA-62
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 회전변환의 거듭제곱
+문제:
+행렬 $R = \begin{pmatrix} \cos 30^\circ & -\sin 30^\circ \\ \sin 30^\circ & \cos 30^\circ \end{pmatrix}$ 에 대하여 $R^4$ 의 $(1,\,1)$ 성분은?
+보기1: $-1$
+보기2: $-\frac{1}{2}$
+보기3: $0$
+보기4: $\frac{1}{2}$
+보기5: $\frac{\sqrt{3}}{2}$
+정답: 2
+해설:
+$R$ 은 원점을 중심으로 $30^\circ$ 회전하는 변환의 행렬이므로 $R^4$ 은 $120^\circ$ 회전의 행렬이다.
+$$R^4 = \begin{pmatrix} \cos 120^\circ & -\sin 120^\circ \\ \sin 120^\circ & \cos 120^\circ \end{pmatrix}$$
+따라서 $(1, 1)$ 성분은 $\cos 120^\circ = -\frac{1}{2}$
+
+=== LA-63
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 하우스홀더 반사 행렬의 대각합
+문제:
+$\mathbf{u} = \frac{1}{3}(1,\,2,\,2)^T$ 일 때 행렬 $H = I - 2\mathbf{u}\mathbf{u}^T$ ($I$ 는 $3 \times 3$ 단위행렬)의 대각합 $\operatorname{tr}H$ 의 값은?
+보기1: $-3$
+보기2: $-1$
+보기3: $0$
+보기4: $1$
+보기5: $3$
+정답: 4
+해설:
+$\|\mathbf{u}\| = 1$ 이므로 $\operatorname{tr}(\mathbf{u}\mathbf{u}^T) = \mathbf{u}^T\mathbf{u} = 1$ 이다. 따라서
+$$\operatorname{tr}H = \operatorname{tr}I - 2\operatorname{tr}(\mathbf{u}\mathbf{u}^T) = 3 - 2 = 1$$
+($H$ 는 $\mathbf{u}$ 에 수직인 평면에 대한 반사이므로 고윳값이 $-1,\ 1,\ 1$ 이다. 합 $1$, 곱 $\det H = -1$)
+
+=== LA-64
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 멱영행렬을 이용한 역행렬
+문제:
+행렬 $A = \begin{pmatrix} 0 & 1 & 2 \\ 0 & 0 & 3 \\ 0 & 0 & 0 \end{pmatrix}$ 에 대하여 $(I - A)^{-1}$ 은?
+보기1: $\begin{pmatrix} 1 & 1 & 5 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}$
+보기2: $\begin{pmatrix} 1 & 1 & 2 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}$
+보기3: $\begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}$
+보기4: $\begin{pmatrix} 1 & -1 & -2 \\ 0 & 1 & -3 \\ 0 & 0 & 1 \end{pmatrix}$
+보기5: $\begin{pmatrix} 1 & 1 & 8 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}$
+정답: 1
+해설:
+$A^2 = \begin{pmatrix} 0 & 0 & 3 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$, $A^3 = O$ 이다. $(I - A)(I + A + A^2) = I - A^3 = I$ 이므로
+$$(I - A)^{-1} = I + A + A^2 = \begin{pmatrix} 1 & 1 & 5 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{pmatrix}$$
+(②는 $A^2$ 을 빠뜨린 $I + A$, ④는 $I - A$ 이다.)
+
+=== LA-65
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 해가 무수히 많을 조건
+문제:
+다음 연립방정식의 해가 무수히 많도록 하는 상수 $a$, $b$ 에 대하여 $a + b$ 의 값은?
+$$\begin{cases} x + y + z = 1 \\ x + 2y + 3z = 2 \\ 2x + 3y + az = b \end{cases}$$
+보기1: $3$
+보기2: $4$
+보기3: $5$
+보기4: $6$
+보기5: $7$
+정답: 5
+해설:
+첨가행렬에서 셋째 행에서 첫째 행과 둘째 행을 빼면
+$$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 2 \\ 0 & 0 & a - 4 & b - 3 \end{array}\right)$$
+해가 무수히 많으려면 셋째 행이 $0 = 0$ 이 되어야 하므로 $a = 4$, $b = 3$ 이다. 따라서 $a + b = 7$
+($a = 4$, $b \ne 3$ 이면 해가 없고, $a \ne 4$ 이면 해가 하나뿐이다.)
+
+=== LA-66
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 방데르몽드 행렬식
+문제:
+다음 행렬식의 값은?
+$$\begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 1 & 4 & 9 \end{vmatrix}$$
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $6$
+보기5: $12$
+정답: 2
+해설:
+방데르몽드 행렬식 $\begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{vmatrix} = (b - a)(c - a)(c - b)$ 의 전치이므로 ($a = 1$, $b = 2$, $c = 3$)
+$$(2 - 1)(3 - 1)(3 - 2) = 2$$
+(여인수 전개로 계산해도 $1(18 - 12) - 1(9 - 3) + 1(4 - 2) = 6 - 6 + 2 = 2$)
+
+=== LA-67
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 블록 삼각행렬의 행렬식
+문제:
+다음 행렬 $M$ 의 행렬식의 값은?
+$$M = \begin{pmatrix} 2 & 1 & 5 & 6 \\ 1 & 1 & 7 & 8 \\ 0 & 0 & 3 & 2 \\ 0 & 0 & 1 & 4 \end{pmatrix}$$
+보기1: $1$
+보기2: $3$
+보기3: $5$
+보기4: $7$
+보기5: $10$
+정답: 5
+해설:
+$M = \begin{pmatrix} A & B \\ O & C \end{pmatrix}$ 꼴의 블록 상삼각행렬이므로 $\det M = \det A \cdot \det C$ 이다.
+$$\det A = \begin{vmatrix} 2 & 1 \\ 1 & 1 \end{vmatrix} = 1, \qquad \det C = \begin{vmatrix} 3 & 2 \\ 1 & 4 \end{vmatrix} = 10$$
+따라서 $\det M = 10$ (오른쪽 위의 블록 $B$ 는 행렬식에 영향을 주지 않는다.)
+
+=== LA-68
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 직선 위로의 정사영 행렬
+문제:
+$\mathbb{R}^2$ 에서 벡터 $(1,\,2)$ 로 생성되는 직선 위로의 정사영을 나타내는 행렬은?
+보기1: $\frac{1}{5}\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$
+보기2: $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$
+보기3: $\frac{1}{5}\begin{pmatrix} 4 & -2 \\ -2 & 1 \end{pmatrix}$
+보기4: $\frac{1}{\sqrt{5}}\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$
+보기5: $\frac{1}{5}\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$
+정답: 1
+해설:
+$\mathbf{a} = (1, 2)^T$ 방향의 직선 위로의 정사영 행렬은 $P = \frac{\mathbf{a}\mathbf{a}^T}{\mathbf{a}^T\mathbf{a}}$ 이므로
+$$P = \frac{1}{5}\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$$
+(확인: $P^2 = P$, $P\mathbf{a} = \mathbf{a}$. ③은 $\mathbf{a}$ 에 수직인 직선 위로의 정사영 행렬 $I - P$ 이다.)
+
+=== LA-69
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 반대칭행렬 공간의 차원
+문제:
+$A^T = -A$ 를 만족시키는 $3 \times 3$ 실행렬(반대칭행렬) 전체의 벡터공간의 차원은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $6$
+보기5: $9$
+정답: 3
+해설:
+$A^T = -A$ 이면 대각성분은 $a_{ii} = -a_{ii}$ 에서 모두 $0$ 이고, $a_{ji} = -a_{ij}$ 이므로 대각선 위쪽의 성분 $a_{12}$, $a_{13}$, $a_{23}$ 만 자유롭게 정할 수 있다.
+$$A = \begin{pmatrix} 0 & a & b \\ -a & 0 & c \\ -b & -c & 0 \end{pmatrix}$$
+따라서 차원은 $3$ (일반적으로 $n \times n$ 반대칭행렬 공간의 차원은 $\frac{n(n - 1)}{2}$, 대칭행렬은 $\frac{n(n + 1)}{2}$)
+
+=== LA-70
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 행렬다항식의 대각합
+문제:
+$3 \times 3$ 행렬 $A$ 의 고윳값이 $-1,\ 2,\ 3$ 일 때 $\operatorname{tr}(A^2 + A)$ 의 값은?
+보기1: $0$
+보기2: $4$
+보기3: $14$
+보기4: $18$
+보기5: $72$
+정답: 4
+해설:
+$A$ 의 고윳값이 $\lambda$ 이면 $A^2 + A$ 의 고윳값은 $\lambda^2 + \lambda$ 이므로 $0,\ 6,\ 12$ 이다.
+대각합은 고윳값의 합이므로 $\operatorname{tr}(A^2 + A) = 0 + 6 + 12 = 18$
+(③의 $14$ 는 $\operatorname{tr}(A^2)$, ②의 $4$ 는 $\operatorname{tr}A$ 이다. $\operatorname{tr}(A^2) + \operatorname{tr}A = 18$ 로 구해도 된다.)
+
+=== LA-71
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 계수 1 행렬을 더한 행렬의 행렬식
+문제:
+$\mathbf{u} = (1,\,2,\,3)^T$, $\mathbf{v} = (1,\,0,\,1)^T$ 일 때 $\det(I + \mathbf{u}\mathbf{v}^T)$ 의 값은? (단, $I$ 는 $3 \times 3$ 단위행렬)
+보기1: $1$
+보기2: $2$
+보기3: $4$
+보기4: $5$
+보기5: $6$
+정답: 4
+해설:
+$\mathbf{u}\mathbf{v}^T$ 는 계수가 $1$ 이므로 고윳값은 $\mathbf{v}^T\mathbf{u}$ 와 $0,\ 0$ 이다. $\mathbf{v}^T\mathbf{u} = 1 + 0 + 3 = 4$ 이므로 $I + \mathbf{u}\mathbf{v}^T$ 의 고윳값은 $5,\ 1,\ 1$ 이다.
+$$\det(I + \mathbf{u}\mathbf{v}^T) = 1 + \mathbf{v}^T\mathbf{u} = 5$$
+(직접 계산: $I + \mathbf{u}\mathbf{v}^T = \begin{pmatrix} 2 & 0 & 1 \\ 2 & 1 & 2 \\ 3 & 0 & 4 \end{pmatrix}$ 의 행렬식은 $2 \cdot 4 - 1 \cdot 3 = 5$)
+
+=== LA-72
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 마르코프 연쇄의 정상상태
+문제:
+전이행렬 $P = \begin{pmatrix} 0.9 & 0.2 \\ 0.1 & 0.8 \end{pmatrix}$ 에 대하여 $P\mathbf{x} = \mathbf{x}$ 이고 성분의 합이 $1$ 인 정상상태 벡터 $\mathbf{x} = (x_1,\,x_2)^T$ 의 $x_1$ 의 값은?
+보기1: $\frac{2}{3}$
+보기2: $\frac{3}{4}$
+보기3: $\frac{4}{5}$
+보기4: $\frac{5}{6}$
+보기5: $\frac{9}{10}$
+정답: 1
+해설:
+$(P - I)\mathbf{x} = \mathbf{0}$ 에서 $-0.1x_1 + 0.2x_2 = 0$, 즉 $x_1 = 2x_2$ 이다.
+$x_1 + x_2 = 1$ 이므로 $x_1 = \frac{2}{3}$, $x_2 = \frac{1}{3}$
+(고윳값 $1$ 에 대응하는 고유벡터를 성분의 합이 $1$ 이 되도록 정한 것이다.)
+
+=== LA-73
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: LU 분해
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix}$ 를 행 교환 없이 가우스 소거하여 $A = LU$ ($L$ 은 대각성분이 $1$ 인 하삼각행렬, $U$ 는 상삼각행렬)로 분해할 때 $U$ 의 $(3,\,3)$ 성분은?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 3
+해설:
+둘째 행에서 첫째 행의 $2$ 배, 셋째 행에서 첫째 행의 $4$ 배를 빼면
+$$\begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 3 & 5 \end{pmatrix} \to \begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix} = U$$
+(셋째 행에서 둘째 행의 $3$ 배를 뺐다.) 따라서 $U$ 의 $(3, 3)$ 성분은 $2$ 이다.
+(이때 $L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{pmatrix}$ 이고, $\det A = 2 \cdot 1 \cdot 2 = 4$)
+
+=== LA-74
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 계수 1 행렬의 고윳값
+문제:
+$\mathbf{u} = (1,\,2,\,2)^T$ 일 때 $3 \times 3$ 행렬 $A = \mathbf{u}\mathbf{u}^T$ 의 고윳값 중 $0$ 이 아닌 것은?
+보기1: $0$
+보기2: $1$
+보기3: $3$
+보기4: $5$
+보기5: $9$
+정답: 5
+해설:
+$A\mathbf{u} = \mathbf{u}(\mathbf{u}^T\mathbf{u}) = \|\mathbf{u}\|^2\,\mathbf{u} = 9\mathbf{u}$ 이므로 $9$ 는 고윳값이다.
+또 $\mathbf{u}$ 에 수직인 벡터 $\mathbf{w}$ 에 대해서는 $A\mathbf{w} = \mathbf{u}(\mathbf{u}^T\mathbf{w}) = \mathbf{0}$ 이므로 나머지 고윳값은 $0,\ 0$ 이다.
+(확인: 고윳값의 합 $9 = \operatorname{tr}A = 1 + 4 + 4$. ③의 $3$ 은 $\|\mathbf{u}\|$ 이다.)
+
+=== LA-75
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 좌표벡터로부터 벡터 구하기
+문제:
+$\mathbb{R}^2$ 의 기저 $B = \{(1,\,2),\ (3,\,1)\}$ 에 대하여 $[\mathbf{v}]_B = (2,\,3)$ 일 때 벡터 $\mathbf{v}$ 는?
+보기1: $(2,\,3)$
+보기2: $(11,\,7)$
+보기3: $(8,\,7)$
+보기4: $(7,\,11)$
+보기5: $(5,\,3)$
+정답: 2
+해설:
+$[\mathbf{v}]_B = (2, 3)$ 은 $\mathbf{v} = 2(1,\,2) + 3(3,\,1)$ 이라는 뜻이므로
+$$\mathbf{v} = (2 + 9,\ 4 + 3) = (11,\,7)$$
+(①은 표준기저에 대한 좌표와 혼동한 것이고, ④는 성분의 순서를 바꾼 것이다.)
+
+=== LA-76
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 크라메르 공식
+문제:
+연립방정식 $\begin{cases} x + 2y = 5 \\ 3x + 4y = 6 \end{cases}$ 의 해에서 $y$ 의 값은?
+보기1: $-\frac{9}{2}$
+보기2: $-4$
+보기3: $1$
+보기4: $4$
+보기5: $\frac{9}{2}$
+정답: 5
+해설:
+계수행렬의 행렬식은 $D = \begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix} = -2$ 이고, 크라메르 공식에 의해
+$$y = \frac{1}{D}\begin{vmatrix} 1 & 5 \\ 3 & 6 \end{vmatrix} = \frac{6 - 15}{-2} = \frac{9}{2}$$
+(같은 방법으로 $x = \frac{1}{D}\begin{vmatrix} 5 & 2 \\ 6 & 4 \end{vmatrix} = \frac{8}{-2} = -4$ 이다. ②는 $x$ 의 값이다.)
+
+=== LA-77
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대각성분이 같은 행렬의 행렬식
+문제:
+주대각성분이 모두 $2$ 이고 나머지 성분이 모두 $1$ 인 $4 \times 4$ 행렬 $A$ 의 행렬식의 값은?
+보기1: $5$
+보기2: $8$
+보기3: $16$
+보기4: $24$
+보기5: $81$
+정답: 1
+해설:
+$A = I + J$ ($J$ 는 모든 성분이 $1$ 인 $4 \times 4$ 행렬)로 쓸 수 있다.
+$J$ 는 계수가 $1$ 이고 $J(1, 1, 1, 1)^T = 4(1, 1, 1, 1)^T$ 이므로 $J$ 의 고윳값은 $4,\ 0,\ 0,\ 0$ 이다.
+따라서 $A = I + J$ 의 고윳값은 $5,\ 1,\ 1,\ 1$ 이고 $\det A = 5$
+(③의 $16$ 은 주대각성분만 곱한 잘못된 값이다.)
+
+=== LA-78
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 가장 큰 특잇값
+문제:
+행렬 $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$ 의 가장 큰 특잇값(singular value)은?
+보기1: $\sqrt{5}$
+보기2: $3\sqrt{5}$
+보기3: $5\sqrt{2}$
+보기4: $9$
+보기5: $45$
+정답: 2
+해설:
+특잇값은 $A^T A$ 의 고윳값의 양의 제곱근이다.
+$$A^T A = \begin{pmatrix} 3 & 4 \\ 0 & 5 \end{pmatrix}\begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix} = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$$
+의 고윳값은 $25 \pm 20$, 즉 $45,\ 5$ 이므로 특잇값은 $\sqrt{45} = 3\sqrt{5}$, $\sqrt{5}$ 이다.
+따라서 가장 큰 특잇값은 $3\sqrt{5}$ (⑤의 $45$ 는 $A^T A$ 의 고윳값이다. 참고: $A$ 의 고윳값은 $3,\ 5$ 로 특잇값과 다르다.)
+
+=== LA-79
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 역행렬의 대각합
+문제:
+$3 \times 3$ 행렬 $A$ 의 고윳값이 $1,\ 2,\ 4$ 일 때 $\operatorname{tr}(A^{-1})$ 의 값은?
+보기1: $\frac{1}{8}$
+보기2: $\frac{1}{4}$
+보기3: $1$
+보기4: $\frac{7}{4}$
+보기5: $7$
+정답: 4
+해설:
+$A$ 의 고윳값이 $\lambda$ 이면 $A^{-1}$ 의 고윳값은 $\frac{1}{\lambda}$ 이므로 $A^{-1}$ 의 고윳값은 $1,\ \frac{1}{2},\ \frac{1}{4}$ 이다.
+$$\operatorname{tr}(A^{-1}) = 1 + \frac{1}{2} + \frac{1}{4} = \frac{7}{4}$$
+(①의 $\frac{1}{8}$ 은 $\det(A^{-1})$, ⑤의 $7$ 은 $\operatorname{tr}A$ 이다.)
+
+=== LA-80
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 최소다항식의 차수
+문제:
+다음 행렬 $A$ 의 최소다항식의 차수는?
+$$A = \begin{pmatrix} 2 & 1 & 0 & 0 \\ 0 & 2 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}$$
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $5$
+정답: 3
+해설:
+특성다항식은 $(x - 2)^3(x - 3)$ 이다. 고윳값 $2$ 에 대한 조르당 블록은 크기 $2$ 와 $1$ 이고, 가장 큰 블록의 크기가 $2$ 이므로 최소다항식은
+$$m(x) = (x - 2)^2(x - 3)$$
+이다. (실제로 $(A - 2I)(A - 3I) \ne O$, $(A - 2I)^2(A - 3I) = O$) 따라서 차수는 $3$
+
+=== LA-81
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대각행렬과 교환 가능한 행렬의 공간
+문제:
+$A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$ 일 때 $AB = BA$ 를 만족시키는 $3 \times 3$ 행렬 $B$ 전체의 벡터공간의 차원은?
+보기1: $5$
+보기2: $6$
+보기3: $7$
+보기4: $8$
+보기5: $9$
+정답: 1
+해설:
+$A = \operatorname{diag}(1, 1, 2)$ 이므로 $(AB)_{ij} = a_i b_{ij}$, $(BA)_{ij} = b_{ij} a_j$ 이다.
+$AB = BA$ 이면 $(a_i - a_j)b_{ij} = 0$ 이므로, $a_i \ne a_j$ 인 위치 $(1, 3)$, $(2, 3)$, $(3, 1)$, $(3, 2)$ 의 성분은 $0$ 이어야 한다.
+$$B = \begin{pmatrix} * & * & 0 \\ * & * & 0 \\ 0 & 0 & * \end{pmatrix}$$
+따라서 자유롭게 정할 수 있는 성분은 $4 + 1 = 5$ 개이고 차원은 $5$
+
+=== LA-82
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대칭행렬을 이용한 이차형식의 최댓값
+문제:
+$x^2 + y^2 + z^2 = 1$ 일 때 $Q = 2xy + 2yz + 2zx$ 의 최댓값은?
+보기1: $-1$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $6$
+정답: 3
+해설:
+$Q = \mathbf{x}^T A\,\mathbf{x}$, $A = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} = J - I$ ($J$ 는 모든 성분이 $1$ 인 행렬)이다.
+$J$ 의 고윳값은 $3,\ 0,\ 0$ 이므로 $A$ 의 고윳값은 $2,\ -1,\ -1$ 이다.
+단위구면 위에서 $Q$ 의 최댓값은 가장 큰 고윳값 $2$ 이다. (최솟값은 $-1$, $\mathbf{x} = \frac{1}{\sqrt{3}}(1, 1, 1)$ 에서 최대)
+
+=== LA-83
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 행렬지수함수의 대각합
+문제:
+$2 \times 2$ 행렬 $A$ 의 고윳값이 $\ln 2$, $\ln 3$ 일 때 행렬지수함수 $e^A = \sum_{k=0}^{\infty} \frac{A^k}{k!}$ 의 대각합 $\operatorname{tr}(e^A)$ 의 값은?
+보기1: $\ln 6$
+보기2: $5$
+보기3: $6$
+보기4: $8$
+보기5: $e^5$
+정답: 2
+해설:
+$A$ 의 고윳값이 $\lambda$ 이면 $e^A$ 의 고윳값은 $e^{\lambda}$ 이다. ($A = PDP^{-1}$ 이면 $e^A = Pe^D P^{-1}$)
+따라서 $e^A$ 의 고윳값은 $e^{\ln 2} = 2$, $e^{\ln 3} = 3$ 이고 $\operatorname{tr}(e^A) = 2 + 3 = 5$
+(③의 $6$ 은 $\det(e^A) = e^{\operatorname{tr}A}$ 의 값이다.)
+
+=== LA-84
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 평행이동 변환과 계수
+문제:
+차수가 $3$ 이하인 다항식 전체의 공간 $P_3$ 에서 선형변환 $T(p(x)) = p(x + 1)$ 을 생각하자. 선형변환 $T - I$ 의 계수(rank)는? (단, $I$ 는 항등변환)
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 4
+해설:
+$(T - I)(p) = p(x + 1) - p(x)$ 이다. $p$ 가 $k$ 차 다항식 $(k \ge 1)$ 이면 $p(x + 1) - p(x)$ 는 $(k - 1)$ 차 다항식이고, 상수함수는 $0$ 으로 간다.
+따라서 $\ker(T - I)$ 는 상수함수 전체로 $1$ 차원이고, 차원 정리에 의해
+$$\operatorname{rank}(T - I) = \dim P_3 - 1 = 4 - 1 = 3$$
+(그래서 $T$ 의 고윳값은 $1$ 뿐이고 고유공간이 $1$ 차원이므로 $T$ 는 대각화할 수 없다.)
+
+=== LA-85
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 삼중대각행렬의 행렬식
+문제:
+주대각성분이 모두 $2$, 바로 위와 바로 아래의 성분이 모두 $-1$, 나머지 성분이 $0$ 인 $5 \times 5$ 행렬 $A_5$ 의 행렬식의 값은?
+$$A_5 = \begin{pmatrix} 2 & -1 & 0 & 0 & 0 \\ -1 & 2 & -1 & 0 & 0 \\ 0 & -1 & 2 & -1 & 0 \\ 0 & 0 & -1 & 2 & -1 \\ 0 & 0 & 0 & -1 & 2 \end{pmatrix}$$
+보기1: $1$
+보기2: $2$
+보기3: $4$
+보기4: $5$
+보기5: $6$
+정답: 5
+해설:
+$D_n = \det A_n$ 이라 하고 첫째 행에 대하여 전개하면 점화식 $D_n = 2D_{n-1} - D_{n-2}$ 를 얻는다.
+$D_1 = 2$, $D_2 = 4 - 1 = 3$ 이므로 $D_3 = 4$, $D_4 = 5$, $D_5 = 6$ 이다. (일반적으로 $D_n = n + 1$)
+
+=== LA-86
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 다항식에 대한 그람-슈미트 과정
+문제:
+내적 $\langle f, g \rangle = \int_{-1}^{1} f(x)g(x)\,dx$ 에 대하여 $1,\ x,\ x^2$ 에 그람-슈미트 과정을 적용할 때 세 번째로 얻는 (최고차항의 계수가 $1$ 인) 다항식은?
+보기1: $x^2$
+보기2: $x^2 - 1$
+보기3: $x^2 - \frac{1}{2}$
+보기4: $x^2 - \frac{1}{3}$
+보기5: $x^2 - x$
+정답: 4
+해설:
+$p_0 = 1$, $p_1 = x$ ($\langle x, 1 \rangle = 0$ 이므로 그대로) 이다.
+$$p_2 = x^2 - \frac{\langle x^2, 1 \rangle}{\langle 1, 1 \rangle} \cdot 1 - \frac{\langle x^2, x \rangle}{\langle x, x \rangle}\,x = x^2 - \frac{2/3}{2} - 0 = x^2 - \frac{1}{3}$$
+(이 다항식들은 상수배를 제외하면 르장드르 다항식 $P_0$, $P_1$, $P_2 = \frac{3x^2 - 1}{2}$ 이다.)
+
+=== LA-87
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 최소제곱해
+문제:
+연립방정식 $A\mathbf{x} = \mathbf{b}$, $A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{pmatrix}$, $\mathbf{b} = \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ 는 해가 없다. 이 연립방정식의 최소제곱해 $\hat{\mathbf{x}}$ 는?
+보기1: $(1,\,1)$
+보기2: $(0,\,0)$
+보기3: $\left(\frac{1}{2},\,\frac{1}{2}\right)$
+보기4: $\left(\frac{2}{3},\,\frac{2}{3}\right)$
+보기5: $\left(\frac{1}{3},\,\frac{1}{3}\right)$
+정답: 5
+해설:
+정규방정식 $A^T A\,\hat{\mathbf{x}} = A^T\mathbf{b}$ 를 푼다.
+$$A^T A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad A^T\mathbf{b} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$$
+$2x + y = 1$, $x + 2y = 1$ 에서 $x = y = \frac{1}{3}$ 이므로 $\hat{\mathbf{x}} = \left(\frac{1}{3},\,\frac{1}{3}\right)$
+
+=== LA-88
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 이계도함수 변환의 영공간
+문제:
+차수가 $4$ 이하인 다항식 전체의 공간 $P_4$ 에서 선형변환 $D^2(p) = p''$ 의 영공간(핵)의 차원은?
+보기1: $2$
+보기2: $3$
+보기3: $4$
+보기4: $5$
+보기5: $6$
+정답: 1
+해설:
+$p'' = 0$ 인 다항식은 일차 이하의 다항식 $a + bx$ 이므로 $\ker D^2 = \operatorname{span}\{1,\ x\}$ 이고 차원은 $2$ 이다.
+(차원 정리: $\dim P_4 = 5$ 이고 $D^2$ 의 치역은 $\operatorname{span}\{1, x, x^2\}$ 으로 $3$ 차원이므로 $5 - 3 = 2$)
+
+=== LA-89
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 제곱하면 음의 단위행렬이 되는 행렬
+문제:
+실수를 성분으로 하는 $2 \times 2$ 행렬 $A$ 가 $A^2 = -I$ 를 만족시킬 때 $\det A$ 의 값은?
+보기1: $-1$
+보기2: $0$
+보기3: $1$
+보기4: $2$
+보기5: $4$
+정답: 3
+해설:
+$\det(A^2) = (\det A)^2 = \det(-I) = (-1)^2 = 1$ 이므로 $\det A = \pm 1$ 이다.
+$A$ 의 고윳값 $\lambda$ 는 $\lambda^2 = -1$ 을 만족시키므로 $\pm i$ 중 하나이고, 실행렬의 복소 고윳값은 켤레로 함께 나타나므로 고윳값은 $i,\ -i$ 이다.
+따라서 $\det A = i \cdot (-i) = 1$ (예: $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$)
+
+=== LA-90
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 정사영 행렬의 대각합
+문제:
+$4 \times 2$ 행렬 $A$ 의 두 열이 일차독립일 때, $A$ 의 열공간 위로의 정사영 행렬 $P = A(A^T A)^{-1}A^T$ 의 대각합 $\operatorname{tr}P$ 의 값은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $8$
+정답: 2
+해설:
+$P$ 는 정사영 행렬이므로 $P^2 = P$ 이고 고윳값은 $0$ 또는 $1$ 이다. 고윳값 $1$ 의 고유공간은 열공간 $\operatorname{Col}A$ ($2$ 차원)이므로
+$$\operatorname{tr}P = (\text{고윳값 } 1 \text{ 의 개수}) = \operatorname{rank}P = 2$$
+(또는 $\operatorname{tr}\left(A(A^T A)^{-1}A^T\right) = \operatorname{tr}\left((A^T A)^{-1}A^T A\right) = \operatorname{tr}I_2 = 2$)
+
+=== LA-91
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 특성다항식 구하기
+문제:
+행렬 $A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 3 & 1 \\ 1 & 0 & 2 \end{pmatrix}$ 의 특성다항식 $\det(\lambda I - A)$ 는?
+보기1: $\lambda^3 - 6\lambda^2 + 11\lambda + 8$
+보기2: $\lambda^3 - 6\lambda^2 + 11\lambda - 8$
+보기3: $\lambda^3 + 6\lambda^2 + 11\lambda - 8$
+보기4: $\lambda^3 - 6\lambda^2 + 8\lambda - 11$
+보기5: $\lambda^3 - 5\lambda^2 + 11\lambda - 8$
+정답: 2
+해설:
+$3 \times 3$ 행렬의 특성다항식은 $\lambda^3 - (\operatorname{tr}A)\lambda^2 + (\text{주소행렬식의 합})\lambda - \det A$ 이다.
+- $\operatorname{tr}A = 1 + 3 + 2 = 6$
+- $2 \times 2$ 주소행렬식의 합: $\begin{vmatrix} 1 & 2 \\ 0 & 3 \end{vmatrix} + \begin{vmatrix} 1 & 0 \\ 1 & 2 \end{vmatrix} + \begin{vmatrix} 3 & 1 \\ 0 & 2 \end{vmatrix} = 3 + 2 + 6 = 11$
+- $\det A = 1(6 - 0) - 2(0 - 1) + 0 = 8$
+따라서 $\det(\lambda I - A) = \lambda^3 - 6\lambda^2 + 11\lambda - 8$
+
+=== LA-92
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대칭행렬의 가장 작은 고윳값
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$ 의 가장 작은 고윳값은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $6$
+정답: 1
+해설:
+$A = I + J$ ($J$ 는 모든 성분이 $1$ 인 $3 \times 3$ 행렬)이고 $J$ 의 고윳값은 $3,\ 0,\ 0$ 이므로 $A$ 의 고윳값은 $4,\ 1,\ 1$ 이다.
+따라서 가장 작은 고윳값은 $1$ (고유벡터는 $(1, -1, 0)$, $(1, 0, -1)$ 등 성분의 합이 $0$ 인 벡터)
+(확인: 고윳값의 합 $4 + 1 + 1 = 6 = \operatorname{tr}A$, 곱 $4 = \det A$)
+
+=== LA-93
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 케일리-해밀턴 정리를 이용한 역행렬
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$ 의 역행렬을 $A^{-1} = aA + bI$ 로 나타낼 때 $(a,\,b)$ 는?
+보기1: $\left(\frac{1}{5},\,-1\right)$
+보기2: $\left(-\frac{1}{5},\,-1\right)$
+보기3: $\left(\frac{1}{5},\,1\right)$
+보기4: $(-1,\,5)$
+보기5: $\left(-\frac{1}{5},\,1\right)$
+정답: 5
+해설:
+$\operatorname{tr}A = 5$, $\det A = 5$ 이므로 케일리-해밀턴 정리에 의해 $A^2 - 5A + 5I = O$ 이다.
+$A(A - 5I) = -5I$ 이므로
+$$A^{-1} = -\frac{1}{5}(A - 5I) = -\frac{1}{5}A + I$$
+따라서 $(a, b) = \left(-\frac{1}{5},\,1\right)$
+(확인: $-\frac{1}{5}\begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix} + I = \frac{1}{5}\begin{pmatrix} 3 & -1 \\ -1 & 2 \end{pmatrix}$ 는 $A^{-1}$ 과 같다.)
+
+=== LA-94
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 전치행렬과의 곱의 고윳값
+문제:
+행렬 $A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}$ 에 대하여 $3 \times 3$ 행렬 $A^T A$ 의 모든 고윳값의 합은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $6$
+정답: 4
+해설:
+$AA^T = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 의 고윳값은 $3,\ 1$ 이다. $A^T A$ 와 $AA^T$ 는 $0$ 이 아닌 고윳값이 같고, $A^T A$ 는 $3 \times 3$ 이며 계수가 $2$ 이므로 고윳값은 $3,\ 1,\ 0$ 이다.
+따라서 합은 $4$ (= $\operatorname{tr}(A^T A)$ = $A$ 의 모든 성분의 제곱의 합 $1 + 1 + 1 + 1$)
+
+=== LA-95
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대칭행렬의 직교대각화
+문제:
+대칭행렬 $A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$ 에 대하여 $Q^T A Q = \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix}$ 를 만족시키는 직교행렬 $Q$ 는?
+보기1: $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$
+보기2: $\frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$
+보기3: $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$
+보기4: $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}$
+보기5: $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}$
+정답: 3
+해설:
+$A$ 의 고윳값 $4$, $2$ 에 대응하는 고유벡터는 각각 $(1, 1)$, $(1, -1)$ 이다. $Q$ 의 첫째 열과 둘째 열은 각각 고윳값 $4$, $2$ 에 대응하는 단위 고유벡터여야 하므로
+$$Q = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$$
+(①, ②는 열벡터의 크기가 $1$ 이 아니라 직교행렬이 아니고, ④는 열의 순서가 바뀌어 $Q^T A Q = \begin{pmatrix} 2 & 0 \\ 0 & 4 \end{pmatrix}$ 가 된다.)
+
+=== LA-96
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 거듭제곱 행렬의 대각합
+문제:
+행렬 $A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ 에 대하여 $\operatorname{tr}(A^5)$ 의 값은?
+보기1: $3$
+보기2: $10$
+보기3: $17$
+보기4: $32$
+보기5: $33$
+정답: 5
+해설:
+$A$ 는 상삼각행렬이므로 고윳값은 $1,\ 2$ 이고, $A^5$ 의 고윳값은 $1^5 = 1$, $2^5 = 32$ 이다.
+따라서 $\operatorname{tr}(A^5) = 1 + 32 = 33$
+($A^5$ 도 상삼각행렬이고 대각성분이 $1$, $32$ 이다. ④의 $32$ 는 $\det(A^5)$, ③의 $17$ 은 $\operatorname{tr}(A^4)$ 이다.)
+
+=== LA-97
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 행렬의 곱의 계수의 최솟값
+문제:
+$4 \times 5$ 행렬 $A$ 의 계수가 $4$ 이고, $5 \times 3$ 행렬 $B$ 의 계수가 $3$ 이다. $AB$ 의 계수(rank)가 될 수 있는 값 중 가장 작은 값은?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 3
+해설:
+$\operatorname{rank}(AB) = \operatorname{rank}B - \dim\left(\operatorname{Col}B \cap N(A)\right)$ 이다.
+차원 정리에 의해 $\dim N(A) = 5 - 4 = 1$ 이므로 $\operatorname{rank}(AB) \ge 3 - 1 = 2$ 이다. (실베스터 부등식 $\operatorname{rank}(AB) \ge \operatorname{rank}A + \operatorname{rank}B - 5$)
+$N(A) \subset \operatorname{Col}B$ 가 되도록 $A$, $B$ 를 잡으면 $\operatorname{rank}(AB) = 2$ 가 되므로 최솟값은 $2$ 이다.
+
+=== LA-98
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 세제곱이 자기 자신인 행렬의 행렬식
+문제:
+$3 \times 3$ 가역행렬 $A$ 가 $A^3 = A$ 를 만족시키고 $\operatorname{tr}A = 1$ 일 때 $\det A$ 의 값은?
+보기1: $-1$
+보기2: $0$
+보기3: $1$
+보기4: $2$
+보기5: $3$
+정답: 1
+해설:
+$A^3 = A$ 이면 $A$ 의 고윳값 $\lambda$ 는 $\lambda^3 = \lambda$ 에서 $-1,\ 0,\ 1$ 중 하나이고, $A$ 가 가역이므로 $0$ 은 고윳값이 아니다.
+또 최소다항식이 $x(x - 1)(x + 1)$ 의 약수이므로 $A$ 는 대각화 가능하고, 고윳값은 $\pm 1$ 세 개(중복 포함)이다.
+합이 $\operatorname{tr}A = 1$ 이므로 고윳값은 $1,\ 1,\ -1$ 이고 $\det A = 1 \cdot 1 \cdot (-1) = -1$
+
+=== LA-99
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 함수들로 생성된 부분공간의 차원
+문제:
+실수 전체에서 정의된 함수들의 벡터공간에서 네 함수
+$$1,\quad \sin x,\quad \cos x,\quad \sin\left(x + \frac{\pi}{4}\right)$$
+로 생성되는 부분공간의 차원은?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 4
+해설:
+덧셈정리에 의해 $\sin\left(x + \frac{\pi}{4}\right) = \frac{1}{\sqrt{2}}\sin x + \frac{1}{\sqrt{2}}\cos x$ 이므로 넷째 함수는 나머지의 일차결합이다.
+$1$, $\sin x$, $\cos x$ 는 일차독립이다. ($a + b\sin x + c\cos x = 0$ 에 $x = 0,\ \frac{\pi}{2},\ \pi$ 를 대입하면 $a + c = 0$, $a + b = 0$, $a - c = 0$ 에서 $a = b = c = 0$)
+따라서 차원은 $3$
+
+=== LA-100
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 피보나치 수열과 행렬의 거듭제곱
+문제:
+행렬 $A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ 에 대하여 $A^{10}$ 의 $(1,\,2)$ 성분은?
+보기1: $34$
+보기2: $55$
+보기3: $89$
+보기4: $144$
+보기5: $1024$
+정답: 2
+해설:
+피보나치 수열 $F_0 = 0$, $F_1 = 1$, $F_{n+1} = F_n + F_{n-1}$ 에 대하여 수학적 귀납법으로
+$$A^n = \begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix}$$
+임을 보일 수 있다. ($A^{n+1} = A^n A$ 를 계산하면 성분이 피보나치 점화식을 만족한다.)
+$F_{10} = 55$ 이므로 $A^{10}$ 의 $(1, 2)$ 성분은 $55$
+(③의 $89 = F_{11}$ 은 $(1, 1)$ 성분이다. $A$ 의 고윳값 $\frac{1 \pm \sqrt{5}}{2}$ 로 대각화하면 비네 공식을 얻는다.)
+
+=== LA-101
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 선형변환에 의한 넓이의 변화
+문제:
+선형변환 $T(x, y) = (2x - y,\ x + 3y)$ 에 의해 단위정사각형 $[0,\,1] \times [0,\,1]$ 이 옮겨진 평행사변형의 넓이는?
+보기1: $5$
+보기2: $6$
+보기3: $7$
+보기4: $8$
+보기5: $10$
+정답: 3
+해설:
+$T$ 의 표준행렬은 $A = \begin{pmatrix} 2 & -1 \\ 1 & 3 \end{pmatrix}$ 이고, 선형변환에 의해 넓이는 $|\det A|$ 배가 된다.
+$\det A = 6 - (-1) = 7$ 이므로 평행사변형의 넓이는 $7$
+
+=== LA-102
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 두 벡터가 이루는 각의 코사인
+문제:
+두 벡터 $\mathbf{u} = (1,\,2,\,2)$, $\mathbf{v} = (2,\,0,\,1)$ 이 이루는 각을 $\theta$ 라 할 때 $\cos\theta$ 의 값은?
+보기1: $\frac{\sqrt{5}}{15}$
+보기2: $\frac{2\sqrt{5}}{15}$
+보기3: $\frac{\sqrt{5}}{5}$
+보기4: $\frac{4\sqrt{5}}{15}$
+보기5: $\frac{4}{5}$
+정답: 4
+해설:
+$\mathbf{u} \cdot \mathbf{v} = 2 + 0 + 2 = 4$, $\|\mathbf{u}\| = 3$, $\|\mathbf{v}\| = \sqrt{5}$ 이므로
+$$\cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|} = \frac{4}{3\sqrt{5}} = \frac{4\sqrt{5}}{15}$$
+
+=== LA-103
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬의 계수 구하기
+문제:
+다음 행렬의 계수(rank)는?
+$$A = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 6 & 8 \\ 1 & 1 & 1 & 1 \end{pmatrix}$$
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 3
+해설:
+둘째 행은 첫째 행의 $2$ 배이므로 $R_2 - 2R_1$ 을 하면 영벡터가 된다. 첫째 행과 셋째 행은 서로 상수배가 아니므로 일차독립이다.
+따라서 $\operatorname{rank} A = 2$
+
+=== LA-104
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 부분공간 판정
+문제:
+다음 중 $\mathbb{R}^3$ 의 부분공간인 것은?
+보기1: $\{(x, y, z) \mid x + y = 1\}$
+보기2: $\{(x, y, z) \mid x \ge 0\}$
+보기3: $\{(x, y, z) \mid xy = 0\}$
+보기4: $\{(x, y, z) \mid x^2 = y^2\}$
+보기5: $\{(x, y, z) \mid x = 2y\}$
+정답: 5
+해설:
+부분공간은 영벡터를 포함하고 덧셈과 스칼라배에 대하여 닫혀 있어야 한다.
+① 영벡터 $(0,\,0,\,0)$ 을 포함하지 않는다.
+② $(1,\,0,\,0)$ 은 포함되지만 $-1$ 배인 $(-1,\,0,\,0)$ 은 포함되지 않는다.
+③ $(1,\,0,\,0)$ 과 $(0,\,1,\,0)$ 은 포함되지만 합 $(1,\,1,\,0)$ 은 포함되지 않는다.
+④ $(1,\,1,\,0)$ 과 $(1,\,-1,\,0)$ 은 포함되지만 합 $(2,\,0,\,0)$ 은 포함되지 않는다.
+⑤ 원점을 지나는 평면 $x - 2y = 0$ 이므로 부분공간이다.
+
+=== LA-105
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 크기가 다른 두 행렬의 곱의 행렬식
+문제:
+두 행렬 $A = \begin{pmatrix} 1 & 0 & 2 \\ -1 & 3 & 1 \end{pmatrix}$, $B = \begin{pmatrix} 3 & 1 \\ 2 & 1 \\ 1 & 0 \end{pmatrix}$ 에 대하여 $\det(AB)$ 의 값은?
+보기1: $-6$
+보기2: $6$
+보기3: $8$
+보기4: $10$
+보기5: $14$
+정답: 2
+해설:
+$$AB = \begin{pmatrix} 3 + 0 + 2 & 1 + 0 + 0 \\ -3 + 6 + 1 & -1 + 3 + 0 \end{pmatrix} = \begin{pmatrix} 5 & 1 \\ 4 & 2 \end{pmatrix}$$
+이므로 $\det(AB) = 10 - 4 = 6$
+($A$, $B$ 는 정사각행렬이 아니므로 $\det(AB) = \det A \det B$ 를 쓸 수 없다.)
+
+=== LA-106
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 두 벡터 사이의 거리
+문제:
+두 벡터 $\mathbf{u} = (1,\,2,\,3)$, $\mathbf{v} = (3,\,0,\,4)$ 사이의 거리 $\|\mathbf{u} - \mathbf{v}\|$ 는?
+보기1: $3$
+보기2: $\sqrt{11}$
+보기3: $\sqrt{13}$
+보기4: $5$
+보기5: $9$
+정답: 1
+해설:
+$\mathbf{u} - \mathbf{v} = (-2,\,2,\,-1)$ 이므로 $\|\mathbf{u} - \mathbf{v}\| = \sqrt{4 + 4 + 1} = 3$
+($9$ 는 제곱근을 씌우지 않은 값이다.)
+
+=== LA-107
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 기본행렬의 역행렬
+문제:
+행렬 $E = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -4 & 0 & 1 \end{pmatrix}$ 의 역행렬 $E^{-1}$ 의 $(3,\,1)$ 성분은?
+보기1: $-4$
+보기2: $-\frac{1}{4}$
+보기3: $0$
+보기4: $\frac{1}{4}$
+보기5: $4$
+정답: 5
+해설:
+$E$ 는 단위행렬에 "셋째 행에 첫째 행의 $-4$ 배를 더하는" 기본 행 연산을 한 기본행렬이다.
+이 연산을 되돌리는 연산은 "셋째 행에 첫째 행의 $4$ 배를 더하는" 것이므로 $E^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 4 & 0 & 1 \end{pmatrix}$ 이고 $(3,\,1)$ 성분은 $4$
+
+=== LA-108
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 직교행렬의 행렬식
+문제:
+$3 \times 3$ 직교행렬 $Q$ 에 대하여 $\det Q < 0$ 일 때 $\det(2Q)$ 의 값은?
+보기1: $-8$
+보기2: $-2$
+보기3: $-1$
+보기4: $2$
+보기5: $8$
+정답: 1
+해설:
+$Q^TQ = I$ 에서 $\det(Q^T)\det Q = (\det Q)^2 = 1$ 이므로 $\det Q = \pm 1$ 이고, 조건에서 $\det Q = -1$ 이다.
+$3 \times 3$ 행렬이므로 $\det(2Q) = 2^3\det Q = -8$
+($-2$ 는 $2^3$ 대신 $2$ 를 곱한 값이다.)
+
+=== LA-109
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬식의 곱셈 성질
+문제:
+$3 \times 3$ 행렬 $A$, $B$ 에 대하여 $\det A = 2$, $\det B = 3$ 일 때 $\det(A^{-1}B^2)$ 의 값은?
+보기1: $\frac{2}{9}$
+보기2: $\frac{3}{2}$
+보기3: $3$
+보기4: $\frac{9}{2}$
+보기5: $18$
+정답: 4
+해설:
+$\det(XY) = \det X\det Y$, $\det(A^{-1}) = \frac{1}{\det A}$ 이므로
+$$\det(A^{-1}B^2) = \frac{1}{\det A} \cdot (\det B)^2 = \frac{1}{2} \cdot 9 = \frac{9}{2}$$
+
+=== LA-110
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 대칭행렬이 되는 조건
+문제:
+행렬 $A = \begin{pmatrix} 1 & x & 3 \\ 2 & 4 & y \\ z & 5 & 6 \end{pmatrix}$ 가 대칭행렬일 때 $x + y + z$ 의 값은?
+보기1: $7$
+보기2: $8$
+보기3: $9$
+보기4: $10$
+보기5: $11$
+정답: 4
+해설:
+$A^T = A$ 이려면 모든 $i$, $j$ 에 대하여 $a_{ij} = a_{ji}$ 이어야 한다.
+$a_{12} = a_{21}$ 에서 $x = 2$, $a_{23} = a_{32}$ 에서 $y = 5$, $a_{31} = a_{13}$ 에서 $z = 3$ 이므로 $x + y + z = 10$
+
+=== LA-111
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 삼각행렬의 고유벡터
+문제:
+행렬 $A = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$ 의 고윳값 $2$ 에 대응하는 고유벡터가 $(1,\,k)$ 일 때 $k$ 의 값은?
+보기1: $-2$
+보기2: $-1$
+보기3: $0$
+보기4: $1$
+보기5: $2$
+정답: 2
+해설:
+$$(A - 2I)\begin{pmatrix} 1 \\ k \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ k \end{pmatrix} = \begin{pmatrix} 1 + k \\ 0 \end{pmatrix} = \mathbf{0}$$
+이므로 $k = -1$
+
+=== LA-112
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 해가 오직 하나인 연립방정식
+문제:
+다음 연립방정식 중 해가 오직 하나인 것은?
+보기1: $\begin{cases} x + y = 2 \\ 2x + 2y = 4 \end{cases}$
+보기2: $\begin{cases} x + y = 2 \\ 2x + 2y = 5 \end{cases}$
+보기3: $\begin{cases} x + 2y = 3 \\ 2x - y = 1 \end{cases}$
+보기4: $\begin{cases} x - y = 1 \\ -2x + 2y = -2 \end{cases}$
+보기5: $\begin{cases} 3x + 6y = 1 \\ x + 2y = 2 \end{cases}$
+정답: 3
+해설:
+계수행렬의 행렬식이 $0$ 이 아니면 해가 오직 하나이다.
+①, ④ 는 두 식이 같은 직선을 나타내므로 해가 무수히 많고, ②, ⑤ 는 두 직선이 평행하므로 해가 없다.
+③ 은 $\det\begin{pmatrix} 1 & 2 \\ 2 & -1 \end{pmatrix} = -5 \ne 0$ 이므로 해가 오직 하나이고, 그 해는 $(x,\,y) = (1,\,1)$ 이다.
+
+=== LA-113
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 고윳값으로 구하는 행렬의 성분
+문제:
+행렬 $A = \begin{pmatrix} a & 2 \\ 1 & b \end{pmatrix}$ 의 고윳값이 $1$, $4$ 일 때 $a^2 + b^2$ 의 값은?
+보기1: $9$
+보기2: $11$
+보기3: $13$
+보기4: $17$
+보기5: $25$
+정답: 3
+해설:
+고윳값의 합은 대각합, 곱은 행렬식이므로
+$$a + b = 1 + 4 = 5, \quad ab - 2 = 1 \cdot 4 = 4$$
+$ab = 6$ 이므로 $a^2 + b^2 = (a + b)^2 - 2ab = 25 - 12 = 13$
+
+=== LA-114
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 대각화로 구하는 상삼각행렬의 거듭제곱
+문제:
+행렬 $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ 에 대하여 $A^4$ 의 $(1,\,2)$ 성분은?
+보기1: $8$
+보기2: $26$
+보기3: $54$
+보기4: $80$
+보기5: $162$
+정답: 4
+해설:
+고윳값 $1$, $3$ 에 대응하는 고유벡터는 $(1,\,0)$, $(1,\,1)$ 이므로
+$$A = PDP^{-1}, \quad P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad D = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$$
+$$A^n = PD^nP^{-1} = \begin{pmatrix} 1 & 3^n \\ 0 & 3^n \end{pmatrix}\begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 3^n - 1 \\ 0 & 3^n \end{pmatrix}$$
+이므로 $A^4$ 의 $(1,\,2)$ 성분은 $3^4 - 1 = 80$
+
+=== LA-115
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 두 부분공간의 교집합의 차원
+문제:
+$\mathbb{R}^5$ 의 부분공간 $U$, $W$ 에 대하여 $\dim U = 3$, $\dim W = 4$ 일 때, $\dim(U \cap W)$ 가 될 수 있는 가장 작은 값과 가장 큰 값의 합은?
+보기1: $2$
+보기2: $3$
+보기3: $4$
+보기4: $5$
+보기5: $7$
+정답: 4
+해설:
+$\dim(U + W) = \dim U + \dim W - \dim(U \cap W)$ 이고 $U + W$ 는 $\mathbb{R}^5$ 의 부분공간이므로 $\dim(U + W) \le 5$ 이다. 따라서
+$$\dim(U \cap W) = 7 - \dim(U + W) \ge 2$$
+또 $U \cap W \subset U$ 이므로 $\dim(U \cap W) \le 3$ 이다.
+$U = \operatorname{span}\{\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3\}$, $W = \operatorname{span}\{\mathbf{e}_2, \mathbf{e}_3, \mathbf{e}_4, \mathbf{e}_5\}$ 이면 $\dim(U \cap W) = 2$ 이고, $W = \operatorname{span}\{\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3, \mathbf{e}_4\}$ 이면 $\dim(U \cap W) = 3$ 이므로 두 값의 합은 $2 + 3 = 5$
+
+=== LA-116
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 네 기본 부분공간의 차원
+문제:
+$6 \times 4$ 행렬 $A$ 의 계수가 $3$ 일 때, $\dim N(A) + \dim N(A^T)$ 의 값은? (단, $N(A)$ 는 $A$ 의 영공간)
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $6$
+정답: 4
+해설:
+$A$ 는 열이 $4$ 개이므로 차원 정리에 의해 $\dim N(A) = 4 - 3 = 1$ 이다.
+$A^T$ 는 $4 \times 6$ 행렬이고 $\operatorname{rank} A^T = \operatorname{rank} A = 3$ 이므로 $\dim N(A^T) = 6 - 3 = 3$ 이다.
+따라서 $\dim N(A) + \dim N(A^T) = 1 + 3 = 4$
+
+=== LA-117
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 행렬로 정의한 내적에서의 노름
+문제:
+$\mathbb{R}^2$ 에서 내적을 $\langle \mathbf{u}, \mathbf{v} \rangle = \mathbf{u}^T M \mathbf{v}$, $M = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$ 로 정의할 때, 벡터 $\mathbf{v} = (1,\,-2)$ 의 노름 $\|\mathbf{v}\| = \sqrt{\langle \mathbf{v}, \mathbf{v} \rangle}$ 는?
+보기1: $\sqrt{5}$
+보기2: $\sqrt{10}$
+보기3: $2\sqrt{3}$
+보기4: $\sqrt{14}$
+보기5: $3\sqrt{2}$
+정답: 2
+해설:
+$M\mathbf{v} = \begin{pmatrix} 2 - 2 \\ 1 - 6 \end{pmatrix} = \begin{pmatrix} 0 \\ -5 \end{pmatrix}$ 이므로
+$$\langle \mathbf{v}, \mathbf{v} \rangle = \mathbf{v}^T(M\mathbf{v}) = 1 \cdot 0 + (-2)(-5) = 10, \quad \|\mathbf{v}\| = \sqrt{10}$$
+($\sqrt{5}$ 는 보통의 내적으로 구한 노름이다.)
+
+=== LA-118
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 이차형식을 나타내는 대칭행렬
+문제:
+이차형식 $Q(x, y, z) = x^2 + 2y^2 + 3z^2 + 4xy - 2yz$ 를 $Q = \mathbf{x}^T A\mathbf{x}$ ($A$ 는 대칭행렬, $\mathbf{x} = (x, y, z)^T$) 로 나타낼 때 $\det A$ 의 값은?
+보기1: $-13$
+보기2: $-7$
+보기3: $-1$
+보기4: $5$
+보기5: $7$
+정답: 2
+해설:
+$x_ix_j$ $(i \ne j)$ 항의 계수를 반씩 나누어 $(i,\,j)$, $(j,\,i)$ 성분에 넣으면
+$$A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 2 & -1 \\ 0 & -1 & 3 \end{pmatrix}$$
+$$\det A = 1 \cdot (6 - 1) - 2 \cdot (6 - 0) + 0 = -7$$
+
+=== LA-119
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 주축 정리와 타원의 넓이
+문제:
+이차곡선 $5x^2 - 4xy + 8y^2 = 36$ 으로 둘러싸인 영역의 넓이는?
+보기1: $2\pi$
+보기2: $3\pi$
+보기3: $4\pi$
+보기4: $5\pi$
+보기5: $6\pi$
+정답: 5
+해설:
+$5x^2 - 4xy + 8y^2 = \mathbf{x}^TA\mathbf{x}$, $A = \begin{pmatrix} 5 & -2 \\ -2 & 8 \end{pmatrix}$ 이고, $A$ 의 고윳값은 $\lambda^2 - 13\lambda + 36 = 0$ 에서 $4$, $9$ 이다.
+주축 정리에 의해 회전한 좌표 $(x',\,y')$ 에서 곡선은 $4x'^2 + 9y'^2 = 36$, 즉 $\frac{x'^2}{9} + \frac{y'^2}{4} = 1$ 이다.
+회전은 넓이를 바꾸지 않으므로 넓이는 $\pi \cdot 3 \cdot 2 = 6\pi$
+
+=== LA-120
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 고유공간의 차원
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix}$ 의 고윳값 $2$ 에 대한 고유공간의 차원은?
+보기1: $1$
+보기2: $2$
+보기3: $3$
+보기4: $4$
+보기5: $9$
+정답: 2
+해설:
+$A - 2I = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ 의 계수는 $1$ 이므로 고유공간 $N(A - 2I)$ 의 차원은 $3 - 1 = 2$ 이다.
+(고윳값 $2$ 의 대수적 중복도는 $3$ 이지만 기하적 중복도는 $2$ 이므로 $A$ 는 대각화되지 않는다.)
+
+=== LA-121
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 행렬식이 0 이 되는 조건
+문제:
+$\det\begin{pmatrix} x & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{pmatrix} = 0$ 을 만족시키는 서로 다른 실수 $x$ 의 값의 합은?
+보기1: $-3$
+보기2: $-2$
+보기3: $-1$
+보기4: $0$
+보기5: $1$
+정답: 3
+해설:
+둘째 행과 셋째 행을 첫째 행에 더하면 첫째 행이 $(x + 2,\ x + 2,\ x + 2)$ 가 되므로
+$$\det = (x + 2)\begin{vmatrix} 1 & 1 & 1 \\ 1 & x & 1 \\ 1 & 1 & x \end{vmatrix} = (x + 2)\begin{vmatrix} 1 & 1 & 1 \\ 0 & x - 1 & 0 \\ 0 & 0 & x - 1 \end{vmatrix} = (x + 2)(x - 1)^2$$
+따라서 $x = -2$, $1$ 이고 합은 $-1$
+($1$ 을 두 번 더한 $0$ 은 서로 다른 실수의 합이 아니다.)
+
+=== LA-122
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 복소 고윳값의 절댓값
+문제:
+행렬 $A = \begin{pmatrix} 1 & -2 \\ 1 & 3 \end{pmatrix}$ 의 고윳값 $\lambda$ 에 대하여 $|\lambda|$ 의 값은?
+보기1: $1$
+보기2: $\sqrt{2}$
+보기3: $\sqrt{3}$
+보기4: $2$
+보기5: $\sqrt{5}$
+정답: 5
+해설:
+특성방정식은 $\lambda^2 - 4\lambda + (3 + 2) = \lambda^2 - 4\lambda + 5 = 0$ 이므로 $\lambda = 2 \pm i$ 이고
+$$|\lambda| = \sqrt{2^2 + 1^2} = \sqrt{5}$$
+(두 고윳값은 서로 켤레복소수이므로 $|\lambda|^2 = \lambda\bar{\lambda} = \det A = 5$ 로 구할 수도 있다.)
+
+=== LA-123
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 전치를 이용한 선형변환의 계수
+문제:
+$2 \times 2$ 실행렬 전체의 벡터공간 $M_{2 \times 2}$ 에서 선형변환 $T(A) = A - A^T$ 의 계수(rank)는?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 2
+해설:
+$A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ 이면 $T(A) = \begin{pmatrix} 0 & b - c \\ c - b & 0 \end{pmatrix}$ 이므로 $T$ 의 상은 $\left\{\begin{pmatrix} 0 & t \\ -t & 0 \end{pmatrix} \,\middle|\, t \in \mathbb{R}\right\}$ 이고 차원은 $1$ 이다.
+(핵은 대칭행렬 전체로 차원이 $3$ 이며, 차원 정리 $1 + 3 = 4$ 를 만족한다.)
+
+=== LA-124
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: QR 분해의 R 의 성분
+문제:
+행렬 $A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1 \end{pmatrix}$ 을 $A = QR$ ($Q$ 의 열은 정규직교, $R$ 은 대각성분이 양수인 상삼각행렬) 로 분해할 때 $R$ 의 $(2,\,2)$ 성분은?
+보기1: $\frac{\sqrt{2}}{2}$
+보기2: $1$
+보기3: $\frac{\sqrt{6}}{2}$
+보기4: $\sqrt{2}$
+보기5: $\sqrt{3}$
+정답: 3
+해설:
+그람-슈미트 과정으로 $\mathbf{a}_1 = (1,\,1,\,0)$, $\mathbf{a}_2 = (1,\,0,\,1)$ 을 정규직교화한다.
+$r_{11} = \|\mathbf{a}_1\| = \sqrt{2}$, $\mathbf{q}_1 = \frac{1}{\sqrt{2}}(1,\,1,\,0)$, $r_{12} = \mathbf{q}_1 \cdot \mathbf{a}_2 = \frac{1}{\sqrt{2}}$ 이고
+$$\mathbf{a}_2 - r_{12}\mathbf{q}_1 = (1,\,0,\,1) - \frac{1}{2}(1,\,1,\,0) = \left(\frac{1}{2},\ -\frac{1}{2},\ 1\right)$$
+이므로 $r_{22} = \sqrt{\frac{1}{4} + \frac{1}{4} + 1} = \sqrt{\frac{3}{2}} = \frac{\sqrt{6}}{2}$
+
+=== LA-125
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 열공간에 속하는 벡터
+문제:
+벡터 $\mathbf{b} = (1,\,3,\,k)$ 가 행렬 $A = \begin{pmatrix} 1 & 2 \\ 2 & 5 \\ 3 & 7 \end{pmatrix}$ 의 열공간에 속하도록 하는 상수 $k$ 의 값은?
+보기1: $4$
+보기2: $5$
+보기3: $6$
+보기4: $7$
+보기5: $10$
+정답: 1
+해설:
+$\mathbf{b}$ 가 열공간에 속하려면 $A\mathbf{x} = \mathbf{b}$ 가 해를 가져야 한다.
+첫째·둘째 식 $x + 2y = 1$, $2x + 5y = 3$ 에서 $x = -1$, $y = 1$ 이고, 셋째 식에 넣으면 $k = 3 \cdot (-1) + 7 \cdot 1 = 4$
+
+=== LA-126
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 선형변환의 합성
+문제:
+평면에서 원점을 중심으로 시계 반대 방향으로 $90^\circ$ 회전하는 변환을 $T_1$, $x$축에 대하여 대칭이동하는 변환을 $T_2$ 라 하자. 합성변환 $T_2 \circ T_1$ 에 의한 점 $(1,\,2)$ 의 상을 $(a,\,b)$ 라 할 때 $a + b$ 의 값은?
+보기1: $-3$
+보기2: $-1$
+보기3: $0$
+보기4: $1$
+보기5: $3$
+정답: 1
+해설:
+$T_1(x, y) = (-y,\ x)$, $T_2(x, y) = (x,\ -y)$ 이므로
+$$(T_2 \circ T_1)(1,\,2) = T_2(-2,\ 1) = (-2,\ -1)$$
+따라서 $a + b = -3$ (순서를 바꾼 $T_1 \circ T_2$ 에 의한 상은 $(2,\,1)$ 로 다르다.)
+
+=== LA-127
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 해가 무수히 많은 연립방정식의 일반해
+문제:
+연립방정식 $\begin{cases} x + 2y - z = 3 \\ 2x + 4y + z = 3 \end{cases}$ 의 해 중 $y = 1$ 인 해의 $x$ 의 값은?
+보기1: $-4$
+보기2: $-2$
+보기3: $-1$
+보기4: $0$
+보기5: $2$
+정답: 4
+해설:
+둘째 식에서 첫째 식의 $2$ 배를 빼면 $3z = -3$, 즉 $z = -1$ 이다. 첫째 식에 넣으면 $x + 2y = 2$ 이므로 해는
+$$(x,\ y,\ z) = (2 - 2t,\ t,\ -1) \quad (t \text{ 는 실수})$$
+$y = 1$ 이면 $t = 1$ 이므로 $x = 0$
+
+=== LA-128
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 3차원 공간의 기저 판정
+문제:
+다음 중 $\mathbb{R}^3$ 의 기저인 것은?
+보기1: $\{(1, 0, 0),\ (0, 1, 0)\}$
+보기2: $\{(1, 1, 0),\ (0, 1, 1),\ (1, 2, 1)\}$
+보기3: $\{(1, 0, 1),\ (0, 1, 1),\ (1, 1, 0)\}$
+보기4: $\{(1, 2, 3),\ (2, 4, 6),\ (0, 0, 1)\}$
+보기5: $\{(1, 0, 0),\ (0, 1, 0),\ (0, 0, 1),\ (1, 1, 1)\}$
+정답: 3
+해설:
+$\mathbb{R}^3$ 의 기저는 일차독립인 벡터 $3$ 개로 이루어진다.
+① 벡터가 $2$ 개뿐이므로 $\mathbb{R}^3$ 을 생성하지 못한다.
+② $(1, 2, 1) = (1, 1, 0) + (0, 1, 1)$ 이므로 일차종속
+③ $\det\begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & 1 & 0 \end{pmatrix} = -2 \ne 0$ 이므로 일차독립이고 기저이다.
+④ $(2, 4, 6) = 2(1, 2, 3)$ 이므로 일차종속
+⑤ $\mathbb{R}^3$ 에서 $4$ 개의 벡터는 항상 일차종속
+
+=== LA-129
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 조르당 표준형의 블록
+문제:
+$4 \times 4$ 행렬 $A$ 의 특성다항식이 $(\lambda - 2)^4$ 이고 $\operatorname{rank}(A - 2I) = 2$, $(A - 2I)^2 = O$ 일 때, $A$ 의 조르당 표준형에서 크기가 $2$ 인 조르당 블록의 개수는?
+보기1: $0$
+보기2: $1$
+보기3: $2$
+보기4: $3$
+보기5: $4$
+정답: 3
+해설:
+조르당 블록의 개수는 고유공간의 차원 $\dim N(A - 2I) = 4 - 2 = 2$ 와 같다.
+$(A - 2I)^2 = O$ 이므로 블록의 크기는 모두 $2$ 이하이다. 크기의 합이 $4$ 인 블록 $2$ 개는 크기가 $2$, $2$ 일 수밖에 없으므로 답은 $2$
+(블록의 크기가 $3$, $1$ 이면 $(A - 2I)^2 \ne O$ 이다.)
+
+=== LA-130
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 행렬지수함수의 행렬식
+문제:
+행렬 $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ 에 대하여 행렬지수함수 $e^A = \sum_{n=0}^{\infty} \frac{A^n}{n!}$ 의 행렬식은?
+보기1: $e^{-2}$
+보기2: $1$
+보기3: $e^4$
+보기4: $e^5$
+보기5: $e^{10}$
+정답: 4
+해설:
+$A$ 의 고윳값을 $\lambda_1$, $\lambda_2$ 라 하면 $e^A$ 의 고윳값은 $e^{\lambda_1}$, $e^{\lambda_2}$ 이므로
+$$\det(e^A) = e^{\lambda_1}e^{\lambda_2} = e^{\lambda_1 + \lambda_2} = e^{\operatorname{tr}A} = e^5$$
+($e^{\det A} = e^{-2}$ 와 혼동하지 않도록 주의한다.)
+
+=== LA-131
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 행렬 방정식을 만족시키는 행렬의 행렬식
+문제:
+$3 \times 3$ 실행렬 $A$ 가 $A^2 - 3A + 2I = O$ 를 만족시킬 때, $\det A$ 가 될 수 있는 값을 모두 더한 것은?
+보기1: $7$
+보기2: $8$
+보기3: $12$
+보기4: $14$
+보기5: $15$
+정답: 5
+해설:
+$A\mathbf{x} = \lambda\mathbf{x}$ $(\mathbf{x} \ne \mathbf{0})$ 이면 $(\lambda^2 - 3\lambda + 2)\mathbf{x} = \mathbf{0}$ 이므로 고윳값은 $1$ 또는 $2$ 이다. 또 최소다항식이 $(\lambda - 1)(\lambda - 2)$ 의 약수이므로 $A$ 는 대각화 가능하다.
+따라서 $\det A = 2^k$ ($k$ 는 고윳값 $2$ 의 개수, $k = 0, 1, 2, 3$) 이고, 각 경우는 $\operatorname{diag}(1, 1, 1)$, $\operatorname{diag}(1, 1, 2)$, $\operatorname{diag}(1, 2, 2)$, $\operatorname{diag}(2, 2, 2)$ 로 실제로 만들어진다.
+$$1 + 2 + 4 + 8 = 15$$
+
+=== LA-132
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 순환행렬의 행렬식
+문제:
+행렬 $C = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}$ 에 대하여 $\det(2I + C)$ 의 값은?
+보기1: $6$
+보기2: $7$
+보기3: $8$
+보기4: $9$
+보기5: $27$
+정답: 4
+해설:
+$C^3 = I$ 이므로 $C$ 의 고윳값은 $x^3 = 1$ 의 근 $1$, $\omega$, $\omega^2$ $\left(\omega = e^{2\pi i/3}\right)$ 이다. $2I + C$ 의 고윳값은 $3$, $2 + \omega$, $2 + \omega^2$ 이고 $\omega + \omega^2 = -1$, $\omega^3 = 1$ 이므로
+$$\det(2I + C) = 3(2 + \omega)(2 + \omega^2) = 3\left\{4 + 2(\omega + \omega^2) + \omega^3\right\} = 3(4 - 2 + 1) = 9$$
+(직접 전개해도 $\begin{vmatrix} 2 & 1 & 0 \\ 0 & 2 & 1 \\ 1 & 0 & 2 \end{vmatrix} = 2 \cdot 4 - 1 \cdot (0 - 1) = 9$)
+
+=== LA-133
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 스펙트럼 분해와 행렬식
+문제:
+$\mathbb{R}^3$ 의 서로 직교하는 단위벡터 $\mathbf{u}$, $\mathbf{v}$ 에 대하여 $A = 3\mathbf{u}\mathbf{u}^T + \mathbf{v}\mathbf{v}^T$ 일 때 $\det(A + I)$ 의 값은?
+보기1: $4$
+보기2: $8$
+보기3: $9$
+보기4: $12$
+보기5: $24$
+정답: 2
+해설:
+$\mathbf{u}$, $\mathbf{v}$ 와 모두 직교하는 단위벡터 $\mathbf{w}$ 를 잡으면
+$$A\mathbf{u} = 3\mathbf{u}, \quad A\mathbf{v} = \mathbf{v}, \quad A\mathbf{w} = \mathbf{0}$$
+이므로 $A$ 의 고윳값은 $3$, $1$, $0$ 이고 $A + I$ 의 고윳값은 $4$, $2$, $1$ 이다. 따라서 $\det(A + I) = 4 \cdot 2 \cdot 1 = 8$
+
+=== LA-134
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 삼중대각 대칭행렬의 가장 큰 고윳값
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix}$ 의 가장 큰 고윳값은?
+보기1: $3$
+보기2: $2 + \sqrt{2}$
+보기3: $2 + \sqrt{3}$
+보기4: $4$
+보기5: $3 + \sqrt{2}$
+정답: 2
+해설:
+첫째 행에 대하여 전개하면
+$$\det(A - \lambda I) = (2 - \lambda)\left\{(2 - \lambda)^2 - 1\right\} - (2 - \lambda) = (2 - \lambda)\left\{(2 - \lambda)^2 - 2\right\}$$
+이므로 고윳값은 $2$, $2 \pm \sqrt{2}$ 이고, 가장 큰 고윳값은 $2 + \sqrt{2}$
+
+=== LA-135
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 멱영행렬과 행렬식
+문제:
+$3 \times 3$ 행렬 $N$ 이 $N^3 = O$ 를 만족시킬 때 $\det(2I + N)$ 의 값은?
+보기1: $0$
+보기2: $2$
+보기3: $8$
+보기4: $9$
+보기5: $N$ 에 따라 다르다
+정답: 3
+해설:
+$N\mathbf{x} = \lambda\mathbf{x}$ $(\mathbf{x} \ne \mathbf{0})$ 이면 $\mathbf{0} = N^3\mathbf{x} = \lambda^3\mathbf{x}$ 이므로 $N$ 의 고윳값은 모두 $0$ 이다. 따라서 $2I + N$ 의 고윳값은 모두 $2$ 이고
+$$\det(2I + N) = 2^3 = 8$$
+(예: $N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$ 이면 $2I + N$ 은 대각성분이 모두 $2$ 인 상삼각행렬이다.)
+
+=== LA-136
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 대각합으로 구하는 행렬식
+문제:
+$2 \times 2$ 실행렬 $A$ 에 대하여 $\operatorname{tr}A = 4$, $\operatorname{tr}(A^2) = 10$ 일 때 $\det A$ 의 값은?
+보기1: $3$
+보기2: $4$
+보기3: $5$
+보기4: $6$
+보기5: $13$
+정답: 1
+해설:
+$A$ 의 고윳값을 $\lambda_1$, $\lambda_2$ 라 하면 $A^2$ 의 고윳값은 $\lambda_1^2$, $\lambda_2^2$ 이므로
+$$\operatorname{tr}(A^2) = \lambda_1^2 + \lambda_2^2 = (\lambda_1 + \lambda_2)^2 - 2\lambda_1\lambda_2 = (\operatorname{tr}A)^2 - 2\det A$$
+$10 = 16 - 2\det A$ 에서 $\det A = 3$
+(케일리-해밀턴 정리 $A^2 = 4A - (\det A)I$ 의 양변의 대각합을 구해도 같다.)
+
+=== LA-137
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 그람 행렬식으로 구하는 부피
+문제:
+$\mathbb{R}^4$ 의 세 벡터 $\mathbf{a} = (1, 1, 0, 0)$, $\mathbf{b} = (0, 1, 1, 0)$, $\mathbf{c} = (0, 0, 1, 1)$ 로 만들어지는 평행육면체의 ($3$차원) 부피는?
+보기1: $2$
+보기2: $\sqrt{6}$
+보기3: $2\sqrt{2}$
+보기4: $3$
+보기5: $4$
+정답: 1
+해설:
+부피의 제곱은 그람 행렬
+$$G = \begin{pmatrix} \mathbf{a} \cdot \mathbf{a} & \mathbf{a} \cdot \mathbf{b} & \mathbf{a} \cdot \mathbf{c} \\ \mathbf{b} \cdot \mathbf{a} & \mathbf{b} \cdot \mathbf{b} & \mathbf{b} \cdot \mathbf{c} \\ \mathbf{c} \cdot \mathbf{a} & \mathbf{c} \cdot \mathbf{b} & \mathbf{c} \cdot \mathbf{c} \end{pmatrix} = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix}$$
+의 행렬식과 같다. $\det G = 2(4 - 1) - 1 \cdot (2 - 0) = 4$ 이므로 부피는 $\sqrt{4} = 2$
+($4$ 는 제곱근을 씌우지 않은 값이다.)
+
+=== LA-138
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 점화식과 행렬의 고윳값
+문제:
+수열 $\{a_n\}$ 이 $a_0 = 0$, $a_1 = 1$, $a_{n+2} = a_{n+1} + 2a_n$ 을 만족시킬 때 $a_{10}$ 의 값은?
+보기1: $171$
+보기2: $341$
+보기3: $342$
+보기4: $683$
+보기5: $1023$
+정답: 2
+해설:
+$\begin{pmatrix} a_{n+2} \\ a_{n+1} \end{pmatrix} = \begin{pmatrix} 1 & 2 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} a_{n+1} \\ a_n \end{pmatrix}$ 이고, 이 행렬의 고윳값은 $\lambda^2 - \lambda - 2 = 0$ 에서 $2$, $-1$ 이다.
+따라서 $a_n = c_1 2^n + c_2(-1)^n$ 꼴이고, $a_0 = 0$, $a_1 = 1$ 에서 $c_1 = \frac{1}{3}$, $c_2 = -\frac{1}{3}$ 이다.
+$$a_{10} = \frac{2^{10} - (-1)^{10}}{3} = \frac{1023}{3} = 341$$
+
+=== LA-139
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 3차원 회전행렬의 회전각
+문제:
+$3 \times 3$ 회전행렬 $R$ (직교행렬이고 $\det R = 1$) 의 대각합이 $0$ 일 때, $R$ 이 나타내는 회전의 각 $\theta$ $(0 \le \theta \le \pi)$ 는?
+보기1: $\frac{\pi}{6}$
+보기2: $\frac{\pi}{4}$
+보기3: $\frac{\pi}{3}$
+보기4: $\frac{\pi}{2}$
+보기5: $\frac{2\pi}{3}$
+정답: 5
+해설:
+회전축 방향의 단위벡터와 이에 수직인 두 단위벡터로 정규직교기저를 잡으면 $R$ 은
+$$\begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & -\sin\theta \\ 0 & \sin\theta & \cos\theta \end{pmatrix}$$
+와 닮은 행렬이다. 대각합은 닮은 행렬에서 같으므로 $\operatorname{tr}R = 1 + 2\cos\theta = 0$ 이고, $\cos\theta = -\frac{1}{2}$ 에서 $\theta = \frac{2\pi}{3}$
+(예: 좌표를 $x \to y \to z \to x$ 로 바꾸는 순환행렬은 축 $(1, 1, 1)$ 둘레의 $\frac{2\pi}{3}$ 회전이다.)
+
+=== LA-140
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 3차 대칭행렬이 양의 정부호가 될 조건
+문제:
+행렬 $A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & k \end{pmatrix}$ 가 양의 정부호가 되도록 하는 가장 작은 정수 $k$ 는?
+보기1: $-2$
+보기2: $-1$
+보기3: $0$
+보기4: $1$
+보기5: $2$
+정답: 4
+해설:
+실대칭행렬이 양의 정부호일 필요충분조건은 모든 선행 주소행렬식이 양수인 것이다.
+$$2 > 0, \quad \begin{vmatrix} 2 & -1 \\ -1 & 2 \end{vmatrix} = 3 > 0, \quad \det A = 2(2k - 1) - k = 3k - 2 > 0$$
+따라서 $k > \frac{2}{3}$ 이고 가장 작은 정수는 $k = 1$
+
+=== LA-141
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 3차 정사각행렬의 행렬식 계산
+문제:
+다음 행렬식의 값을 구하시오.
+$$\begin{vmatrix} 2 & 1 & 3 \\ 0 & -1 & 4 \\ 1 & 2 & 0 \end{vmatrix}$$
+정답: -9
+해설:
+첫째 행에 대하여 여인수 전개하면
+$$2\begin{vmatrix} -1 & 4 \\ 2 & 0 \end{vmatrix} - 1\begin{vmatrix} 0 & 4 \\ 1 & 0 \end{vmatrix} + 3\begin{vmatrix} 0 & -1 \\ 1 & 2 \end{vmatrix} = 2 \cdot (-8) - (-4) + 3 \cdot 1 = -9$$
+
+=== LA-142
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 행렬 다항식의 성분
+문제:
+행렬 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 에 대하여 행렬 $A^2 - 4A$ 의 $(1,\,1)$ 성분을 구하시오.
+정답: -3
+해설:
+$A^2 = \begin{pmatrix} 5 & 4 \\ 4 & 5 \end{pmatrix}$ 이므로
+$$A^2 - 4A = \begin{pmatrix} 5 - 8 & 4 - 4 \\ 4 - 4 & 5 - 8 \end{pmatrix} = \begin{pmatrix} -3 & 0 \\ 0 & -3 \end{pmatrix}$$
+이고 $(1,\,1)$ 성분은 $-3$ (케일리-해밀턴 정리 $A^2 - 4A + 3I = O$ 에서 바로 구할 수도 있다.)
+
+=== LA-143
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: EASY
+제목: 내적의 계산
+문제:
+두 벡터 $\mathbf{u} = (1,\,2,\,3)$, $\mathbf{v} = (1,\,-1,\,2)$ 에 대하여 $\mathbf{u} \cdot (\mathbf{u} + 2\mathbf{v})$ 의 값을 구하시오.
+정답: 24
+해설:
+$\mathbf{u} + 2\mathbf{v} = (3,\,0,\,7)$ 이므로 $\mathbf{u} \cdot (\mathbf{u} + 2\mathbf{v}) = 3 + 0 + 21 = 24$
+(또는 $\|\mathbf{u}\|^2 + 2\,\mathbf{u} \cdot \mathbf{v} = 14 + 2 \cdot 5 = 24$)
+
+=== LA-144
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 고윳값을 이용한 행렬식 계산
+문제:
+$2 \times 2$ 행렬 $A$ 의 고윳값이 $2$, $3$ 일 때 $\det(A^2 + I)$ 의 값을 구하시오.
+정답: 50
+해설:
+$A\mathbf{x} = \lambda\mathbf{x}$ 이면 $(A^2 + I)\mathbf{x} = (\lambda^2 + 1)\mathbf{x}$ 이므로 $A^2 + I$ 의 고윳값은 $2^2 + 1 = 5$, $3^2 + 1 = 10$ 이다.
+$$\det(A^2 + I) = 5 \cdot 10 = 50$$
+
+=== LA-145
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 생성된 부분공간의 차원 구하기
+문제:
+$\mathbb{R}^4$ 의 네 벡터 $(1, 2, 0, 1)$, $(2, 1, 1, 0)$, $(3, 3, 1, 1)$, $(1, -1, 1, -1)$ 로 생성되는 부분공간의 차원을 구하시오.
+정답: 2
+해설:
+$(3, 3, 1, 1) = (1, 2, 0, 1) + (2, 1, 1, 0)$, $(1, -1, 1, -1) = (2, 1, 1, 0) - (1, 2, 0, 1)$ 이고, 처음 두 벡터는 서로 상수배가 아니므로 일차독립이다.
+따라서 생성되는 부분공간의 차원은 $2$
+
+=== LA-146
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 연립방정식이 해를 갖는 상수의 합
+문제:
+다음 연립방정식이 해를 갖도록 하는 모든 상수 $a$ 의 값의 합을 구하시오.
+$$\begin{cases} x + y + z = 1 \\ x + 2y + 4z = a \\ x + 4y + 10z = a^2 \end{cases}$$
+정답: 3
+해설:
+첨가행렬에서 $R_2 - R_1$, $R_3 - R_1$ 을 한 뒤 $R_3 - 3R_2$ 를 하면
+$$\left(\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 1 & 2 & 4 & a \\ 1 & 4 & 10 & a^2 \end{array}\right) \to \left(\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 0 & 1 & 3 & a - 1 \\ 0 & 0 & 0 & a^2 - 3a + 2 \end{array}\right)$$
+해를 가지려면 $a^2 - 3a + 2 = (a - 1)(a - 2) = 0$ 이어야 하므로 $a = 1$ 또는 $a = 2$ 이고, 합은 $3$
+
+=== LA-147
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: MEDIUM
+제목: 부분공간까지의 거리의 제곱
+문제:
+$\mathbb{R}^3$ 의 부분공간 $W = \operatorname{span}\{(1, 0, 1),\ (0, 1, 1)\}$ 과 점 $(1,\,1,\,1)$ 사이의 거리를 $d$ 라 할 때, $d^2$ 의 값을 구하시오.
+정답: 1/3
+해설:
+$W$ 는 원점을 지나는 평면이고 법선벡터는 $\mathbf{n} = (1, 0, 1) \times (0, 1, 1) = (-1,\,-1,\,1)$ 이다.
+점까지의 거리는 $\mathbf{v} = (1, 1, 1)$ 의 $\mathbf{n}$ 방향 성분의 길이이므로
+$$d = \frac{|\mathbf{v} \cdot \mathbf{n}|}{\|\mathbf{n}\|} = \frac{|-1 - 1 + 1|}{\sqrt{3}} = \frac{1}{\sqrt{3}}, \quad d^2 = \frac{1}{3}$$
+
+=== LA-148
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 고윳값을 이용한 행렬의 거듭제곱 성분
+문제:
+행렬 $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$ 에 대하여 $A^5$ 의 $(1,\,2)$ 성분을 구하시오.
+정답: 1031
+해설:
+특성방정식 $\lambda^2 - 7\lambda + 10 = 0$ 에서 고윳값은 $2$, $5$ 이고, 대응하는 고유벡터는 각각 $(1,\,-2)$, $(1,\,1)$ 이다.
+$$A = P\begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}P^{-1}, \quad P = \begin{pmatrix} 1 & 1 \\ -2 & 1 \end{pmatrix}, \quad P^{-1} = \frac{1}{3}\begin{pmatrix} 1 & -1 \\ 2 & 1 \end{pmatrix}$$
+$A^5 = P\begin{pmatrix} 2^5 & 0 \\ 0 & 5^5 \end{pmatrix}P^{-1}$ 의 $(1,\,2)$ 성분은
+$$\frac{1}{3}\left(-2^5 + 5^5\right) = \frac{3125 - 32}{3} = 1031$$
+
+=== LA-149
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 고윳값으로 구하는 거듭제곱의 대각합
+문제:
+행렬 $A = \begin{pmatrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}$ 에 대하여 $\operatorname{tr}(A^4)$ 의 값을 구하시오.
+정답: 18
+해설:
+$A = J - I$ ($J$ 는 모든 성분이 $1$ 인 $3 \times 3$ 행렬) 이고 $J$ 의 고윳값은 $3$, $0$, $0$ 이므로 $A$ 의 고윳값은 $2$, $-1$, $-1$ 이다.
+$$\operatorname{tr}(A^4) = 2^4 + (-1)^4 + (-1)^4 = 18$$
+
+=== LA-150
+유형: SHORT_ANSWER
+과목: LINEAR_ALGEBRA
+난이도: HARD
+제목: 점화식으로 정의된 수열과 행렬
+문제:
+두 수열 $\{x_n\}$, $\{y_n\}$ 이 $x_0 = 1$, $y_0 = 0$ 이고
+$$x_{n+1} = 3x_n + 4y_n, \quad y_{n+1} = 4x_n - 3y_n$$
+을 만족시킬 때 $x_4$ 의 값을 구하시오.
+정답: 625
+해설:
+$\begin{pmatrix} x_n \\ y_n \end{pmatrix} = A^n\begin{pmatrix} 1 \\ 0 \end{pmatrix}$, $A = \begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}$ 이다.
+$$A^2 = \begin{pmatrix} 9 + 16 & 12 - 12 \\ 12 - 12 & 16 + 9 \end{pmatrix} = 25I$$
+이므로 $A^4 = 625I$ 이고 $x_4 = 625$

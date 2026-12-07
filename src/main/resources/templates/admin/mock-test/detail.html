@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${mockTest.title} + ' - Transfer Math'">모의고사 상세</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/admin-nav :: adminNav('mockTests')}"></th:block>
+
+    <main class="page-container">
+        <div class="page-header">
+            <h1 th:text="${mockTest.title}">모의고사 제목</h1>
+        </div>
+
+        <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+        <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+        <p class="tags">
+            <span class="tag" th:text="${mockTest.problems.size()} + '문항'">20문항</span>
+            <span class="tag" th:text="'총점 ' + ${mockTest.totalPoints} + '점'">총점 100점</span>
+            <span class="tag" th:text="'제한 시간 ' + ${mockTest.timeLimitMinutes} + '분'">제한 시간 60분</span>
+            <span class="tag" th:text="'응시 ' + ${attemptCount} + '회'">응시 0회</span>
+        </p>
+
+        <p class="problem-content" th:if="${mockTest.description}" th:text="${mockTest.description}">설명</p>
+
+        <section class="detail-section">
+            <h2>문항 구성</h2>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>문항</th>
+                        <th>제목</th>
+                        <th>과목</th>
+                        <th>난이도</th>
+                        <th>유형</th>
+                        <th>배점</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 문항 번호 순 (MockTest.problems 의 @OrderBy) -->
+                    <tr th:each="item : ${mockTest.problems}">
+                        <td th:text="${item.problemNumber} + '번'">1번</td>
+                        <td class="title">
+                            <a th:href="@{/admin/problems/{id}(id=${item.problem.id})}" th:text="${item.problem.title}">문제 제목</a>
+                        </td>
+                        <td th:text="${item.problem.subject.label}">미적분</td>
+                        <td th:text="${item.problem.difficulty.label}">중</td>
+                        <td th:text="${item.problem.type.label}">객관식</td>
+                        <td th:text="${item.points} + '점'">5점</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 제출된 응시 결과 (점수 높은 순). result.user : Repository 의 @EntityGraph 로 함께 조회 -->
+        <section class="detail-section">
+            <h2>응시 결과</h2>
+            <p class="list-summary" th:unless="${results.empty}">
+                제출 <strong th:text="${results.size()}">0</strong>회
+                · 평균 <strong th:text="${#numbers.formatDecimal(averageScore, 1, 1)}">0.0</strong>점
+                · 최고 <strong th:text="${highestScore}">0</strong>점
+                (총점 <span th:text="${mockTest.totalPoints}">100</span>점)
+            </p>
+            <table class="list-table">
+                <thead>
+                    <tr>
+                        <th>학생</th>
+                        <th>점수</th>
+                        <th>맞힌 문항</th>
+                        <th>걸린 시간</th>
+                        <th>이탈 횟수</th>
+                        <th>제출 시각</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${results.empty}">
+                        <td colspan="6" class="empty">아직 제출된 응시가 없습니다.</td>
+                    </tr>
+                    <tr th:each="result : ${results}">
+                        <td class="title">
+                            <a th:href="@{/admin/users/{id}(id=${result.user.id})}"
+                               th:text="${result.user.name} + ' (' + ${result.user.loginId} + ')'">홍길동 (student01)</a>
+                        </td>
+                        <td th:text="${result.score} + '점'">8점</td>
+                        <td th:text="${result.correctCount} + ' / ' + ${mockTest.problems.size()}">2 / 3</td>
+                        <td th:text="${result.elapsedSeconds / 60} + '분 ' + ${result.elapsedSeconds % 60} + '초'">52분 10초</td>
+                        <!-- 시험 중 다른 탭·창으로 이동한 횟수 (부정행위 판단의 참고 자료) -->
+                        <td th:text="${result.leaveCount} + '회'">0회</td>
+                        <td class="date" th:text="${#temporals.format(result.submittedAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <p class="meta">
+            등록 <span class="date" th:text="${#temporals.format(mockTest.createdAt, 'yyyy-MM-dd HH:mm')}">2026-01-01 00:00</span>
+        </p>
+
+        <div class="button-row">
+            <a th:href="@{/admin/mock-tests}" class="btn btn-secondary">목록</a>
+            <form th:action="@{/admin/mock-tests/{id}/delete(id=${mockTest.id})}" method="post" class="inline-form"
+                  onsubmit="return confirm('이 모의고사를 삭제하시겠습니까?');">
+                <button type="submit" class="btn btn-danger">삭제</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

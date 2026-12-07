@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>모의고사 - Transfer Math</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="page-container">
+        <div class="page-header">
+            <h1>모의고사</h1>
+        </div>
+
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th>제목</th>
+                    <th>문항 수</th>
+                    <th>총점</th>
+                    <th>제한 시간</th>
+                    <th>내 최고 점수</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${mockTests.empty}">
+                    <td colspan="5" class="empty">등록된 모의고사가 없습니다.</td>
+                </tr>
+                <tr th:each="mockTest : ${mockTests}">
+                    <td class="title">
+                        <a th:href="@{/mock-tests/{id}(id=${mockTest.id})}" th:text="${mockTest.title}">모의고사 제목</a>
+                    </td>
+                    <td th:text="${mockTest.problems.size()} + '문항'">20문항</td>
+                    <td th:text="${mockTest.totalPoints} + '점'">100점</td>
+                    <td th:text="${mockTest.timeLimitMinutes} + '분'">60분</td>
+                    <!-- bestScores : 모의고사 번호 → 최고 점수 (제출한 적 없으면 없음) -->
+                    <td>
+                        <span th:if="${bestScores[mockTest.id] != null}"
+                              th:text="${bestScores[mockTest.id]} + '점'">80점</span>
+                        <span th:unless="${bestScores[mockTest.id] != null}" class="status">미응시</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="form-footer"><a th:href="@{/}">메인으로</a></p>
+    </main>
+</body>
+</html>
